@@ -18,6 +18,7 @@ export interface ConversationInput {
   next_action?: string | null
   follow_up_date?: string | null
   actor?: string | null
+  duration_sec?: number | null
   how_met?: string | null
   where_met?: string | null
   business_card?: boolean | null
@@ -109,12 +110,17 @@ export async function insertConversation(
     row.source = source
     row.external_id = externalId
   }
+  if (outcome) row.outcome = outcome
+  if (typeof input.duration_sec === 'number' && input.duration_sec >= 0) row.duration_sec = Math.round(input.duration_sec)
 
-  const { data, error } = await supabase
-    .from('conversations')
-    .insert(row)
-    .select(SELECT)
-    .single()
+  let { data, error } = await supabase.from('conversations').insert(row).select(SELECT).single()
+  if (error && /outcome|duration_sec|schema cache|column/i.test(error.message)) {
+    delete row.outcome
+    delete row.duration_sec
+    const retry = await supabase.from('conversations').insert(row).select(SELECT).single()
+    data = retry.data
+    error = retry.error
+  }
 
   if (error) {
     if (error.code === '23505' && source && externalId) {

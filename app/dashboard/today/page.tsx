@@ -104,6 +104,7 @@ function TargetCard({
       </div>
 
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 14 }}>
+        <a href={`/dashboard/call/${contact.id}`} style={{ ...actionLink, background: '#00BFA6' }}>Start call</a>
         {contact.phone && (
           <a href={telHref(contact.phone)} style={actionLink}>Call {contact.phone}</a>
         )}
@@ -292,6 +293,8 @@ export default function TodayPage() {
           </div>
           <nav className="today-nav" style={{ display: 'flex', gap: 4, overflowX: 'auto', marginTop: 12 }}>
             <a href="/dashboard/today" aria-current="page">Today</a>
+            <a href="/dashboard/calls">Calls</a>
+            <a href="/dashboard/calls/script">Script</a>
             <a href="/dashboard/contacts">Contacts</a>
             <a href="/">Contracts</a>
             <a href="/dashboard/pipeline">Pipeline</a>

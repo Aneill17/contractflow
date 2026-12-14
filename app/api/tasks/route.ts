@@ -19,6 +19,7 @@ export async function GET(req: NextRequest) {
   const supabase = createServerClient()
   const { searchParams } = new URL(req.url)
   const assignedTo = searchParams.get('assigned_to')
+  const assignee = searchParams.get('assignee')
   const statusFilter = searchParams.get('status')
 
   let query = supabase
@@ -27,7 +28,18 @@ export async function GET(req: NextRequest) {
     .order('due_date', { ascending: true })
     .order('created_at', { ascending: false })
 
-  if (assignedTo) query = query.eq('assigned_to', assignedTo)
+  if (assignee) {
+    const safeName = assignee.replace(/[%_\\]/g, '').trim()
+    if (!safeName) return NextResponse.json([])
+    const { data: people, error: staffError } = await supabase
+      .from('staff')
+      .select('id')
+      .ilike('name', `%${safeName}%`)
+    if (staffError) return NextResponse.json({ error: staffError.message }, { status: 500 })
+    const ids = (people || []).map((person) => person.id)
+    if (!ids.length) return NextResponse.json([])
+    query = query.in('assigned_to', ids)
+  } else if (assignedTo) query = query.eq('assigned_to', assignedTo)
   if (statusFilter) query = query.eq('status', statusFilter)
 
   const { data, error } = await query

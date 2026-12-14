@@ -112,6 +112,26 @@ Call list for that day (`call_date`), ordered by priority (1 first). The date de
 
 Body: `{ "targets": [ { "name", "email", "company", ...sales fields } ] }`. Upserts up to 500 contacts. A row matches an existing contact on email, otherwise on name + company. Fields you omit are left as they are.
 
+### `GET /api/activity?from=YYYY-MM-DD&to=YYYY-MM-DD&granularity=day|week|month`
+
+Activities in that Vancouver date range, plus counts (calls, connected, voicemails, no answer, meetings, quotes, emails, LinkedIn messages, replies, connect rate) and an 8-period trend. Dates bucket in `America/Vancouver`.
+
+### `POST /api/calls`
+
+Creates a call conversation and returns a signed upload URL for the private `call-recordings` bucket. Body: `contact_id`, optional `summary`, `outcome`, `duration_sec`, `script_checks`, `filename`, `content_type`.
+
+### `POST /api/calls/[conversationId]/audio`
+
+Uploads audio and runs transcription plus analysis. Send multipart field `file` (up to 25MB; Vercel’s request limit may be lower, so large files should use the signed URL) or JSON `{ "storage_path", "duration_sec" }` after that upload. Requires `OPENAI_API_KEY`. `OPENAI_MODEL` is optional and defaults to `gpt-4o-mini`.
+
+### `GET /api/tasks?assignee=Heather`
+
+Open tasks whose staff name matches. `PATCH /api/tasks/[id]` with `{ "status": "done" }` updates one. Heather’s scheduling tasks are created from the call detail page.
+
+## Calls
+
+`/dashboard/calls` is the activity dashboard. `/dashboard/call/[contactId]` is the call screen (Record, upload, script, notes). `/dashboard/calls/script` edits the shared script. `/dashboard/today` is still the page after login.
+
 ## Today
 
 `/dashboard/today` is the page you land on after login. It lists the day's targets, click-to-call / email / LinkedIn, the opener and voicemail script, one-tap outcome logging, follow-ups, and pipeline counts.

@@ -1473,6 +1473,8 @@ export default function ContactsPage() {
 
           {[
             { href: '/dashboard/today', icon: '☎', label: 'Today' },
+            { href: '/dashboard/calls', icon: '🎧', label: 'Calls' },
+            { href: '/dashboard/calls/script', icon: '✎', label: 'Script' },
             { href: '/', icon: '▦', label: 'Dashboard' },
             { href: '/dashboard/contacts', icon: '👥', label: 'CRM / Contacts', active: true },
             { href: '/dashboard/kpi', icon: '📊', label: 'KPI' },
