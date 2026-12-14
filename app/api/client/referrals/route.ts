@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireClientSession } from '@/lib/clientApiAuth'
-import { createServerClient } from '@/lib/supabase'
+import { createServerClient } from '@/lib/supabase-admin'
 import { sendReferralEmail } from '@/lib/emails'
 import { sendSlackNotification } from '@/lib/slack'
 

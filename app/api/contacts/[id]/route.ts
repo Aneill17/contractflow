@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { createServerClient } from '@/lib/supabase'
-import { getAuthUser } from '@/lib/auth'
+import { createServerClient } from '@/lib/supabase-admin'
+import { getAuthUser } from '@/lib/auth-server'
+import { contactWriteFromBody } from '@/lib/sales'
 
 // GET /api/contacts/[id] — single contact with full conversations list
 export async function GET(
@@ -39,18 +40,15 @@ export async function PATCH(
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
   const supabase = createServerClient()
-  const body = await req.json()
+  const body = await req.json().catch(() => null)
+  if (!body || typeof body !== 'object') {
+    return NextResponse.json({ error: 'JSON body is required' }, { status: 400 })
+  }
 
-  const allowedFields = [
-    'name', 'company', 'role', 'email', 'phone',
-    'source', 'referred_by', 'contract_id',
-    'quoted', 'status', 'notes',
-    'relationship_start_date', 'first_meeting_location',
-    'first_meeting_event', 'first_meeting_context',
-  ]
-  const patch: Record<string, any> = {}
-  for (const key of allowedFields) {
-    if (key in body) patch[key] = body[key]
+  const { patch, error: patchError } = contactWriteFromBody(body as Record<string, unknown>, { requireName: false })
+  if (patchError) return NextResponse.json({ error: patchError }, { status: 400 })
+  if (Object.keys(patch).length === 0) {
+    return NextResponse.json({ error: 'No fields to update' }, { status: 400 })
   }
 
   const { data, error } = await supabase

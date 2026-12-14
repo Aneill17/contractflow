@@ -30,18 +30,32 @@ export function UserRoleProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const loadRole = async () => {
       const { data: { session } } = await supabase.auth.getSession()
-      if (!session) { setRole('owner'); setLoading(false); return }
+      if (!session) {
+        setRole(null)
+        setUserId(null)
+        setUserName(null)
+        setLoading(false)
+        return
+      }
 
       setUserId(session.user.id)
 
       const { data: profile } = await supabase
         .from('user_profiles')
-        .select('role, name')
+        .select('role, role_type, name')
         .eq('id', session.user.id)
         .single()
 
-      setRole((profile?.role as Role) ?? 'staff')
-      setUserName(profile?.name ?? session.user.email ?? null)
+      const roleType = (profile as { role_type?: string } | null)?.role_type
+      if (!profile || (roleType && roleType !== 'internal')) {
+        setRole(null)
+        setUserName(null)
+        setLoading(false)
+        return
+      }
+
+      setRole(profile.role === 'owner' ? 'owner' : 'staff')
+      setUserName(profile.name ?? session.user.email ?? null)
       setLoading(false)
     }
 

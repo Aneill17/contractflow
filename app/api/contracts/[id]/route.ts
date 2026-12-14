@@ -1,9 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { createServerClient } from '@/lib/supabase'
+import { createServerClient } from '@/lib/supabase-admin'
 import { sendQuoteEmail, sendExecutedEmail } from '@/lib/emails'
-import { getAuthUser } from '@/lib/auth'
+import { getAuthUser } from '@/lib/auth-server'
+import { stripFinancials } from '@/lib/auth'
 
-export async function GET(_: NextRequest, { params }: { params: { id: string } }) {
+export async function GET(req: NextRequest, { params }: { params: { id: string } }) {
+  const user = await getAuthUser(req)
+  if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+
   const supabase = createServerClient()
   const { data, error } = await supabase
     .from('contracts')
@@ -11,10 +15,13 @@ export async function GET(_: NextRequest, { params }: { params: { id: string } }
     .eq('id', params.id)
     .single()
   if (error) return NextResponse.json({ error: error.message }, { status: 404 })
-  return NextResponse.json(data)
+  return NextResponse.json(user.role === 'owner' ? data : stripFinancials(data))
 }
 
 export async function PATCH(req: NextRequest, { params }: { params: { id: string } }) {
+  const user = await getAuthUser(req)
+  if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+
   const supabase = createServerClient()
   const body = await req.json()
   const { audit_action, _audit, actor = 'System', occupants, ...patch } = body

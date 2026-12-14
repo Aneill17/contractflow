@@ -7,7 +7,7 @@ import { getAuthHeaders } from '@/lib/auth'
 
 type ContactStatus = 'prospect' | 'quoted' | 'active' | 'inactive'
 type ContactSource = 'direct' | 'referral' | 'event' | 'cold'
-type ConvType = 'call' | 'text' | 'email' | 'meeting' | 'in_person' | 'voicemail' | 'other'
+type ConvType = 'call' | 'text' | 'email' | 'meeting' | 'in_person' | 'voicemail' | 'other' | 'linkedin'
 type HowMet = 'cold_outreach' | 'in_person' | 'referral_intro' | 'event' | 'existing_relationship' | 'inbound_inquiry'
 type ConvDirection = 'outbound' | 'inbound'
 
@@ -39,6 +39,21 @@ interface Contact {
   quoted: boolean
   status: ContactStatus
   notes: string | null
+  linkedin_url?: string | null
+  project_name?: string | null
+  project_location?: string | null
+  province?: 'BC' | 'AB' | null
+  project_status?: 'tendering' | 'awarded' | 'preconstruction' | 'underway' | 'pipeline' | null
+  project_est_start?: string | null
+  priority?: number | null
+  call_date?: string | null
+  suggested_opener?: string | null
+  voicemail_script?: string | null
+  outcome?: string | null
+  next_step?: string | null
+  next_step_date?: string | null
+  linkedin_status?: string | null
+  source_url?: string | null
   created_at: string
   updated_at: string
   // Relationship context fields (migration 022)
@@ -76,12 +91,13 @@ const CONV_ICONS: Record<ConvType, string> = {
   meeting:   '🤝',
   in_person: '🤝',
   voicemail: '📳',
+  linkedin:  '💼',
   other:     '📝',
 }
 
 const CONV_TYPE_LABELS: Record<ConvType, string> = {
   call: 'Call', text: 'Text', email: 'Email',
-  meeting: 'Meeting', in_person: 'In Person', voicemail: 'Voicemail', other: 'Other',
+  meeting: 'Meeting', in_person: 'In Person', voicemail: 'Voicemail', linkedin: 'LinkedIn', other: 'Other',
 }
 
 const HOW_MET_LABELS: Record<HowMet, string> = {
@@ -159,6 +175,7 @@ function parseTranscript(text: string): { type?: ConvType; contactHint?: string;
   else if (/\bemail(ed|ing)?\b/.test(t)) type = 'email'
   else if (/\bmet with\b|\bmeeting\b|\bsit down\b/.test(t)) type = 'meeting'
   else if (/\bvoicemail\b/.test(t)) type = 'voicemail'
+  else if (/\blinkedin\b/.test(t)) type = 'linkedin'
 
   // Extract "follow up" or "call back" as next action
   const naMatch = text.match(/(?:follow up|call back|send|email|reach out)[^.,]*/i)
@@ -177,6 +194,21 @@ interface ContactFormData {
   first_meeting_location: string
   first_meeting_event: string
   first_meeting_context: string
+  linkedin_url: string
+  project_name: string
+  project_location: string
+  province: string
+  project_status: string
+  project_est_start: string
+  priority: string
+  call_date: string
+  suggested_opener: string
+  voicemail_script: string
+  outcome: string
+  next_step: string
+  next_step_date: string
+  linkedin_status: string
+  source_url: string
 }
 
 function ContactModal({
@@ -203,6 +235,21 @@ function ContactModal({
     first_meeting_location: initial?.first_meeting_location ?? '',
     first_meeting_event: initial?.first_meeting_event ?? '',
     first_meeting_context: initial?.first_meeting_context ?? '',
+    linkedin_url: initial?.linkedin_url ?? '',
+    project_name: initial?.project_name ?? '',
+    project_location: initial?.project_location ?? '',
+    province: initial?.province ?? '',
+    project_status: initial?.project_status ?? '',
+    project_est_start: initial?.project_est_start ?? '',
+    priority: initial?.priority ? String(initial.priority) : '',
+    call_date: initial?.call_date ?? '',
+    suggested_opener: initial?.suggested_opener ?? '',
+    voicemail_script: initial?.voicemail_script ?? '',
+    outcome: initial?.outcome ?? '',
+    next_step: initial?.next_step ?? '',
+    next_step_date: initial?.next_step_date ?? '',
+    linkedin_status: initial?.linkedin_status ?? '',
+    source_url: initial?.source_url ?? '',
   })
   const [saving, setSaving] = useState(false)
   const [err, setErr] = useState('')
@@ -216,14 +263,33 @@ function ContactModal({
       const headers = await getAuthHeaders()
       const url = initial ? `/api/contacts/${initial.id}` : '/api/contacts'
       const method = initial ? 'PATCH' : 'POST'
-      const body = {
-        ...form,
-        contract_id: form.contract_id || null,
+      const body: Record<string, unknown> = {
+        name: form.name,
+        company: form.company || null,
+        role: form.role || null,
+        email: form.email || null,
+        phone: form.phone || null,
+        source: form.source,
         referred_by: form.referred_by || null,
+        contract_id: form.contract_id || null,
+        quoted: form.quoted,
+        status: form.status,
+        notes: form.notes || null,
         relationship_start_date: form.relationship_start_date || null,
         first_meeting_location: form.first_meeting_location || null,
         first_meeting_event: form.first_meeting_event || null,
         first_meeting_context: form.first_meeting_context || null,
+      }
+      const salesKeys = [
+        'linkedin_url', 'project_name', 'project_location', 'province', 'project_status',
+        'project_est_start', 'priority', 'call_date', 'suggested_opener', 'voicemail_script',
+        'outcome', 'next_step', 'next_step_date', 'linkedin_status', 'source_url',
+      ] as const
+      for (const key of salesKeys) {
+        const value = form[key]
+        const previous = initial?.[key]
+        if (value) body[key] = key === 'priority' ? Number(value) : value
+        else if (previous) body[key] = null
       }
       const r = await fetch(url, { method, headers: { ...headers, 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
       if (!r.ok) { const d = await r.json(); setErr(d.error || 'Save failed'); return }
@@ -303,6 +369,106 @@ function ContactModal({
           <div style={{ marginTop: 14 }}>
             <div style={lbl}>Notes</div>
             <textarea style={{ ...inp, minHeight: 72, resize: 'vertical' }} value={form.notes} onChange={e => set('notes', e.target.value)} placeholder="Background, context, anything useful..." />
+          </div>
+
+          <div style={{ marginTop: 18, paddingTop: 16, borderTop: '1px solid #e8ecf0' }}>
+            <div style={{ ...lbl, fontSize: 10, marginBottom: 12, color: T }}>Sales target</div>
+            <div style={grid2}>
+              <div>
+                <div style={lbl}>Project</div>
+                <input style={inp} value={form.project_name} onChange={e => set('project_name', e.target.value)} placeholder="Site or project name" />
+              </div>
+              <div>
+                <div style={lbl}>Project location</div>
+                <input style={inp} value={form.project_location} onChange={e => set('project_location', e.target.value)} placeholder="Kitimat, BC" />
+              </div>
+              <div>
+                <div style={lbl}>Province</div>
+                <select style={inp} value={form.province} onChange={e => set('province', e.target.value)}>
+                  <option value="">—</option>
+                  <option value="BC">BC</option>
+                  <option value="AB">AB</option>
+                </select>
+              </div>
+              <div>
+                <div style={lbl}>Project status</div>
+                <select style={inp} value={form.project_status} onChange={e => set('project_status', e.target.value)}>
+                  <option value="">—</option>
+                  <option value="tendering">Tendering</option>
+                  <option value="awarded">Awarded</option>
+                  <option value="preconstruction">Preconstruction</option>
+                  <option value="underway">Underway</option>
+                  <option value="pipeline">Pipeline</option>
+                </select>
+              </div>
+              <div>
+                <div style={lbl}>Est. start</div>
+                <input style={{ ...inp, colorScheme: 'light' }} type="date" value={form.project_est_start} onChange={e => set('project_est_start', e.target.value)} />
+              </div>
+              <div>
+                <div style={lbl}>Call date</div>
+                <input style={{ ...inp, colorScheme: 'light' }} type="date" value={form.call_date} onChange={e => set('call_date', e.target.value)} />
+              </div>
+              <div>
+                <div style={lbl}>Priority</div>
+                <select style={inp} value={form.priority} onChange={e => set('priority', e.target.value)}>
+                  <option value="">—</option>
+                  <option value="1">1 — highest</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                </select>
+              </div>
+              <div>
+                <div style={lbl}>Outcome</div>
+                <select style={inp} value={form.outcome} onChange={e => set('outcome', e.target.value)}>
+                  <option value="">—</option>
+                  <option value="no_answer">No answer</option>
+                  <option value="voicemail">Voicemail</option>
+                  <option value="connected">Connected</option>
+                  <option value="meeting_booked">Meeting booked</option>
+                  <option value="not_interested">Not interested</option>
+                  <option value="wrong_contact">Wrong contact</option>
+                  <option value="follow_up">Follow up</option>
+                  <option value="quote_requested">Quote requested</option>
+                </select>
+              </div>
+              <div>
+                <div style={lbl}>LinkedIn status</div>
+                <select style={inp} value={form.linkedin_status} onChange={e => set('linkedin_status', e.target.value)}>
+                  <option value="">—</option>
+                  <option value="not_connected">Not connected</option>
+                  <option value="requested">Requested</option>
+                  <option value="connected">Connected</option>
+                  <option value="messaged">Messaged</option>
+                  <option value="replied">Replied</option>
+                </select>
+              </div>
+              <div>
+                <div style={lbl}>Next step date</div>
+                <input style={{ ...inp, colorScheme: 'light' }} type="date" value={form.next_step_date} onChange={e => set('next_step_date', e.target.value)} />
+              </div>
+              <div style={{ gridColumn: '1 / -1' }}>
+                <div style={lbl}>LinkedIn URL</div>
+                <input style={inp} value={form.linkedin_url} onChange={e => set('linkedin_url', e.target.value)} placeholder="https://www.linkedin.com/in/..." />
+              </div>
+              <div style={{ gridColumn: '1 / -1' }}>
+                <div style={lbl}>Source URL</div>
+                <input style={inp} value={form.source_url} onChange={e => set('source_url', e.target.value)} placeholder="Where this target was found" />
+              </div>
+              <div style={{ gridColumn: '1 / -1' }}>
+                <div style={lbl}>Next step</div>
+                <input style={inp} value={form.next_step} onChange={e => set('next_step', e.target.value)} placeholder="Send the crew-housing one-pager" />
+              </div>
+              <div style={{ gridColumn: '1 / -1' }}>
+                <div style={lbl}>Suggested opener</div>
+                <textarea style={{ ...inp, minHeight: 60, resize: 'vertical' }} value={form.suggested_opener} onChange={e => set('suggested_opener', e.target.value)} />
+              </div>
+              <div style={{ gridColumn: '1 / -1' }}>
+                <div style={lbl}>Voicemail script</div>
+                <textarea style={{ ...inp, minHeight: 60, resize: 'vertical' }} value={form.voicemail_script} onChange={e => set('voicemail_script', e.target.value)} />
+              </div>
+            </div>
           </div>
 
           {/* Relationship fields */}
@@ -646,8 +812,13 @@ function ContactCard({
           </a>
         )}
         {contact.phone && (
-          <a href={`tel:${contact.phone}`} onClick={e => e.stopPropagation()} style={{ fontSize: 11, color: T, textDecoration: 'none' }}>
+          <a href={`tel:${contact.phone.replace(/[^\d+]/g, '')}`} onClick={e => e.stopPropagation()} style={{ fontSize: 11, color: T, textDecoration: 'none' }}>
             📞 {contact.phone}
+          </a>
+        )}
+        {contact.linkedin_url && (
+          <a href={/^https?:\/\//i.test(contact.linkedin_url) ? contact.linkedin_url : `https://${contact.linkedin_url}`} target="_blank" rel="noreferrer" onClick={e => e.stopPropagation()} style={{ fontSize: 11, color: T, textDecoration: 'none' }}>
+            💼 LinkedIn
           </a>
         )}
         {contact.referred_by && (
@@ -748,7 +919,12 @@ function ContactDetail({
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px 20px', marginBottom: 18, paddingBottom: 18, borderBottom: '1px solid #e8ecf0' }}>
         {[
           ['Email', contact.email ? <a href={`mailto:${contact.email}`} style={{ color: T }}>{contact.email}</a> : '—'],
-          ['Phone', contact.phone || '—'],
+          ['Phone', contact.phone ? <a href={`tel:${contact.phone.replace(/[^\d+]/g, '')}`} style={{ color: T }}>{contact.phone}</a> : '—'],
+          ['LinkedIn', contact.linkedin_url ? <a href={/^https?:\/\//i.test(contact.linkedin_url) ? contact.linkedin_url : `https://${contact.linkedin_url}`} target="_blank" rel="noreferrer" style={{ color: T }}>Profile</a> : '—'],
+          ['Project', [contact.project_name, contact.province].filter(Boolean).join(' · ') || '—'],
+          ['Call date', contact.call_date || '—'],
+          ['Priority', contact.priority ? String(contact.priority) : '—'],
+          ['Outcome', contact.outcome || '—'],
           ['Source', SOURCE_LABELS[contact.source]],
           ['Referred By', contact.referred_by || '—'],
           ['Contract', contact.contracts ? `${contact.contracts.reference} · ${contact.contracts.client_name}` : '—'],
@@ -760,6 +936,15 @@ function ContactDetail({
           </div>
         ))}
       </div>
+
+      {(contact.suggested_opener || contact.voicemail_script || contact.next_step) && (
+        <div style={{ marginBottom: 18, paddingBottom: 18, borderBottom: '1px solid #e8ecf0' }}>
+          <div style={{ ...lbl, color: T, marginBottom: 10 }}>Sales target</div>
+          {contact.next_step && <div style={{ fontSize: 13, color: '#334155', marginBottom: 8 }}>Next: {contact.next_step}{contact.next_step_date ? ` · ${contact.next_step_date}` : ''}</div>}
+          {contact.suggested_opener && <div style={{ fontSize: 13, color: '#64748b', lineHeight: 1.6, marginBottom: 8 }}>{contact.suggested_opener}</div>}
+          {contact.voicemail_script && <div style={{ fontSize: 13, color: '#64748b', lineHeight: 1.6, whiteSpace: 'pre-wrap' }}>{contact.voicemail_script}</div>}
+        </div>
+      )}
 
       {contact.notes && (
         <div style={{ marginBottom: 18, paddingBottom: 18, borderBottom: '1px solid #e8ecf0' }}>
@@ -1287,6 +1472,7 @@ export default function ContactsPage() {
           </div>
 
           {[
+            { href: '/dashboard/today', icon: '☎', label: 'Today' },
             { href: '/', icon: '▦', label: 'Dashboard' },
             { href: '/dashboard/contacts', icon: '👥', label: 'CRM / Contacts', active: true },
             { href: '/dashboard/kpi', icon: '📊', label: 'KPI' },

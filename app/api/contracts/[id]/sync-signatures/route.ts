@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { createServerClient } from '@/lib/supabase'
-import { getAuthUser } from '@/lib/auth'
+import { createServerClient } from '@/lib/supabase-admin'
+import { getAuthUser } from '@/lib/auth-server'
 
 const DOCUSEAL_API_KEY = process.env.DOCUSEAL_API_KEY!
 

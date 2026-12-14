@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getAuthUser } from '@/lib/auth'
-import { createServerClient } from '@/lib/supabase'
+import { getAuthUser } from '@/lib/auth-server'
+import { createServerClient } from '@/lib/supabase-admin'
 
 export async function POST(req: NextRequest, { params }: { params: { id: string } }) {
   const user = await getAuthUser(req)

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { createServerClient } from '@/lib/supabase'
+import { createServerClient } from '@/lib/supabase-admin'
 import { createClient } from '@supabase/supabase-js'
 
 async function getClientAccount(req: NextRequest) {

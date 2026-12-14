@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { createServerClient } from '@/lib/supabase'
+import { createServerClient } from '@/lib/supabase-admin'
 import { setClientSessionCookie, ClientSession } from '@/lib/clientAuth'
 
 export async function GET(req: NextRequest) {

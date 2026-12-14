@@ -1,10 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { createServerClient } from '@/lib/supabase'
+import { createServerClient } from '@/lib/supabase-admin'
+import { getAuthUser } from '@/lib/auth-server'
 import { Resend } from 'resend'
 import chromium from '@sparticuz/chromium-min'
 import puppeteer from 'puppeteer-core'
 
-const resend = new Resend(process.env.RESEND_API_KEY)
+const resend = new Resend(process.env.RESEND_API_KEY || 're_missing_key')
 const FROM = 'Elias Range Stays <contracts@team.eliasrangestays.ca>'
 const AUSTIN = 'austin@eliasrangestays.ca'
 const APP_URL = 'https://contractflow-omega.vercel.app'
@@ -211,7 +212,10 @@ function buildQuoteHTML(contract: any): string {
 }
 
 // GET — generate and return a real PDF
-export async function GET(_: NextRequest, { params }: { params: { id: string } }) {
+export async function GET(req: NextRequest, { params }: { params: { id: string } }) {
+  const user = await getAuthUser(req)
+  if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+
   const supabase = createServerClient()
   const { data: contract, error } = await supabase
     .from('contracts')
@@ -255,6 +259,9 @@ export async function GET(_: NextRequest, { params }: { params: { id: string } }
 
 // POST — send the quote as email with PDF-ready HTML attachment
 export async function POST(req: NextRequest, { params }: { params: { id: string } }) {
+  const user = await getAuthUser(req)
+  if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+
   const supabase = createServerClient()
   const body = await req.json().catch(() => ({}))
   const sendToClient = body.send_to_client !== false // default true

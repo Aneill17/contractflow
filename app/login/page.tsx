@@ -2,18 +2,25 @@
 
 import { useState, Suspense } from 'react'
 import { supabase } from '@/lib/supabase'
-import { useRouter, useSearchParams } from 'next/navigation'
+import { useSearchParams } from 'next/navigation'
 
 function LoginForm() {
+  const searchParams = useSearchParams()
+  const requested = searchParams.get('next') || '/dashboard/today'
+  const next = requested.startsWith('/') && !requested.startsWith('//') && !requested.startsWith('/\\') && !requested.includes('\\') && !requested.includes('://') && !requested.startsWith('/login')
+    ? requested
+    : '/dashboard/today'
+  const initialError = searchParams.get('error') === 'no-profile'
+    ? 'This account is not on the ContractFlow team yet. Create the user in Supabase Auth, then run the sales migration so the owner profile exists.'
+    : searchParams.get('error') === 'auth'
+      ? 'That sign-in link expired. Request a new one.'
+      : ''
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [loading, setLoading] = useState(false)
-  const [error, setError] = useState('')
+  const [error, setError] = useState(initialError)
   const [resetSent, setResetSent] = useState(false)
   const [resetLoading, setResetLoading] = useState(false)
-  const router = useRouter()
-  const searchParams = useSearchParams()
-  const next = searchParams.get('next') || '/'
 
   const handleReset = async () => {
     if (!email) {

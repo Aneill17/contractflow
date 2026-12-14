@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { createServerClient } from '@/lib/supabase'
-import { getAuthUser } from '@/lib/auth'
+import { createServerClient } from '@/lib/supabase-admin'
+import { getAuthUser } from '@/lib/auth-server'
 
 // PATCH /api/conversations/[id] — update a conversation entry
 export async function PATCH(
@@ -17,6 +17,7 @@ export async function PATCH(
     'type', 'direction', 'summary', 'next_action',
     'follow_up_date', 'contract_id', 'actor',
     'how_met', 'where_met', 'business_card',
+    'source', 'external_id',
   ]
   const patch: Record<string, any> = {}
   for (const key of allowedFields) {

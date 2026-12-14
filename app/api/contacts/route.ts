@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { createServerClient } from '@/lib/supabase'
-import { getAuthUser } from '@/lib/auth'
+import { createServerClient } from '@/lib/supabase-admin'
+import { getAuthUser } from '@/lib/auth-server'
+import { contactWriteFromBody } from '@/lib/sales'
 
 // GET /api/contacts — list all contacts with latest conversation + contract info
 export async function GET(req: NextRequest) {
@@ -39,40 +40,20 @@ export async function POST(req: NextRequest) {
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
   const supabase = createServerClient()
-  const body = await req.json()
-
-  const {
-    name, company, role, email, phone,
-    source = 'direct', referred_by,
-    contract_id, quoted = false,
-    status = 'prospect', notes,
-    relationship_start_date, first_meeting_location,
-    first_meeting_event, first_meeting_context,
-  } = body
-
-  if (!name?.trim()) {
-    return NextResponse.json({ error: 'Name is required' }, { status: 400 })
+  const body = await req.json().catch(() => null)
+  if (!body || typeof body !== 'object') {
+    return NextResponse.json({ error: 'JSON body is required' }, { status: 400 })
   }
+
+  const { patch, error: patchError } = contactWriteFromBody(body as Record<string, unknown>, { requireName: true })
+  if (patchError) return NextResponse.json({ error: patchError }, { status: 400 })
+  if (!patch.source) patch.source = 'direct'
+  if (!patch.status) patch.status = 'prospect'
+  if (patch.quoted === undefined) patch.quoted = false
 
   const { data, error } = await supabase
     .from('contacts')
-    .insert({
-      name: name.trim(),
-      company: company || null,
-      role: role || null,
-      email: email || null,
-      phone: phone || null,
-      source,
-      referred_by: referred_by || null,
-      contract_id: contract_id || null,
-      quoted,
-      status,
-      notes: notes || null,
-      relationship_start_date: relationship_start_date || null,
-      first_meeting_location: first_meeting_location || null,
-      first_meeting_event: first_meeting_event || null,
-      first_meeting_context: first_meeting_context || null,
-    })
+    .insert(patch)
     .select()
     .single()
 

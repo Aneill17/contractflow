@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { createServerClient } from '@/lib/supabase'
-import { getAuthUser } from '@/lib/auth'
+import { createServerClient } from '@/lib/supabase-admin'
+import { getAuthUser } from '@/lib/auth-server'
 
 // GET /api/cleaning-requests — internal ERS dashboard: all cleaning requests with unit + contract info
 export async function GET(req: NextRequest) {

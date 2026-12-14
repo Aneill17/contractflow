@@ -1,6 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getAuthUser } from '@/lib/auth'
-import { createServerClient } from '@/lib/supabase'
+import { getAuthUser } from '@/lib/auth-server'
+import { createServerClient } from '@/lib/supabase-admin'
+import { withStaffNames } from '@/lib/taskRows'
+
+export const dynamic = 'force-dynamic'
+
+function missingTable(message: string): boolean {
+  return /schema cache|does not exist/i.test(message)
+}
 
 export async function GET(req: NextRequest) {
   const user = await getAuthUser(req)
@@ -13,8 +20,8 @@ export async function GET(req: NextRequest) {
 
   let query = supabase
     .from('tasks')
-    .select('*, staff:assigned_to(name)')
-    .order('due_date', { ascending: true, nullsFirst: false })
+    .select('*')
+    .order('due_date', { ascending: true })
     .order('created_at', { ascending: false })
 
   if (assignedTo) query = query.eq('assigned_to', assignedTo)
@@ -22,8 +29,21 @@ export async function GET(req: NextRequest) {
 
   const { data, error } = await query
 
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 })
-  return NextResponse.json(data)
+  if (error) {
+    const hint = missingTable(error.message)
+      ? 'Run supabase/migrations/023_sales_targets_and_tasks.sql in the Supabase SQL editor.'
+      : undefined
+    return NextResponse.json({ error: error.message, hint }, { status: 500 })
+  }
+
+  const rows = await withStaffNames(supabase, data || [])
+  rows.sort((a, b) => {
+    if (!a.due_date && b.due_date) return 1
+    if (a.due_date && !b.due_date) return -1
+    if (a.due_date && b.due_date && a.due_date !== b.due_date) return a.due_date < b.due_date ? -1 : 1
+    return String(b.created_at || '').localeCompare(String(a.created_at || ''))
+  })
+  return NextResponse.json(rows)
 }
 
 export async function POST(req: NextRequest) {
@@ -45,9 +65,15 @@ export async function POST(req: NextRequest) {
       due_date: body.due_date || null,
       notes: body.notes || null,
     }])
-    .select('*, staff:assigned_to(name)')
+    .select('*')
     .single()
 
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 })
-  return NextResponse.json(data)
+  if (error) {
+    const hint = missingTable(error.message)
+      ? 'Run supabase/migrations/023_sales_targets_and_tasks.sql in the Supabase SQL editor.'
+      : undefined
+    return NextResponse.json({ error: error.message, hint }, { status: 500 })
+  }
+  const [row] = await withStaffNames(supabase, [data])
+  return NextResponse.json(row)
 }

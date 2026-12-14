@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getAuthUser } from '@/lib/auth'
-import { createServerClient } from '@/lib/supabase'
+import { getAuthUser } from '@/lib/auth-server'
+import { createServerClient } from '@/lib/supabase-admin'
 
 // GET /api/sourcing/feed?contract_id=xxx&limit=20
 // Returns all feed items with decision='pending', ordered by score desc

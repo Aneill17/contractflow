@@ -1,41 +1,20 @@
-import { createServerClient } from '@/lib/supabase'
-import { cookies } from 'next/headers'
-import { createClient } from '@supabase/supabase-js'
-import { NextRequest } from 'next/server'
+import { createBrowserClient } from '@supabase/ssr'
 
-export type UserRole = 'owner' | 'staff'
+// Client-safe helpers. Staff session checks live in lib/auth-server.ts
+// so this module can be imported from Client Components without the service-role key.
 
-export interface AuthUser {
-  id: string
-  email: string
-  role: UserRole
-  name: string
-}
-
-// Get authenticated user + role from request (for API routes)
-// AUTH TEMPORARILY BYPASSED — returns mock owner user
-export async function getAuthUser(_req: NextRequest): Promise<AuthUser | null> {
-  return {
-    id: 'bypass',
-    email: 'austin@eliasrangestays.ca',
-    role: 'owner',
-    name: 'Austin Neill',
-  }
-}
-
-// Client-side helper: get auth headers from supabase session
-// Import supabase browser client to avoid circular deps
 export async function getAuthHeaders(): Promise<Record<string, string>> {
   if (typeof window === 'undefined') return {}
   try {
-    const { createBrowserClient } = await import('@supabase/ssr')
-    const sb = createBrowserClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-    )
+    const url = process.env.NEXT_PUBLIC_SUPABASE_URL
+    const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+    if (!url || !anonKey) return {}
+    const sb = createBrowserClient(url, anonKey)
     const { data: { session } } = await sb.auth.getSession()
     return session?.access_token ? { Authorization: `Bearer ${session.access_token}` } : {}
-  } catch { return {} }
+  } catch {
+    return {}
+  }
 }
 
 // Strip financial fields from contract for staff role
