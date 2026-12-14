@@ -60,10 +60,11 @@ async function loadStaff(req: NextRequest): Promise<{ response: NextResponse; st
       getAll() {
         return req.cookies.getAll()
       },
-      setAll(cookiesToSet: { name: string; value: string; options?: Parameters<NextResponse['cookies']['set']>[2] }[]) {
+      setAll(cookiesToSet, headers) {
         cookiesToSet.forEach(({ name, value }) => req.cookies.set(name, value))
         response = NextResponse.next({ request: req })
         cookiesToSet.forEach(({ name, value, options }) => response.cookies.set(name, value, options))
+        Object.entries(headers).forEach(([key, value]) => response.headers.set(key, value))
       },
     },
   })

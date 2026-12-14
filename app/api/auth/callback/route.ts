@@ -10,23 +10,29 @@ export async function GET(req: NextRequest) {
 
   if (code) {
     const cookieStore = cookies()
+    let cacheHeaders: Record<string, string> = {}
     const supabase = createServerClient(
       process.env.NEXT_PUBLIC_SUPABASE_URL!,
       process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
       {
         cookies: {
           getAll() { return cookieStore.getAll() },
-          setAll(cookiesToSet: { name: string; value: string; options?: Record<string, unknown> }[]) {
+          setAll(cookiesToSet, headers) {
             cookiesToSet.forEach(({ name, value, options }) =>
-              cookieStore.set(name, value, options as Parameters<typeof cookieStore.set>[2])
+              cookieStore.set(name, value, options)
             )
+            cacheHeaders = headers
           },
         },
       }
     )
 
     const { error } = await supabase.auth.exchangeCodeForSession(code)
-    if (!error) return NextResponse.redirect(`${origin}${next}`)
+    if (!error) {
+      const redirect = NextResponse.redirect(`${origin}${next}`)
+      Object.entries(cacheHeaders).forEach(([key, value]) => redirect.headers.set(key, value))
+      return redirect
+    }
   }
 
   return NextResponse.redirect(`${origin}/login?error=auth`)

@@ -1,10 +1,15 @@
+import { unstable_noStore as noStore } from 'next/cache'
 import { NextRequest, NextResponse } from 'next/server'
 import { createServerClient } from '@/lib/supabase-admin'
 import { getAuthUser } from '@/lib/auth-server'
 import { contactWriteFromBody } from '@/lib/sales'
 
+export const dynamic = 'force-dynamic'
+export const revalidate = 0
+
 // GET /api/contacts — list all contacts with latest conversation + contract info
 export async function GET(req: NextRequest) {
+  noStore()
   const user = await getAuthUser(req)
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
@@ -31,11 +36,12 @@ export async function GET(req: NextRequest) {
     return { ...c, conversations: sorted, latest_conversation: sorted[0] ?? null }
   })
 
-  return NextResponse.json(enriched)
+  return NextResponse.json(enriched, { headers: { 'Cache-Control': 'private, no-store' } })
 }
 
 // POST /api/contacts — create a new contact
 export async function POST(req: NextRequest) {
+  noStore()
   const user = await getAuthUser(req)
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 

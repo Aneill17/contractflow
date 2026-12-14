@@ -1,3 +1,4 @@
+import { unstable_noStore as noStore } from 'next/cache'
 import { NextRequest, NextResponse } from 'next/server'
 import { getAuthUser } from '@/lib/auth-server'
 import { createServerClient } from '@/lib/supabase-admin'
@@ -5,6 +6,7 @@ import { loadContactIdentities, matchContact, type ContactIdentity } from '@/lib
 import { cleanText, contactWriteFromBody } from '@/lib/sales'
 
 export const dynamic = 'force-dynamic'
+export const revalidate = 0
 
 const MAX_ROWS = 500
 
@@ -14,6 +16,7 @@ const MAX_ROWS = 500
  * on name + company (case-insensitive). Omitted fields are left unchanged.
  */
 export async function POST(req: NextRequest) {
+  noStore()
   const user = await getAuthUser(req)
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 

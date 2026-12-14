@@ -1,13 +1,18 @@
+import { unstable_noStore as noStore } from 'next/cache'
 import { NextRequest, NextResponse } from 'next/server'
 import { createServerClient } from '@/lib/supabase-admin'
 import { getAuthUser } from '@/lib/auth-server'
 import { contactWriteFromBody } from '@/lib/sales'
+
+export const dynamic = 'force-dynamic'
+export const revalidate = 0
 
 // GET /api/contacts/[id] — single contact with full conversations list
 export async function GET(
   req: NextRequest,
   { params }: { params: { id: string } }
 ) {
+  noStore()
   const user = await getAuthUser(req)
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 

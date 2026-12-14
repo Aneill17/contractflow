@@ -1,9 +1,11 @@
+import { unstable_noStore as noStore } from 'next/cache'
 import { NextRequest, NextResponse } from 'next/server'
 import { getAuthUser } from '@/lib/auth-server'
 import { createServerClient } from '@/lib/supabase-admin'
 import { businessToday, isIsoDate } from '@/lib/sales'
 
 export const dynamic = 'force-dynamic'
+export const revalidate = 0
 
 function countBy(rows: Record<string, unknown>[], key: string): Record<string, number> {
   const counts: Record<string, number> = {}
@@ -22,6 +24,7 @@ function countBy(rows: Record<string, unknown>[], key: string): Record<string, n
  * Date defaults to today in America/Vancouver (BC).
  */
 export async function GET(req: NextRequest) {
+  noStore()
   const user = await getAuthUser(req)
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
@@ -106,5 +109,5 @@ export async function GET(req: NextRequest) {
       outcome: countBy(summaryRows, 'outcome'),
       project_status: countBy(summaryRows, 'project_status'),
     },
-  })
+  }, { headers: { 'Cache-Control': 'private, no-store' } })
 }

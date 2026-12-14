@@ -1381,9 +1381,9 @@ export default function ContactsPage() {
     try {
       const headers = await getAuthHeaders()
       const [cr, convR, ctR] = await Promise.all([
-        fetch('/api/contacts', { headers }),
-        fetch('/api/conversations', { headers }),
-        fetch('/api/contracts', { headers }),
+        fetch('/api/contacts', { headers, cache: 'no-store' }),
+        fetch('/api/conversations', { headers, cache: 'no-store' }),
+        fetch('/api/contracts', { headers, cache: 'no-store' }),
       ])
       if (cr.ok) setContacts(await cr.json())
       if (convR.ok) setConversations(await convR.json())

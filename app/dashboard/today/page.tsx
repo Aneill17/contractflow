@@ -209,7 +209,7 @@ export default function TodayPage() {
     setError('')
     try {
       const headers = await getAuthHeaders()
-      const res = await fetch(`/api/targets?date=${day}`, { headers })
+      const res = await fetch(`/api/targets?date=${day}`, { headers, cache: 'no-store' })
       const body = await res.json().catch(() => ({}))
       if (!res.ok) {
         const message = body.error || `Could not load ${day}`
