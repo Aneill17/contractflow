@@ -355,6 +355,7 @@ export default function HomePage() {
         {/* Owner nav — always visible */}
         <div style={{ marginTop: 8, borderTop: '1px solid rgba(255,255,255,0.08)', paddingTop: 8 }}>
           {[
+            { href: '/dashboard/today',      icon: '☎', label: 'Today', disabled: false },
             { href: '/dashboard/contacts',   icon: '🗒️', label: 'CRM / Contacts', disabled: false },
             { href: '/dashboard/units',       icon: '🏘️', label: 'Units',       disabled: false },
             { href: '/dashboard/ap-ar',        icon: '💰', label: 'AP / AR',     disabled: false },

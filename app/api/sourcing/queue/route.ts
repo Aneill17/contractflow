@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getAuthUser } from '@/lib/auth'
-import { createServerClient } from '@/lib/supabase'
+import { getAuthUser } from '@/lib/auth-server'
+import { createServerClient } from '@/lib/supabase-admin'
 
 // GET /api/sourcing/queue
 // Returns all sourcing_leads queued for messaging (new status, queued_for_messaging=true)

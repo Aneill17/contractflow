@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getAuthUser } from '@/lib/auth'
+import { getAuthUser } from '@/lib/auth-server'
 
 function detectSource(url: string): string {
   if (url.includes('facebook.com')) return 'facebook'

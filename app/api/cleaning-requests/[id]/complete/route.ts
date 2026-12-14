@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { createServerClient } from '@/lib/supabase'
-import { getAuthUser } from '@/lib/auth'
+import { createServerClient } from '@/lib/supabase-admin'
+import { getAuthUser } from '@/lib/auth-server'
 import { notifyUnitCleaned } from '@/lib/slack'
 
 // POST /api/cleaning-requests/[id]/complete — mark a cleaning request as completed

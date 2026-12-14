@@ -51,9 +51,11 @@ git push -u origin main
 
 | Variable | Value |
 |----------|-------|
-| `NEXT_PUBLIC_SUPABASE_URL` | `https://dfcsqpgltjlbzdwxughu.supabase.co` |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | `eyJhbGci...` (your full key) |
-| `RESEND_API_KEY` | `re_bFdt6A7r...` (your full key) |
+| `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL (Settings → API) |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase anon key (Settings → API). Safe to expose to the browser. |
+| `SUPABASE_SERVICE_ROLE_KEY` | Supabase service-role key. Server only. Rotate if it was ever committed. |
+| `ASSISTANT_API_KEY` | Long random string. The assistant sends it as `x-api-key`. |
+| `RESEND_API_KEY` | Resend API key. Rotate if it was ever committed. |
 | `NEXT_PUBLIC_APP_URL` | `https://your-app.vercel.app` (update after first deploy) |
 
 3. Click **Deploy**
@@ -93,6 +95,26 @@ After your first Vercel deployment, you'll get a URL like `https://contractflow-
 | Both signatures applied | Fully executed confirmation |
 
 ---
+
+## Assistant API
+
+These routes require a staff session (cookie or `Authorization: Bearer`) or the `x-api-key` header set to `ASSISTANT_API_KEY`. Do not build Gmail, LinkedIn, or Calendar sync in the app — an external assistant pushes events here.
+
+### `POST /api/ingest`
+
+Log a conversation. Find the contact by `contact_id`, `email`, or `linkedin_url`, and create the contact when none matches. `type` is `call`, `text`, `email`, `meeting`, `in_person`, `voicemail`, `linkedin`, or `other`. Send `source` and `external_id` together; a repeat of that pair returns the existing row (`deduped: true`) instead of inserting again. Optional `outcome`, `next_step`, and `next_step_date` update the contact.
+
+### `GET /api/targets?date=YYYY-MM-DD`
+
+Call list for that day (`call_date`), ordered by priority (1 first). The date defaults to today in `America/Vancouver`. The response also includes `follow_ups` due on or before that day and a `summary` of counts by contact status, outcome, and project status.
+
+### `POST /api/targets/bulk`
+
+Body: `{ "targets": [ { "name", "email", "company", ...sales fields } ] }`. Upserts up to 500 contacts. A row matches an existing contact on email, otherwise on name + company. Fields you omit are left as they are.
+
+## Today
+
+`/dashboard/today` is the page you land on after login. It lists the day's targets, click-to-call / email / LinkedIn, the opener and voicemail script, one-tap outcome logging, follow-ups, and pipeline counts.
 
 ## Local Development
 

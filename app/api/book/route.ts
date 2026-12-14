@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { createServerClient } from '@/lib/supabase'
+import { createServerClient } from '@/lib/supabase-admin'
 import { sendBookingConfirmationEmail, sendBookingNotificationEmail } from '@/lib/emails'
 import { sendSlackNotification } from '@/lib/slack'
 

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { createServerClient } from '@/lib/supabase'
+import { createServerClient } from '@/lib/supabase-admin'
 import { sendQuoteApprovedEmail } from '@/lib/emails'
 
 export async function GET(_: NextRequest, { params }: { params: { token: string } }) {

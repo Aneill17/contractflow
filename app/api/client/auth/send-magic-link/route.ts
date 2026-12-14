@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { createServerClient } from '@/lib/supabase'
+import { createServerClient } from '@/lib/supabase-admin'
 import { generateMagicToken } from '@/lib/clientAuth'
 import { Resend } from 'resend'
 
-const resend = new Resend(process.env.RESEND_API_KEY)
+const resend = new Resend(process.env.RESEND_API_KEY || 're_missing_key')
 const FROM = 'Elias Range Stays <contracts@team.eliasrangestays.ca>'
 const APP_URL =
   process.env.NODE_ENV === 'production'

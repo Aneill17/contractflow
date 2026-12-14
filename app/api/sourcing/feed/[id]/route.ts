@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getAuthUser } from '@/lib/auth'
-import { createServerClient } from '@/lib/supabase'
+import { getAuthUser } from '@/lib/auth-server'
+import { createServerClient } from '@/lib/supabase-admin'
 
 // PATCH /api/sourcing/feed/[id]
 // body: { decision: 'accepted' | 'denied', deny_reason?: string, contract_id?: string }

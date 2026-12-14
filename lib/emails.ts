@@ -5,7 +5,7 @@ const APP_BASE = process.env.NODE_ENV === 'production'
   ? 'https://contractflow-omega.vercel.app'
   : (process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000')
 
-const resend = new Resend(process.env.RESEND_API_KEY)
+const resend = new Resend(process.env.RESEND_API_KEY || 're_missing_key')
 const FROM = process.env.FROM_EMAIL || 'Elias Range Stays <contracts@team.eliasrangestays.ca>'
 const AUSTIN = 'austin@eliasrangestays.ca'
 // Hardcoded production URL — avoids all Vercel env var / build-time substitution issues

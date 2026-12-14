@@ -302,3 +302,32 @@ export interface QuoteRequest {
   status: 'pending' | 'reviewed' | 'converted'
   created_at: string
 }
+
+export type {
+  Province,
+  ProjectStatus,
+  CallOutcome,
+  LinkedInStatus,
+  ConversationType,
+  ContactStatus,
+  ContactSource,
+} from '@/lib/sales'
+
+/** Sales-call fields stored on contacts. See migration 023. */
+export interface ContactSalesFields {
+  linkedin_url?: string | null
+  project_name?: string | null
+  project_location?: string | null
+  province?: 'BC' | 'AB' | null
+  project_status?: 'tendering' | 'awarded' | 'preconstruction' | 'underway' | 'pipeline' | null
+  project_est_start?: string | null
+  priority?: number | null
+  call_date?: string | null
+  suggested_opener?: string | null
+  voicemail_script?: string | null
+  outcome?: 'no_answer' | 'voicemail' | 'connected' | 'meeting_booked' | 'not_interested' | 'wrong_contact' | 'follow_up' | 'quote_requested' | null
+  next_step?: string | null
+  next_step_date?: string | null
+  linkedin_status?: 'not_connected' | 'requested' | 'connected' | 'messaged' | 'replied' | null
+  source_url?: string | null
+}

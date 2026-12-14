@@ -5,7 +5,8 @@ import { cookies } from 'next/headers'
 export async function GET(req: NextRequest) {
   const { searchParams, origin } = new URL(req.url)
   const code = searchParams.get('code')
-  const next = searchParams.get('next') ?? '/'
+  const requested = searchParams.get('next') ?? '/dashboard/today'
+  const next = requested.startsWith('/') && !requested.startsWith('//') ? requested : '/dashboard/today'
 
   if (code) {
     const cookieStore = cookies()

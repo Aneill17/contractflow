@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { createServerClient } from '@/lib/supabase'
-import { getAuthUser, stripFinancials } from '@/lib/auth'
+import { createServerClient } from '@/lib/supabase-admin'
+import { getAuthUser } from '@/lib/auth-server'
+import { stripFinancials } from '@/lib/auth'
 
 export async function GET(req: NextRequest) {
   const user = await getAuthUser(req)

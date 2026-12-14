@@ -1,11 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { getAuthUser } from '@/lib/auth-server'
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!
 const SERVICE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY!
 
-// One-shot migration endpoint — protected by secret token
-// Run via: POST /api/migrate  { "secret": "ers-migrate-2024" }
+// One-shot migration endpoint — staff session or assistant key, plus the legacy token.
 export async function POST(req: NextRequest) {
+  const user = await getAuthUser(req)
+  if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+
   const body = await req.json().catch(() => ({}))
   if (body.secret !== 'ers-migrate-2024') {
     return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
@@ -69,6 +72,9 @@ export async function POST(req: NextRequest) {
 }
 
 export async function GET(req: NextRequest) {
+  const user = await getAuthUser(req)
+  if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+
   const { searchParams } = new URL(req.url)
   if (searchParams.get('secret') !== 'ers-migrate-2024') {
     return NextResponse.json({ error: 'Forbidden' }, { status: 403 })

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { createServerClient } from '@/lib/supabase'
+import { createServerClient } from '@/lib/supabase-admin'
 import { requireClientSession } from '@/lib/clientApiAuth'
 
 // GET /api/client/contracts — list contracts for the authenticated client company
