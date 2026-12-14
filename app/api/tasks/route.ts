@@ -1,15 +1,18 @@
+import { unstable_noStore as noStore } from 'next/cache'
 import { NextRequest, NextResponse } from 'next/server'
 import { getAuthUser } from '@/lib/auth-server'
 import { createServerClient } from '@/lib/supabase-admin'
 import { withStaffNames } from '@/lib/taskRows'
 
 export const dynamic = 'force-dynamic'
+export const revalidate = 0
 
 function missingTable(message: string): boolean {
   return /schema cache|does not exist/i.test(message)
 }
 
 export async function GET(req: NextRequest) {
+  noStore()
   const user = await getAuthUser(req)
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
@@ -43,10 +46,11 @@ export async function GET(req: NextRequest) {
     if (a.due_date && b.due_date && a.due_date !== b.due_date) return a.due_date < b.due_date ? -1 : 1
     return String(b.created_at || '').localeCompare(String(a.created_at || ''))
   })
-  return NextResponse.json(rows)
+  return NextResponse.json(rows, { headers: { 'Cache-Control': 'private, no-store' } })
 }
 
 export async function POST(req: NextRequest) {
+  noStore()
   const user = await getAuthUser(req)
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 

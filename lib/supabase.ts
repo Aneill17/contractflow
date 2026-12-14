@@ -1,6 +1,7 @@
+import type { SupabaseClient } from '@supabase/supabase-js'
 import { createBrowserClient } from '@supabase/ssr'
 
-type BrowserClient = ReturnType<typeof createBrowserClient>
+type BrowserClient = SupabaseClient
 
 let browserClient: BrowserClient | null = null
 
@@ -19,10 +20,10 @@ function browserClientInstance(): BrowserClient {
  * Browser Supabase client. Session cookies come from @supabase/ssr so
  * middleware can see the login. The service-role key is not in this module.
  */
-export const supabase = new Proxy({} as BrowserClient, {
+export const supabase: BrowserClient = new Proxy({} as BrowserClient, {
   get(_target, prop, receiver) {
     const client = browserClientInstance()
     const value = Reflect.get(client, prop, receiver)
-    return typeof value === 'function' ? (value as (...args: unknown[]) => unknown).bind(client) : value
+    return typeof value === 'function' ? value.bind(client) : value
   },
-}) as BrowserClient
+})

@@ -13,5 +13,9 @@ export function createServerClient(): SupabaseClient {
   }
   return createClient(url, serviceKey, {
     auth: { persistSession: false, autoRefreshToken: false },
+    global: {
+      // Next.js patches fetch and caches GET requests. CRM reads must hit Postgres.
+      fetch: (input, init) => fetch(input, { ...init, cache: 'no-store' }),
+    },
   })
 }

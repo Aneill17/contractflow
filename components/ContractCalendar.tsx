@@ -15,7 +15,8 @@ export default function ContractCalendar({ contract: c }: { contract: Contract }
   const [ym, setYm] = useState({ y: start.getFullYear(), m: start.getMonth() })
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data: { session } }) => {
+    supabase.auth.getSession().then((result) => {
+      const session = result.data.session
       const h: Record<string, string> = session?.access_token ? { Authorization: `Bearer ${session.access_token}` } : {}
       fetch(`/api/contract-units?contract_id=${c.id}`, { headers: h })
         .then(r => r.ok ? r.json() : [])

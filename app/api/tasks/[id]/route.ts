@@ -1,11 +1,14 @@
+import { unstable_noStore as noStore } from 'next/cache'
 import { NextRequest, NextResponse } from 'next/server'
 import { getAuthUser } from '@/lib/auth-server'
 import { createServerClient } from '@/lib/supabase-admin'
 import { withStaffNames } from '@/lib/taskRows'
 
 export const dynamic = 'force-dynamic'
+export const revalidate = 0
 
 export async function PATCH(req: NextRequest, { params }: { params: { id: string } }) {
+  noStore()
   const user = await getAuthUser(req)
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
@@ -37,6 +40,7 @@ export async function PATCH(req: NextRequest, { params }: { params: { id: string
 }
 
 export async function DELETE(req: NextRequest, { params }: { params: { id: string } }) {
+  noStore()
   const user = await getAuthUser(req)
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
