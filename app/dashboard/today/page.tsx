@@ -293,6 +293,8 @@ export default function TodayPage() {
           </div>
           <nav className="today-nav" style={{ display: 'flex', gap: 4, overflowX: 'auto', marginTop: 12 }}>
             <a href="/dashboard/today" aria-current="page">Today</a>
+            <a href="/dashboard/projects">Projects</a>
+            <a href="/dashboard/funnel">Funnel</a>
             <a href="/dashboard/calls">Calls</a>
             <a href="/dashboard/calls/script">Script</a>
             <a href="/dashboard/contacts">Contacts</a>

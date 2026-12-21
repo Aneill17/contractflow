@@ -356,6 +356,8 @@ export default function HomePage() {
         <div style={{ marginTop: 8, borderTop: '1px solid rgba(255,255,255,0.08)', paddingTop: 8 }}>
           {[
             { href: '/dashboard/today',      icon: '☎', label: 'Today', disabled: false },
+            { href: '/dashboard/projects',   icon: '▣', label: 'Projects', disabled: false },
+            { href: '/dashboard/funnel',     icon: '▽', label: 'Funnel', disabled: false },
             { href: '/dashboard/calls',      icon: '🎧', label: 'Calls', disabled: false },
             { href: '/dashboard/calls/script', icon: '✎', label: 'Script', disabled: false },
             { href: '/dashboard/contacts',   icon: '🗒️', label: 'CRM / Contacts', disabled: false },

@@ -1,0 +1,3173 @@
+{
+  "generated_at": "2026-12-21",
+  "projects": [
+    {
+      "external_id": "BC-01",
+      "name": "UHNBC Acute Care Tower – Phase 1",
+      "province": "BC",
+      "city_region": "Prince George, Northern BC",
+      "sector": "Healthcare",
+      "est_value": "$1.579B",
+      "stage": "mobilizing",
+      "start_completion_window": "Tower construction starts early 2027 (old health-unit building demolition began Dec 10, 2026). Opening targeted winter 2031 (earlier research).",
+      "owner_proponent": "Northern Health; Infrastructure BC",
+      "primary_gcs": "EllisDon (Alliance Construction Contractor)",
+      "known_subtrades": "PML Professional Mechanical (Mechanical), Houle Electric (Electrical); other trades acquiring",
+      "housing_need": "High",
+      "why_crews_needed": "Northern BC regional hub. A 4–5 year hospital build will pull specialty trades (concrete, steel, envelope, interiors, M&E) from the Lower Mainland and Alberta.",
+      "source_url": "https://www.princegeorgecitizen.com/local-news/northern-health-gives-acute-care-tower-update-as-construction-looms-13117669",
+      "tier": 2,
+      "fit_score": 4,
+      "urgency_score": 4,
+      "pain_score": 4,
+      "likelihood_score": 3,
+      "notes": "Northern BC regional hub. A 4–5 year hospital build will pull specialty trades (concrete, steel, envelope, interiors, M&E) from the Lower Mainland and Alberta.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "Northern Health",
+          "side": "owner"
+        },
+        {
+          "name": "Infrastructure BC",
+          "side": "owner"
+        },
+        {
+          "name": "EllisDon (Alliance Construction Contractor)",
+          "side": "gc"
+        },
+        {
+          "name": "PML Professional Mechanical (Mechanical)",
+          "side": "sub_trade"
+        },
+        {
+          "name": "Houle Electric (Electrical)",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "BC-02",
+      "name": "Port Hardy Hospital Expansion & Rejuvenation",
+      "province": "BC",
+      "city_region": "Port Hardy, North Vancouver Island",
+      "sector": "Healthcare",
+      "est_value": "~$45M (Dodge, per earlier research; not re-verified today)",
+      "stage": "tendering",
+      "start_completion_window": "Construction start anticipated late fall 2026 (MWRHD, Oct 2026). Civil/earthworks package TP01 posted Dec 16, 2026, closes Jan 19, 2027. Completion targeted Q4 2029 (earlier research).",
+      "owner_proponent": "Island Health",
+      "primary_gcs": "K'awat'si Construction Company (CM / GC)",
+      "known_subtrades": "Civil/earthworks TP01 tendering (closes Jan 19, 2027); M&E trades TBD",
+      "housing_need": "High",
+      "why_crews_needed": "Remote North Island with a small local labour pool, so trades travel from the Island south or the Lower Mainland.",
+      "source_url": "https://bids.bidsandtenders.ca/Module/Tenders/en/Tender/Detail/2d775bdd-9978-4064-9cd0-00980f4531de",
+      "tier": 2,
+      "fit_score": 4,
+      "urgency_score": 4,
+      "pain_score": 4,
+      "likelihood_score": 3,
+      "notes": "Remote North Island with a small local labour pool, so trades travel from the Island south or the Lower Mainland.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "Island Health",
+          "side": "owner"
+        },
+        {
+          "name": "K'awat'si Construction Company (CM / GC)",
+          "side": "gc"
+        },
+        {
+          "name": "2027)",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "BC-03",
+      "name": "Cariboo Memorial Hospital Redevelopment – Phase 2 renovations",
+      "province": "BC",
+      "city_region": "Williams Lake, Cariboo",
+      "sector": "Healthcare",
+      "est_value": "~$366M Phases 1+2 (earlier research)",
+      "stage": "mobilizing",
+      "start_completion_window": "Phase 1 addition opens early 2027. Phase 2 renovations planned from fall 2026 through 2029.",
+      "owner_proponent": "Interior Health; Cariboo Chilcotin RHD",
+      "primary_gcs": "Graham (Design-Build Phase 1 / CM Phase 2)",
+      "known_subtrades": "Pitt Meadows Plumbing (Mechanical), Houle Electric (Electrical); Phase 2 renovation trades acquiring",
+      "housing_need": "High",
+      "why_crews_needed": "Rural Cariboo. Graham notes the 'remote location and labour shortages' itself. Renovation trades run about 2+ years.",
+      "source_url": "https://www.grahambuilds.com/news/cariboo-memorial-hospital-construction-project-update/",
+      "tier": 2,
+      "fit_score": 4,
+      "urgency_score": 4,
+      "pain_score": 4,
+      "likelihood_score": 3,
+      "notes": "Rural Cariboo. Graham notes the 'remote location and labour shortages' itself. Renovation trades run about 2+ years.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "Interior Health",
+          "side": "owner"
+        },
+        {
+          "name": "Cariboo Chilcotin RHD",
+          "side": "owner"
+        },
+        {
+          "name": "Graham (Design-Build Phase 1 / CM Phase 2)",
+          "side": "gc"
+        },
+        {
+          "name": "Pitt Meadows Plumbing (Mechanical)",
+          "side": "sub_trade"
+        },
+        {
+          "name": "Houle Electric (Electrical)",
+          "side": "sub_trade"
+        },
+        {
+          "name": "Phase 2 renovation trades acquiring",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "BC-04",
+      "name": "Kamloops Cancer Centre (+ RIH oncology clinic/pharmacy upgrade)",
+      "province": "BC",
+      "city_region": "Kamloops, Thompson",
+      "sector": "Healthcare",
+      "est_value": "~$386M",
+      "stage": "trades_acquiring",
+      "start_completion_window": "Under construction since late 2025. Clinical building roof poured Dec 2026; electrical/plumbing rough-in on lower levels. Construction wraps fall 2028; patients Dec 2028. RIH oncology clinic/pharmacy upgrade starts spring 2027.",
+      "owner_proponent": "Interior Health / BC Cancer (PHSA)",
+      "primary_gcs": "EllisDon",
+      "known_subtrades": "Interiors & M&E sub-trades mobilizing; RIH upgrade trades acquiring",
+      "housing_need": "High",
+      "why_crews_needed": "Interior BC hub. Specialist trades (LINAC shielding, interiors, M&E) come from the Lower Mainland. The second campus scope starts spring 2027.",
+      "source_url": "https://cfjctoday.com/2026/12/10/as-new-facility-materializes-next-to-rih-future-of-kamloops-cancer-care-grows-clearer/",
+      "tier": 2,
+      "fit_score": 4,
+      "urgency_score": 5,
+      "pain_score": 4,
+      "likelihood_score": 3,
+      "notes": "Interior BC hub. Specialist trades (LINAC shielding, interiors, M&E) come from the Lower Mainland. The second campus scope starts spring 2027.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "Interior Health / BC Cancer (PHSA)",
+          "side": "owner"
+        },
+        {
+          "name": "EllisDon",
+          "side": "gc"
+        },
+        {
+          "name": "RIH upgrade trades acquiring",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "BC-05",
+      "name": "Ladore Spillway Seismic Upgrade (BC Hydro)",
+      "province": "BC",
+      "city_region": "Campbell River, Vancouver Island",
+      "sector": "Energy/Hydro/Transmission",
+      "est_value": "$379M",
+      "stage": "trades_acquiring",
+      "start_completion_window": "Construction began early 2025. Completion planned 2028.",
+      "owner_proponent": "BC Hydro",
+      "primary_gcs": "Aecon EBC General Partnership",
+      "known_subtrades": "Civil, concrete, hydro-mechanical sub-trades",
+      "housing_need": "High",
+      "why_crews_needed": "North Island dam work. Specialist civil, gate and electrical crews rotate in, and three BC Hydro dam projects run in the same area through 2028–2030.",
+      "source_url": "https://www.bchydro.com/energy-in-bc/projects/campbell-river-projects.html",
+      "tier": 2,
+      "fit_score": 4,
+      "urgency_score": 5,
+      "pain_score": 4,
+      "likelihood_score": 3,
+      "notes": "North Island dam work. Specialist civil, gate and electrical crews rotate in, and three BC Hydro dam projects run in the same area through 2028–2030.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "BC Hydro",
+          "side": "owner"
+        },
+        {
+          "name": "Aecon EBC General Partnership",
+          "side": "gc"
+        },
+        {
+          "name": "Civil, concrete, hydro-mechanical sub-trades",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "BC-06",
+      "name": "John Hart Dam Seismic Upgrade (BC Hydro)",
+      "province": "BC",
+      "city_region": "Campbell River, Vancouver Island",
+      "sector": "Energy/Hydro/Transmission",
+      "est_value": "$923M",
+      "stage": "trades_acquiring",
+      "start_completion_window": "Construction started July 2023. Completion anticipated 2030.",
+      "owner_proponent": "BC Hydro",
+      "primary_gcs": "Aecon EBC General Partnership",
+      "known_subtrades": "Civil, geotechnical, concrete & electrical sub-trades",
+      "housing_need": "High",
+      "why_crews_needed": "Multi-year North Island dam project running to 2030 with rotating specialist crews.",
+      "source_url": "https://www.bchydro.com/energy-in-bc/projects/campbell-river-projects.html",
+      "tier": 2,
+      "fit_score": 4,
+      "urgency_score": 5,
+      "pain_score": 4,
+      "likelihood_score": 3,
+      "notes": "Multi-year North Island dam project running to 2030 with rotating specialist crews.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "BC Hydro",
+          "side": "owner"
+        },
+        {
+          "name": "Aecon EBC General Partnership",
+          "side": "gc"
+        },
+        {
+          "name": "Civil, geotechnical, concrete & electrical sub-trades",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "BC-07",
+      "name": "Strathcona Dam Water Discharge Upgrade (BC Hydro)",
+      "province": "BC",
+      "city_region": "Campbell River, Vancouver Island",
+      "sector": "Energy/Hydro/Transmission",
+      "est_value": "$575M",
+      "stage": "trades_acquiring",
+      "start_completion_window": "Contractor mobilized Nov 2025; drilling/blasting from Jan 2026. New channel and gates targeted in service 2028; project completion planned 2029.",
+      "owner_proponent": "BC Hydro",
+      "primary_gcs": "Flatiron Constructors Canada",
+      "known_subtrades": "Heavy civil, marine/dam concrete & mechanical sub-trades",
+      "housing_need": "High",
+      "why_crews_needed": "North Island dam work. Heavy civil crews from outside the region, running through 2028–29.",
+      "source_url": "https://majorprojects.ca/wp-content/uploads/2025/12/1-Strathcona-Project-Construction-Report.pdf",
+      "tier": 2,
+      "fit_score": 4,
+      "urgency_score": 5,
+      "pain_score": 4,
+      "likelihood_score": 3,
+      "notes": "North Island dam work. Heavy civil crews from outside the region, running through 2028–29.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "BC Hydro",
+          "side": "owner"
+        },
+        {
+          "name": "Flatiron Constructors Canada",
+          "side": "gc"
+        },
+        {
+          "name": "Heavy civil, marine/dam concrete & mechanical sub-trades",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "BC-08",
+      "name": "Kamloops Centre for the Arts",
+      "province": "BC",
+      "city_region": "Kamloops, Thompson",
+      "sector": "Commercial/Institutional",
+      "est_value": "~$211M",
+      "stage": "trades_acquiring",
+      "start_completion_window": "Construction in full gear from Feb 2026 (excavation through 2026). Completion 2029 (earlier research).",
+      "owner_proponent": "City of Kamloops",
+      "primary_gcs": "Clark Builders",
+      "known_subtrades": "Collins Steel (Structural Steel, Edmonton), KERR Interior Systems (Interiors, Edmonton); additional trades acquiring",
+      "housing_need": "High",
+      "why_crews_needed": "Edmonton-based steel and interiors partners (Collins Steel, KERR Interior) will need Kamloops housing through 2029.",
+      "source_url": "https://www.clarkbuilders.com/kamloops-centre-for-the-arts",
+      "tier": 2,
+      "fit_score": 4,
+      "urgency_score": 5,
+      "pain_score": 4,
+      "likelihood_score": 3,
+      "notes": "Edmonton-based steel and interiors partners (Collins Steel, KERR Interior) will need Kamloops housing through 2029.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "City of Kamloops",
+          "side": "owner"
+        },
+        {
+          "name": "Clark Builders",
+          "side": "gc"
+        },
+        {
+          "name": "Collins Steel (Structural Steel",
+          "side": "sub_trade"
+        },
+        {
+          "name": "Edmonton)",
+          "side": "sub_trade"
+        },
+        {
+          "name": "KERR Interior Systems (Interiors",
+          "side": "sub_trade"
+        },
+        {
+          "name": "additional trades acquiring",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "BC-17",
+      "name": "East Kootenay Regional Hospital Oncology & Renal Expansion",
+      "province": "BC",
+      "city_region": "Cranbrook, East Kootenays",
+      "sector": "Healthcare",
+      "est_value": "N/A",
+      "stage": "tendering",
+      "start_completion_window": "RFQ closes Dec 21, 2026. Contract award anticipated Dec 2027 (earlier research).",
+      "owner_proponent": "Interior Health; Infrastructure BC",
+      "primary_gcs": "RFP / TBD (Procurement / Design)",
+      "known_subtrades": "Acquiring / TBD",
+      "housing_need": "High",
+      "why_crews_needed": "Remote Kootenay site, so travelling trades are likely. But construction is probably 2028, so this is a relationship play.",
+      "source_url": "https://www.infrastructurebc.com/project/east-kootenay-regional-hospital-oncology-and-renal-expansion-project/",
+      "tier": 2,
+      "fit_score": 4,
+      "urgency_score": 4,
+      "pain_score": 4,
+      "likelihood_score": 3,
+      "notes": "Remote Kootenay site, so travelling trades are likely. But construction is probably 2028, so this is a relationship play.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "Interior Health",
+          "side": "owner"
+        },
+        {
+          "name": "Infrastructure BC",
+          "side": "owner"
+        },
+        {
+          "name": "RFP / TBD (Procurement / Design)",
+          "side": "gc"
+        },
+        {
+          "name": "Acquiring / TBD",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "BC-18",
+      "name": "Lantzville Long-Term Care Home (298 Beds)",
+      "province": "BC",
+      "city_region": "Lantzville / Nanaimo Region, Vancouver Island",
+      "sector": "Healthcare",
+      "est_value": "$350M",
+      "stage": "under_construction",
+      "start_completion_window": "Sept 2026 – 2029",
+      "owner_proponent": "Island Health / BC Ministry of Infrastructure",
+      "primary_gcs": "Island Health / Province Design-Build (Awarded)",
+      "known_subtrades": "Structural, envelope, M&E & interior trades mobilizing",
+      "housing_need": "High",
+      "why_crews_needed": "6-storey, 298-bed regional care home + 18-bed hospice on Central Vancouver Island; multi-year build draws specialty trades from Victoria and the Lower Mainland.",
+      "source_url": "https://news.gov.bc.ca/releases/2026INF0034-001103",
+      "tier": 3,
+      "fit_score": 4,
+      "urgency_score": 3,
+      "pain_score": 4,
+      "likelihood_score": 3,
+      "notes": "6-storey, 298-bed regional care home + 18-bed hospice on Central Vancouver Island; multi-year build draws specialty trades from Victoria and the Lower Mainland.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "Island Health / BC Ministry of Infrastructure",
+          "side": "owner"
+        },
+        {
+          "name": "Island Health / Province Design-Build (Awarded)",
+          "side": "gc"
+        },
+        {
+          "name": "Structural, envelope",
+          "side": "sub_trade"
+        },
+        {
+          "name": "M&E & interior trades mobilizing",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "BC-19",
+      "name": "Cranbrook – Dr. F.W. Green Memorial Home LTC Replacement (148 Beds)",
+      "province": "BC",
+      "city_region": "Cranbrook, East Kootenay",
+      "sector": "Healthcare",
+      "est_value": "N/A",
+      "stage": "under_construction",
+      "start_completion_window": "Sept 2025 – 2028",
+      "owner_proponent": "Interior Health",
+      "primary_gcs": "Interior Health CM Contract (Awarded)",
+      "known_subtrades": "M&E, framing, envelope & finishing trades mobilizing",
+      "housing_need": "High",
+      "why_crews_needed": "Remote East Kootenay hub with limited local institutional trade capacity; 148-bed healthcare build requires travelling crews from Okanagan and Alberta.",
+      "source_url": "https://www2.gov.bc.ca/gov/content/health/accessing-health-care/capital-projects",
+      "tier": 3,
+      "fit_score": 4,
+      "urgency_score": 3,
+      "pain_score": 4,
+      "likelihood_score": 3,
+      "notes": "Remote East Kootenay hub with limited local institutional trade capacity; 148-bed healthcare build requires travelling crews from Okanagan and Alberta.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "Interior Health",
+          "side": "owner"
+        },
+        {
+          "name": "Interior Health CM Contract (Awarded)",
+          "side": "gc"
+        },
+        {
+          "name": "M&E, framing, envelope & finishing trades mobilizing",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "BC-20",
+      "name": "Penticton New Long-Term Care Home (200 Beds)",
+      "province": "BC",
+      "city_region": "Penticton, South Okanagan",
+      "sector": "Healthcare",
+      "est_value": "N/A",
+      "stage": "trades_acquiring",
+      "start_completion_window": "2026 – 2029",
+      "owner_proponent": "Interior Health",
+      "primary_gcs": "RFP / TBD (Procurement)",
+      "known_subtrades": "Acquiring / TBD",
+      "housing_need": "High",
+      "why_crews_needed": "Large 200-bed institutional seniors care build in South Okanagan; requires travelling mechanical, electrical, concrete, and framing crews across multi-year schedule.",
+      "source_url": "https://www2.gov.bc.ca/gov/content/health/accessing-health-care/capital-projects",
+      "tier": 2,
+      "fit_score": 4,
+      "urgency_score": 5,
+      "pain_score": 4,
+      "likelihood_score": 3,
+      "notes": "Large 200-bed institutional seniors care build in South Okanagan; requires travelling mechanical, electrical, concrete, and framing crews across multi-year schedule.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "Interior Health",
+          "side": "owner"
+        },
+        {
+          "name": "RFP / TBD (Procurement)",
+          "side": "gc"
+        },
+        {
+          "name": "Acquiring / TBD",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "BC-22",
+      "name": "Dawson Creek & District Hospital Replacement",
+      "province": "BC",
+      "city_region": "Dawson Creek, Peace River",
+      "sector": "Healthcare",
+      "est_value": "$590M",
+      "stage": "under_construction",
+      "start_completion_window": "2023 – 2027",
+      "owner_proponent": "Northern Health / Peace River RHD",
+      "primary_gcs": "Graham Design Builders",
+      "known_subtrades": "Finishing, commissioning, M&E & hospital systems trades active through 2027",
+      "housing_need": "High",
+      "why_crews_needed": "Remote Northeast BC regional hospital; relies heavily on out-of-region rotational and travelling specialty trades from Alberta and southern BC.",
+      "source_url": "https://www2.gov.bc.ca/gov/content/health/accessing-health-care/capital-projects",
+      "tier": 3,
+      "fit_score": 4,
+      "urgency_score": 3,
+      "pain_score": 4,
+      "likelihood_score": 3,
+      "notes": "Remote Northeast BC regional hospital; relies heavily on out-of-region rotational and travelling specialty trades from Alberta and southern BC.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "Northern Health / Peace River RHD",
+          "side": "owner"
+        },
+        {
+          "name": "Graham Design Builders",
+          "side": "gc"
+        },
+        {
+          "name": "Finishing, commissioning",
+          "side": "sub_trade"
+        },
+        {
+          "name": "M&E & hospital systems trades active through 2027",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "BC-23",
+      "name": "Cowichan District Hospital Replacement",
+      "province": "BC",
+      "city_region": "Duncan, Vancouver Island",
+      "sector": "Healthcare",
+      "est_value": "$1.45B",
+      "stage": "under_construction",
+      "start_completion_window": "2023 – 2027",
+      "owner_proponent": "Island Health / Infrastructure BC",
+      "primary_gcs": "EllisDon (Nuts'a'maat Alliance)",
+      "known_subtrades": "Houle Electric, Maxwell Floors, PML & major interior/commissioning trades",
+      "housing_need": "High",
+      "why_crews_needed": "Flagship regional hospital build on Vancouver Island (existing Elias Range case study corridor); interior finishing & commissioning crews active into 2027.",
+      "source_url": "https://www.houle.ca/projects/cowichan-district-hospital-redevelopment",
+      "tier": 3,
+      "fit_score": 4,
+      "urgency_score": 3,
+      "pain_score": 4,
+      "likelihood_score": 3,
+      "notes": "Flagship regional hospital build on Vancouver Island (existing Elias Range case study corridor); interior finishing & commissioning crews active into 2027.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "Island Health / Infrastructure BC",
+          "side": "owner"
+        },
+        {
+          "name": "EllisDon (Nuts'a'maat Alliance)",
+          "side": "gc"
+        },
+        {
+          "name": "Houle Electric",
+          "side": "sub_trade"
+        },
+        {
+          "name": "Maxwell Floors",
+          "side": "sub_trade"
+        },
+        {
+          "name": "PML & major interior/commissioning trades",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "BC-24",
+      "name": "Kitimat Specialized Long-Term Care Home",
+      "province": "BC",
+      "city_region": "Kitimat, Northwest BC",
+      "sector": "Healthcare",
+      "est_value": "N/A",
+      "stage": "pre_award",
+      "start_completion_window": "2027 – 2029",
+      "owner_proponent": "Northern Health",
+      "primary_gcs": "RFP / TBD",
+      "known_subtrades": "Acquiring / TBD",
+      "housing_need": "High",
+      "why_crews_needed": "Remote Northwest BC industrial town with tight housing supply and small local institutional trade base; virtually all specialty trades must travel in.",
+      "source_url": "https://www2.gov.bc.ca/gov/content/health/accessing-health-care/capital-projects",
+      "tier": 2,
+      "fit_score": 4,
+      "urgency_score": 4,
+      "pain_score": 4,
+      "likelihood_score": 3,
+      "notes": "Remote Northwest BC industrial town with tight housing supply and small local institutional trade base; virtually all specialty trades must travel in.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "Northern Health",
+          "side": "owner"
+        },
+        {
+          "name": "RFP / TBD",
+          "side": "gc"
+        },
+        {
+          "name": "Acquiring / TBD",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "BC-25",
+      "name": "Campbell River New Long-Term Care Home",
+      "province": "BC",
+      "city_region": "Campbell River, North-Central Vancouver Island",
+      "sector": "Healthcare",
+      "est_value": "N/A",
+      "stage": "pre_award",
+      "start_completion_window": "2027 – 2029",
+      "owner_proponent": "Island Health",
+      "primary_gcs": "RFP / TBD",
+      "known_subtrades": "Acquiring / TBD",
+      "housing_need": "High",
+      "why_crews_needed": "North Island hub already stretched by 3 simultaneous BC Hydro dam upgrades; new institutional care build will require out-of-region travelling crews.",
+      "source_url": "https://www2.gov.bc.ca/gov/content/health/accessing-health-care/capital-projects",
+      "tier": 2,
+      "fit_score": 4,
+      "urgency_score": 4,
+      "pain_score": 4,
+      "likelihood_score": 3,
+      "notes": "North Island hub already stretched by 3 simultaneous BC Hydro dam upgrades; new institutional care build will require out-of-region travelling crews.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "Island Health",
+          "side": "owner"
+        },
+        {
+          "name": "RFP / TBD",
+          "side": "gc"
+        },
+        {
+          "name": "Acquiring / TBD",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "BC-27",
+      "name": "Kimberley Wastewater Treatment Plant Upgrade (IPD)",
+      "province": "BC",
+      "city_region": "Kimberley, East Kootenay",
+      "sector": "Infrastructure/Civil",
+      "est_value": "N/A",
+      "stage": "awarded",
+      "start_completion_window": "2026 – 2028+",
+      "owner_proponent": "City of Kimberley",
+      "primary_gcs": "PCL Constructors Westcoast Inc. (IPD)",
+      "known_subtrades": "Process mechanical, electrical/controls & concrete trades acquiring",
+      "housing_need": "High",
+      "why_crews_needed": "Small East Kootenay mountain town; specialized municipal water/wastewater IPD build requires travelling PCL management and process M&E crews from Vancouver/Alberta.",
+      "source_url": "https://www.pcl.com/ca/en/newsroom/press-releases/pcl-tapped-for-ipd-kimberley-wastewater-treatment-plant-upgrade-project",
+      "tier": 3,
+      "fit_score": 4,
+      "urgency_score": 4,
+      "pain_score": 4,
+      "likelihood_score": 3,
+      "notes": "Small East Kootenay mountain town; specialized municipal water/wastewater IPD build requires travelling PCL management and process M&E crews from Vancouver/Alberta.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "City of Kimberley",
+          "side": "owner"
+        },
+        {
+          "name": "PCL Constructors Westcoast Inc. (IPD)",
+          "side": "gc"
+        },
+        {
+          "name": "Process mechanical, electrical/controls & concrete trades acquiring",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "BC-28",
+      "name": "Parkinson Recreation Centre Redevelopment",
+      "province": "BC",
+      "city_region": "Kelowna, Central Okanagan",
+      "sector": "Commercial/Institutional",
+      "est_value": "$251M",
+      "stage": "under_construction",
+      "start_completion_window": "2025 – Late 2027",
+      "owner_proponent": "City of Kelowna",
+      "primary_gcs": "City of Kelowna CM / Multi-Package",
+      "known_subtrades": "RWC Systems (Exterior Framing & Sheathing); aquatic, concrete & M&E trades active",
+      "housing_need": "High",
+      "why_crews_needed": "Major $251M civic aquatic/recreation complex; confirmed Lower Mainland & regional specialty trades (including RWC Systems) travelling to Kelowna through late 2027.",
+      "source_url": "https://www.kelowna.ca/our-community/planning-projects/capital-projects/redevelopment-parkinson-recreation-centre-building-stronger-kelowna",
+      "tier": 3,
+      "fit_score": 4,
+      "urgency_score": 3,
+      "pain_score": 4,
+      "likelihood_score": 3,
+      "notes": "Major $251M civic aquatic/recreation complex; confirmed Lower Mainland & regional specialty trades (including RWC Systems) travelling to Kelowna through late 2027.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "City of Kelowna",
+          "side": "owner"
+        },
+        {
+          "name": "City of Kelowna CM / Multi-Package",
+          "side": "gc"
+        },
+        {
+          "name": "RWC Systems (Exterior Framing & Sheathing)",
+          "side": "sub_trade"
+        },
+        {
+          "name": "aquatic, concrete & M&E trades active",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "BC-29",
+      "name": "Highway 1 – Jumping Creek to MacDonald Snowshed",
+      "province": "BC",
+      "city_region": "Revelstoke / Golden Corridor, Columbia-Shuswap",
+      "sector": "Infrastructure/Civil",
+      "est_value": "$245.16M",
+      "stage": "under_construction",
+      "start_completion_window": "2024 – 2027+",
+      "owner_proponent": "BC Ministry of Transportation & Transit / Infrastructure BC",
+      "primary_gcs": "Emil Anderson Construction (Design-Build)",
+      "known_subtrades": "Rockfall/avalanche mitigation, geotechnical, concrete & heavy civil crews",
+      "housing_need": "High",
+      "why_crews_needed": "Remote mountain corridor 40 km east of Revelstoke; zero local workforce base, requiring extended crew housing in Revelstoke/Golden.",
+      "source_url": "https://www.infrastructurebc.com/project/jumping-creek-to-macdonald-snowshed-project/",
+      "tier": 3,
+      "fit_score": 4,
+      "urgency_score": 3,
+      "pain_score": 4,
+      "likelihood_score": 3,
+      "notes": "Remote mountain corridor 40 km east of Revelstoke; zero local workforce base, requiring extended crew housing in Revelstoke/Golden.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "BC Ministry of Transportation & Transit / Infrastructure BC",
+          "side": "owner"
+        },
+        {
+          "name": "Emil Anderson Construction (Design-Build)",
+          "side": "gc"
+        },
+        {
+          "name": "Rockfall/avalanche mitigation, geotechnical, concrete & heavy civil crews",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "BC-30",
+      "name": "CN Rail Zanardi Rapids Bridge & Causeway",
+      "province": "BC",
+      "city_region": "Prince Rupert, North Coast",
+      "sector": "Infrastructure/Civil",
+      "est_value": "$122M",
+      "stage": "under_construction",
+      "start_completion_window": "2025 – 2027",
+      "owner_proponent": "Canadian National Railway (CN)",
+      "primary_gcs": "Kiewit",
+      "known_subtrades": "Marine bridge, structural steel, piling & rail civil crews",
+      "housing_need": "High",
+      "why_crews_needed": "Remote North Coast port corridor with minimal local heavy-bridge workforce; Kiewit crews and specialty marine trades travel in for multi-year bridge delivery.",
+      "source_url": "https://canada.constructconnect.com/joc/news/infrastructure/2026/08/b-c-s-zanardi-rapids-bridge-on-track-for-2027-completion",
+      "tier": 3,
+      "fit_score": 4,
+      "urgency_score": 3,
+      "pain_score": 4,
+      "likelihood_score": 3,
+      "notes": "Remote North Coast port corridor with minimal local heavy-bridge workforce; Kiewit crews and specialty marine trades travel in for multi-year bridge delivery.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "Canadian National Railway (CN)",
+          "side": "owner"
+        },
+        {
+          "name": "Kiewit",
+          "side": "gc"
+        },
+        {
+          "name": "Marine bridge, structural steel, piling & rail civil crews",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "BC-31",
+      "name": "Bell AI Fabric – Hillside AI Data Centre (TRU Campus)",
+      "province": "BC",
+      "city_region": "Kamloops, Thompson-Nicola",
+      "sector": "Data Centre",
+      "est_value": "N/A",
+      "stage": "under_construction",
+      "start_completion_window": "2026 – Late 2027",
+      "owner_proponent": "TrueNorth Sustainable Infrastructure / Bell Canada",
+      "primary_gcs": "TrueNorth / Design-Build Partner",
+      "known_subtrades": "High-voltage electrical, liquid/precision cooling, commissioning & controls trades",
+      "housing_need": "High",
+      "why_crews_needed": "2,800 m2 AI data centre in regional Interior city; mission-critical electrical, cooling, and commissioning specialists must travel from Vancouver/Calgary.",
+      "source_url": "https://truct.ca/development/data-centre/",
+      "tier": 3,
+      "fit_score": 4,
+      "urgency_score": 3,
+      "pain_score": 4,
+      "likelihood_score": 3,
+      "notes": "2,800 m2 AI data centre in regional Interior city; mission-critical electrical, cooling, and commissioning specialists must travel from Vancouver/Calgary.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "TrueNorth Sustainable Infrastructure / Bell Canada",
+          "side": "owner"
+        },
+        {
+          "name": "TrueNorth / Design-Build Partner",
+          "side": "gc"
+        },
+        {
+          "name": "High-voltage electrical, liquid/precision cooling, commissioning & controls trades",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "BC-32",
+      "name": "Blackwater Mine – Phase 2 Expansion (EP2)",
+      "province": "BC",
+      "city_region": "Vanderhoof, Nechako / Northern BC",
+      "sector": "Mining/Industrial",
+      "est_value": "N/A",
+      "stage": "under_construction",
+      "start_completion_window": "2026 – 2028",
+      "owner_proponent": "Artemis Gold Inc.",
+      "primary_gcs": "Sedgman / EPCM & Mine Contractors",
+      "known_subtrades": "Process plant, earthworks, structural steel, piping & E&I contractors (1,500 construction jobs)",
+      "housing_need": "High",
+      "why_crews_needed": "Major gold mine expansion near Vanderhoof generating ~1,500 construction jobs; massive influx of rotational and travelling crews requiring regional/overflow housing.",
+      "source_url": "https://www2.gov.bc.ca/gov/content/employment-business/major-projects",
+      "tier": 3,
+      "fit_score": 4,
+      "urgency_score": 3,
+      "pain_score": 4,
+      "likelihood_score": 3,
+      "notes": "Major gold mine expansion near Vanderhoof generating ~1,500 construction jobs; massive influx of rotational and travelling crews requiring regional/overflow housing.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "Artemis Gold Inc",
+          "side": "owner"
+        },
+        {
+          "name": "Sedgman / EPCM & Mine Contractors",
+          "side": "gc"
+        },
+        {
+          "name": "Process plant, earthworks, structural steel, piping & E&I contractors (1",
+          "side": "sub_trade"
+        },
+        {
+          "name": "500 construction jobs)",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "BC-33",
+      "name": "Eskay Creek Gold-Silver Mine Construction",
+      "province": "BC",
+      "city_region": "Stewart / Golden Triangle, Northwest BC",
+      "sector": "Mining/Industrial",
+      "est_value": "N/A",
+      "stage": "under_construction",
+      "start_completion_window": "2026 – 2028",
+      "owner_proponent": "Skeena Gold + Silver",
+      "primary_gcs": "EPCM / Mine Construction Contractors",
+      "known_subtrades": "Earthworks, mill/process, power & civil trades (1,500 construction jobs)",
+      "housing_need": "High",
+      "why_crews_needed": "Remote Golden Triangle mine build (~1,500 construction jobs); staging and rotational staff require housing in Stewart, Terrace, and Smithers.",
+      "source_url": "https://skeenagoldsilver.com/eskay-creek/construction-journey/",
+      "tier": 3,
+      "fit_score": 4,
+      "urgency_score": 3,
+      "pain_score": 4,
+      "likelihood_score": 3,
+      "notes": "Remote Golden Triangle mine build (~1,500 construction jobs); staging and rotational staff require housing in Stewart, Terrace, and Smithers.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "Skeena Gold + Silver",
+          "side": "owner"
+        },
+        {
+          "name": "EPCM / Mine Construction Contractors",
+          "side": "gc"
+        },
+        {
+          "name": "Earthworks, mill/process, power & civil trades (1",
+          "side": "sub_trade"
+        },
+        {
+          "name": "500 construction jobs)",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "BC-34",
+      "name": "Cariboo Gold Project",
+      "province": "BC",
+      "city_region": "Wells / Quesnel, Cariboo",
+      "sector": "Mining/Industrial",
+      "est_value": "N/A",
+      "stage": "under_construction",
+      "start_completion_window": "2026 – 2028",
+      "owner_proponent": "Osisko Development Corp.",
+      "primary_gcs": "Mine Construction & Process EPC Contractors",
+      "known_subtrades": "Underground mining, surface plant, civil & electrical trades (613 construction jobs)",
+      "housing_need": "High",
+      "why_crews_needed": "Remote Cariboo mining build (~613 construction jobs); Wells/Quesnel has minimal rental stock, creating strong demand for managed crew housing.",
+      "source_url": "https://www2.gov.bc.ca/gov/content/employment-business/major-projects",
+      "tier": 3,
+      "fit_score": 4,
+      "urgency_score": 3,
+      "pain_score": 4,
+      "likelihood_score": 3,
+      "notes": "Remote Cariboo mining build (~613 construction jobs); Wells/Quesnel has minimal rental stock, creating strong demand for managed crew housing.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "Osisko Development Corp",
+          "side": "owner"
+        },
+        {
+          "name": "Mine Construction & Process EPC Contractors",
+          "side": "gc"
+        },
+        {
+          "name": "Underground mining, surface plant, civil & electrical trades (613 construction jobs)",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "BC-35",
+      "name": "Mount Milligan Mine – 2035 Expansion",
+      "province": "BC",
+      "city_region": "Fort St. James, Cariboo / Northern BC",
+      "sector": "Mining/Industrial",
+      "est_value": "$400M",
+      "stage": "under_construction",
+      "start_completion_window": "2026 – 2028+",
+      "owner_proponent": "Centerra Gold Inc.",
+      "primary_gcs": "Mine Engineering & Civil Contractors",
+      "known_subtrades": "Tailings, mill upgrade, mechanical & electrical contractors",
+      "housing_need": "High",
+      "why_crews_needed": "Remote Northern BC mine expansion near Fort St. James / Mackenzie; requires travelling industrial contractors housed in regional hubs.",
+      "source_url": "https://industrybc.ca/explained/bcs-fast-tracked-mining-projects",
+      "tier": 3,
+      "fit_score": 4,
+      "urgency_score": 3,
+      "pain_score": 4,
+      "likelihood_score": 3,
+      "notes": "Remote Northern BC mine expansion near Fort St. James / Mackenzie; requires travelling industrial contractors housed in regional hubs.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "Centerra Gold Inc",
+          "side": "owner"
+        },
+        {
+          "name": "Mine Engineering & Civil Contractors",
+          "side": "gc"
+        },
+        {
+          "name": "Tailings, mill upgrade, mechanical & electrical contractors",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "BC-36",
+      "name": "Ksi Lisims LNG & Prince Rupert Gas Transmission (PRGT)",
+      "province": "BC",
+      "city_region": "Pearce Island / North Coast & Northern BC",
+      "sector": "Energy/Hydro/Transmission",
+      "est_value": "N/A",
+      "stage": "tendering",
+      "start_completion_window": "2026 – 2030+",
+      "owner_proponent": "Nisga'a Nation, Rockies LNG, Western LNG",
+      "primary_gcs": "Stage 4 Tender / Pre-Construction (Marine: Allseas, DEME)",
+      "known_subtrades": "Onshore pipeline spreads, marine, compressor & electrical trades tendering",
+      "housing_need": "High",
+      "why_crews_needed": "Mega-scale LNG + 900 km pipeline across remote Northern BC; pre-construction and staging crews require housing in Prince Rupert, Terrace, and Prince George.",
+      "source_url": "https://www2.gov.bc.ca/gov/content/employment-business/major-projects",
+      "tier": 2,
+      "fit_score": 4,
+      "urgency_score": 4,
+      "pain_score": 4,
+      "likelihood_score": 3,
+      "notes": "Mega-scale LNG + 900 km pipeline across remote Northern BC; pre-construction and staging crews require housing in Prince Rupert, Terrace, and Prince George.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "Nisga'a Nation",
+          "side": "owner"
+        },
+        {
+          "name": "Rockies LNG",
+          "side": "owner"
+        },
+        {
+          "name": "Western LNG",
+          "side": "owner"
+        },
+        {
+          "name": "Stage 4 Tender / Pre-Construction (Marine: Allseas",
+          "side": "gc"
+        },
+        {
+          "name": "DEME)",
+          "side": "gc"
+        },
+        {
+          "name": "Onshore pipeline spreads, marine, compressor & electrical trades tendering",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "BC-37",
+      "name": "Woodfibre LNG & BC Hydro Additional Power Line",
+      "province": "BC",
+      "city_region": "Squamish, Sea-to-Sky",
+      "sector": "Energy/Hydro/Transmission",
+      "est_value": "$5.1B+",
+      "stage": "under_construction",
+      "start_completion_window": "2024 – 2027+",
+      "owner_proponent": "Woodfibre LNG / BC Hydro",
+      "primary_gcs": "McDermott (LNG EPC); Kiewit (Project Sponsor/Marine)",
+      "known_subtrades": "BC Hydro transmission contractors, marine, E&I & commissioning crews",
+      "housing_need": "High",
+      "why_crews_needed": "Right in Elias Range's home market (Squamish); severe local housing shortage and new 2026 BC Hydro transmission scope keep out-of-town crews flowing through 2027+.",
+      "source_url": "https://www.bchydro.com/news/press_centre/news_releases/2026/woodfibre-lng.html",
+      "tier": 3,
+      "fit_score": 4,
+      "urgency_score": 3,
+      "pain_score": 4,
+      "likelihood_score": 3,
+      "notes": "Right in Elias Range's home market (Squamish); severe local housing shortage and new 2026 BC Hydro transmission scope keep out-of-town crews flowing through 2027+.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "Woodfibre LNG / BC Hydro",
+          "side": "owner"
+        },
+        {
+          "name": "McDermott (LNG EPC)",
+          "side": "gc"
+        },
+        {
+          "name": "Kiewit (Project Sponsor/Marine)",
+          "side": "gc"
+        },
+        {
+          "name": "BC Hydro transmission contractors, marine",
+          "side": "sub_trade"
+        },
+        {
+          "name": "E&I & commissioning crews",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "BC-38",
+      "name": "BC Hydro Peace to Kelly Lake Stations Sustainment",
+      "province": "BC",
+      "city_region": "Peace Region to Kelly Lake, Northern BC / Cariboo",
+      "sector": "Energy/Hydro/Transmission",
+      "est_value": "N/A",
+      "stage": "under_construction",
+      "start_completion_window": "2025 – 2028+",
+      "owner_proponent": "BC Hydro",
+      "primary_gcs": "BC Hydro Substation & Electrical Contractors",
+      "known_subtrades": "High-voltage substation, civil & protection/controls trades",
+      "housing_need": "High",
+      "why_crews_needed": "Multi-year 500 kV substation sustainment across rural Northern BC and Cariboo; specialized HV electrical crews travel from Lower Mainland and Alberta.",
+      "source_url": "https://westerncanadaprojects.com/bc-major-projects",
+      "tier": 3,
+      "fit_score": 4,
+      "urgency_score": 3,
+      "pain_score": 4,
+      "likelihood_score": 3,
+      "notes": "Multi-year 500 kV substation sustainment across rural Northern BC and Cariboo; specialized HV electrical crews travel from Lower Mainland and Alberta.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "BC Hydro",
+          "side": "owner"
+        },
+        {
+          "name": "BC Hydro Substation & Electrical Contractors",
+          "side": "gc"
+        },
+        {
+          "name": "High-voltage substation, civil & protection/controls trades",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "BC-39",
+      "name": "Red Chris Block Cave Expansion",
+      "province": "BC",
+      "city_region": "Dease Lake, Northwest BC",
+      "sector": "Mining/Industrial",
+      "est_value": "N/A",
+      "stage": "under_construction",
+      "start_completion_window": "2025 – 2029+",
+      "owner_proponent": "Newmont / Imperial Metals",
+      "primary_gcs": "Underground Mining & EPCM Contractors",
+      "known_subtrades": "Decline/shaft, ventilation, electrical & surface infrastructure trades",
+      "housing_need": "High",
+      "why_crews_needed": "Ultra-remote Northwest BC copper-gold block cave mine; staging/logistics and rotational staff rely on Terrace/Smithers/Dease Lake housing.",
+      "source_url": "https://westerncanadaprojects.com/bc-major-projects",
+      "tier": 3,
+      "fit_score": 4,
+      "urgency_score": 3,
+      "pain_score": 4,
+      "likelihood_score": 3,
+      "notes": "Ultra-remote Northwest BC copper-gold block cave mine; staging/logistics and rotational staff rely on Terrace/Smithers/Dease Lake housing.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "Newmont / Imperial Metals",
+          "side": "owner"
+        },
+        {
+          "name": "Underground Mining & EPCM Contractors",
+          "side": "gc"
+        },
+        {
+          "name": "Decline/shaft, ventilation, electrical & surface infrastructure trades",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "BC-40",
+      "name": "Highway 1 – Ford Road to Tappen Valley Road Four-Laning",
+      "province": "BC",
+      "city_region": "Salmon Arm / Tappen, Shuswap",
+      "sector": "Infrastructure/Civil",
+      "est_value": "$243M",
+      "stage": "tendering",
+      "start_completion_window": "2026 – 2029",
+      "owner_proponent": "BC Ministry of Transportation & Transit",
+      "primary_gcs": "RFP / TBD (Procurement)",
+      "known_subtrades": "Heavy civil, bridge, earthworks & utility relocation trades acquiring",
+      "housing_need": "High",
+      "why_crews_needed": "Major Trans-Canada Highway four-laning in rural Shuswap (adjacent to R.W. Bruhn Bridge); draws heavy civil crews from Kamloops, Kelowna, and Lower Mainland.",
+      "source_url": "https://www2.gov.bc.ca/gov/content/transportation-projects/highway1-kamloops-alberta/bchwy1-ford-tappen",
+      "tier": 2,
+      "fit_score": 4,
+      "urgency_score": 4,
+      "pain_score": 4,
+      "likelihood_score": 3,
+      "notes": "Major Trans-Canada Highway four-laning in rural Shuswap (adjacent to R.W. Bruhn Bridge); draws heavy civil crews from Kamloops, Kelowna, and Lower Mainland.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "BC Ministry of Transportation & Transit",
+          "side": "owner"
+        },
+        {
+          "name": "RFP / TBD (Procurement)",
+          "side": "gc"
+        },
+        {
+          "name": "Heavy civil, bridge, earthworks & utility relocation trades acquiring",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "AB-01",
+      "name": "Red Deer Regional Hospital Centre Redevelopment (New Patient Tower + Ambulatory Care Building)",
+      "province": "AB",
+      "city_region": "Red Deer, Central Alberta",
+      "sector": "Healthcare",
+      "est_value": "$1.8B",
+      "stage": "trades_acquiring",
+      "start_completion_window": "New Patient Tower structure anticipated complete May 2027; later renovation phases and fit-out run to about 2029. Ambulatory Care Building packages (demolition, cranes, shoring) tendered Aug–Oct 2026.",
+      "owner_proponent": "Alberta Infrastructure / AHS",
+      "primary_gcs": "Clark Builders (CM & Self-Perform Concrete)",
+      "known_subtrades": "Multiple tower fit-out, renovation, M&E & interiors sub-trades acquiring through 2029",
+      "housing_need": "High",
+      "why_crews_needed": "Central Alberta regional centre. The largest hospital redevelopment in Alberta's history runs multi-year, with Edmonton/Calgary-based trades and later renovation phases.",
+      "source_url": "https://www.clarkbuilders.com/insights/clark-builders-to-self-perform-concrete-at-red-deer-regional-hospital",
+      "tier": 2,
+      "fit_score": 4,
+      "urgency_score": 5,
+      "pain_score": 4,
+      "likelihood_score": 3,
+      "notes": "Central Alberta regional centre. The largest hospital redevelopment in Alberta's history runs multi-year, with Edmonton/Calgary-based trades and later renovation phases.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "Alberta Infrastructure / AHS",
+          "side": "owner"
+        },
+        {
+          "name": "Clark Builders (CM & Self-Perform Concrete)",
+          "side": "gc"
+        },
+        {
+          "name": "M&E & interiors sub-trades acquiring through 2029",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "AB-02",
+      "name": "La Crete Maternity and Community Health Centre",
+      "province": "AB",
+      "city_region": "La Crete, Northern Alberta (Mackenzie County)",
+      "sector": "Healthcare",
+      "est_value": "$75M over two years in the 2026–29 capital plan ($34M in 2026-27, $41M in 2027-28)",
+      "stage": "trades_acquiring",
+      "start_completion_window": "Under construction (foundations spring 2026). Completion expected 2028.",
+      "owner_proponent": "Alberta Infrastructure; operated by Covenant Health",
+      "primary_gcs": "Bird Construction",
+      "known_subtrades": "Remote Northern Alberta structural, M&E & interior trades",
+      "housing_need": "High",
+      "why_crews_needed": "Remote northern Alberta, far from Edmonton, so trades travel in. Build runs through 2028.",
+      "source_url": "https://tundrafoundations.com/projects/la-crete-maternity-community-health-centre/",
+      "tier": 2,
+      "fit_score": 4,
+      "urgency_score": 5,
+      "pain_score": 4,
+      "likelihood_score": 3,
+      "notes": "Remote northern Alberta, far from Edmonton, so trades travel in. Build runs through 2028.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "Alberta Infrastructure",
+          "side": "owner"
+        },
+        {
+          "name": "operated by Covenant Health",
+          "side": "owner"
+        },
+        {
+          "name": "Bird Construction",
+          "side": "gc"
+        },
+        {
+          "name": "M&E & interior trades",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "AB-03",
+      "name": "Medicine Hat Regional Hospital – South Zone Cardiac & ICU Capacity",
+      "province": "AB",
+      "city_region": "Medicine Hat, Southeast Alberta",
+      "sector": "Healthcare",
+      "est_value": "N/A for Medicine Hat alone (part of the ~$445M South Zone cardiac/ICU program shared with Lethbridge)",
+      "stage": "tendering",
+      "start_completion_window": "CM RFP issued Dec 18, 2026; closes Jan 19, 2027. Construction timing not yet published.",
+      "owner_proponent": "Alberta Infrastructure / AHS",
+      "primary_gcs": "RFP / TBD (CM RFP closes Jan 19, 2027)",
+      "known_subtrades": "Acquiring / TBD (pre-award window)",
+      "housing_need": "High",
+      "why_crews_needed": "Southeast Alberta regional centre, about 3 hours from Calgary, so hospital trades travel in. CM and subs are being chosen in early 2027, which is the right time to get housing into their plans.",
+      "source_url": "https://govmarket.ca/tender/construction-management-services-for-medicine-hat-regional-hospital-cardiac-and-icu-capacity-project",
+      "tier": 2,
+      "fit_score": 4,
+      "urgency_score": 4,
+      "pain_score": 4,
+      "likelihood_score": 3,
+      "notes": "Southeast Alberta regional centre, about 3 hours from Calgary, so hospital trades travel in. CM and subs are being chosen in early 2027, which is the right time to get housing into their plans.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "Alberta Infrastructure / AHS",
+          "side": "owner"
+        },
+        {
+          "name": "RFP / TBD (CM RFP closes Jan 19",
+          "side": "gc"
+        },
+        {
+          "name": "2027)",
+          "side": "gc"
+        },
+        {
+          "name": "Acquiring / TBD (pre-award window)",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "AB-04",
+      "name": "Chinook Regional Hospital – Cardiac Cath Lab / ICU / CCU Expansion",
+      "province": "AB",
+      "city_region": "Lethbridge, Southern Alberta",
+      "sector": "Healthcare",
+      "est_value": "$320M",
+      "stage": "pre_award",
+      "start_completion_window": "Design started Sept 2026. Construction Oct 2027 → end 2031 (earlier research).",
+      "owner_proponent": "Alberta Infrastructure / AHS",
+      "primary_gcs": "RFP / TBD (Design underway; construction Oct 2027)",
+      "known_subtrades": "Acquiring / TBD",
+      "housing_need": "High",
+      "why_crews_needed": "Southern Alberta regional centre with a 4-year hospital build, so travelling trades are likely. Watch for the CM award.",
+      "source_url": "https://canada.constructconnect.com/joc/news/infrastructure/2026/09/design-work-started-for-chinook-regional-hospital-expansion",
+      "tier": 2,
+      "fit_score": 4,
+      "urgency_score": 4,
+      "pain_score": 4,
+      "likelihood_score": 3,
+      "notes": "Southern Alberta regional centre with a 4-year hospital build, so travelling trades are likely. Watch for the CM award.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "Alberta Infrastructure / AHS",
+          "side": "owner"
+        },
+        {
+          "name": "RFP / TBD (Design underway",
+          "side": "gc"
+        },
+        {
+          "name": "construction Oct 2027)",
+          "side": "gc"
+        },
+        {
+          "name": "Acquiring / TBD",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "AB-12",
+      "name": "Military Fighter Squadron Facility",
+      "province": "AB",
+      "city_region": "Cold Lake",
+      "sector": "Commercial/Institutional",
+      "est_value": "$272M",
+      "stage": "under_construction",
+      "start_completion_window": "2025 – 2030",
+      "owner_proponent": "Defence Construction Canada",
+      "primary_gcs": "Defence Construction Canada / Major GC (Awarded)",
+      "known_subtrades": "Security-cleared structural, hangar, M&E & specialized aviation systems trades",
+      "housing_need": "High",
+      "why_crews_needed": "Remote Northeast Alberta CFB Cold Lake (300 km NE of Edmonton); 5-year F-35 fighter squadron complex requires sustained out-of-region crew housing.",
+      "source_url": "https://majorprojects.alberta.ca/details/Military-Fighter-Squadron-Facility/4126",
+      "tier": 3,
+      "fit_score": 4,
+      "urgency_score": 3,
+      "pain_score": 4,
+      "likelihood_score": 3,
+      "notes": "Remote Northeast Alberta CFB Cold Lake (300 km NE of Edmonton); 5-year F-35 fighter squadron complex requires sustained out-of-region crew housing.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "Defence Construction Canada",
+          "side": "owner"
+        },
+        {
+          "name": "Defence Construction Canada / Major GC (Awarded)",
+          "side": "gc"
+        },
+        {
+          "name": "Security-cleared structural, hangar",
+          "side": "sub_trade"
+        },
+        {
+          "name": "M&E & specialized aviation systems trades",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "AB-13",
+      "name": "CFB Suffield Defence Research Centre Lab",
+      "province": "AB",
+      "city_region": "Cypress County",
+      "sector": "Commercial/Institutional",
+      "est_value": "$752M",
+      "stage": "pre_award",
+      "start_completion_window": "2027 – 2032",
+      "owner_proponent": "Defence Construction Canada",
+      "primary_gcs": "RFP / TBD (Defence Construction Canada)",
+      "known_subtrades": "Specialized biocontainment lab, mechanical, controls & security-cleared trades TBD",
+      "housing_need": "High",
+      "why_crews_needed": "Remote Southeast Alberta military base (CFB Suffield, near Medicine Hat); $752M high-containment defence lab pulls national specialty trades for 5 years.",
+      "source_url": "https://majorprojects.alberta.ca/details/CFB-Suffield-Defence-Research-Centre-Lab/11496",
+      "tier": 2,
+      "fit_score": 4,
+      "urgency_score": 4,
+      "pain_score": 4,
+      "likelihood_score": 3,
+      "notes": "Remote Southeast Alberta military base (CFB Suffield, near Medicine Hat); $752M high-containment defence lab pulls national specialty trades for 5 years.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "Defence Construction Canada",
+          "side": "owner"
+        },
+        {
+          "name": "RFP / TBD (Defence Construction Canada)",
+          "side": "gc"
+        },
+        {
+          "name": "Specialized biocontainment lab, mechanical, controls & security-cleared trades TBD",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "AB-14",
+      "name": "Defence of Canada Fighter Infrastructure Power Grid Modernization Project",
+      "province": "AB",
+      "city_region": "Cold Lake",
+      "sector": "Energy/Hydro/Transmission",
+      "est_value": "$101.2M",
+      "stage": "pre_award",
+      "start_completion_window": "2027 – 2029",
+      "owner_proponent": "Defence Construction Canada",
+      "primary_gcs": "RFP / TBD (Defence Construction Canada)",
+      "known_subtrades": "High-voltage electrical, substation & civil trades acquiring",
+      "housing_need": "High",
+      "why_crews_needed": "Remote Cold Lake air base power grid upgrade supporting F-35 infrastructure; local electrical labour pool cannot staff specialized HV defence work.",
+      "source_url": "https://majorprojects.alberta.ca/details/Defence-of-Canada-Fighter-Infrastructure-Power-Grid-Modernization-Project/11612",
+      "tier": 2,
+      "fit_score": 4,
+      "urgency_score": 4,
+      "pain_score": 4,
+      "likelihood_score": 3,
+      "notes": "Remote Cold Lake air base power grid upgrade supporting F-35 infrastructure; local electrical labour pool cannot staff specialized HV defence work.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "Defence Construction Canada",
+          "side": "owner"
+        },
+        {
+          "name": "RFP / TBD (Defence Construction Canada)",
+          "side": "gc"
+        },
+        {
+          "name": "High-voltage electrical, substation & civil trades acquiring",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "AB-15",
+      "name": "Yellowhead Mainline Natural Gas Pipeline",
+      "province": "AB",
+      "city_region": "Parkland County, Yellowhead County, Strathcona County & Corridor",
+      "sector": "Energy/Hydro/Transmission",
+      "est_value": "$2.9B",
+      "stage": "under_construction",
+      "start_completion_window": "2026 – 2027",
+      "owner_proponent": "Canadian Utilities Limited",
+      "primary_gcs": "Pipeline & Facility EPC Contractors (ATCO)",
+      "known_subtrades": "Mainline pipeline spreads, welding, civil & compressor station trades",
+      "housing_need": "High",
+      "why_crews_needed": "Multi-county Yellowhead corridor natural gas mainline ($2.9B); travelling pipeline spreads require extended housing in Edson, Hinton, and Whitecourt.",
+      "source_url": "https://majorprojects.alberta.ca/details/Yellowhead-Mainline-Natural-Gas-Pipeline/11157",
+      "tier": 3,
+      "fit_score": 4,
+      "urgency_score": 3,
+      "pain_score": 4,
+      "likelihood_score": 3,
+      "notes": "Multi-county Yellowhead corridor natural gas mainline ($2.9B); travelling pipeline spreads require extended housing in Edson, Hinton, and Whitecourt.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "Canadian Utilities Limited",
+          "side": "owner"
+        },
+        {
+          "name": "Pipeline & Facility EPC Contractors (ATCO)",
+          "side": "gc"
+        },
+        {
+          "name": "Mainline pipeline spreads, welding, civil & compressor station trades",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "AB-16",
+      "name": "Enbridge Mainline Expansion (Phase 1)",
+      "province": "AB",
+      "city_region": "Beaver County, Camrose County, Flagstaff County & Corridor",
+      "sector": "Energy/Hydro/Transmission",
+      "est_value": "$2B",
+      "stage": "under_construction",
+      "start_completion_window": "2026 – 2028",
+      "owner_proponent": "Enbridge Inc.",
+      "primary_gcs": "Enbridge Pipeline & Pump Station Contractors",
+      "known_subtrades": "Mainline pipeline, terminal/tankage & E&I trades",
+      "housing_need": "High",
+      "why_crews_needed": "Rural East-Central Alberta (Hardisty, Provost, Camrose corridor); $2.0B mainline expansion relies on out-of-region pipeline & station crews.",
+      "source_url": "https://majorprojects.alberta.ca/details/Enbridge-Mainline-Expansion-Phase-1/11749",
+      "tier": 3,
+      "fit_score": 4,
+      "urgency_score": 3,
+      "pain_score": 4,
+      "likelihood_score": 3,
+      "notes": "Rural East-Central Alberta (Hardisty, Provost, Camrose corridor); $2.0B mainline expansion relies on out-of-region pipeline & station crews.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "Enbridge Inc",
+          "side": "owner"
+        },
+        {
+          "name": "Enbridge Pipeline & Pump Station Contractors",
+          "side": "gc"
+        },
+        {
+          "name": "Mainline pipeline, terminal/tankage & E&I trades",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "AB-17",
+      "name": "Trans Mountain Mainline Optimization Project",
+      "province": "AB",
+      "city_region": "Edmonton, Edson, Improvement District No. 12 Jasper Park & Corridor",
+      "sector": "Energy/Hydro/Transmission",
+      "est_value": "$4B",
+      "stage": "pre_award",
+      "start_completion_window": "2027 – 2028",
+      "owner_proponent": "Trans Mountain Corporation",
+      "primary_gcs": "RFP / TBD (Trans Mountain)",
+      "known_subtrades": "Pump station, pipeline & E&I contractors TBD",
+      "housing_need": "High",
+      "why_crews_needed": "West-central Yellowhead/Edson/Jasper corridor ($4.0B optimization); rural staging towns require managed housing for travelling pipeline & mechanical crews.",
+      "source_url": "https://majorprojects.alberta.ca/details/Trans-Mountain-Mainline-Optimization-Project/12031",
+      "tier": 2,
+      "fit_score": 4,
+      "urgency_score": 4,
+      "pain_score": 4,
+      "likelihood_score": 3,
+      "notes": "West-central Yellowhead/Edson/Jasper corridor ($4.0B optimization); rural staging towns require managed housing for travelling pipeline & mechanical crews.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "Trans Mountain Corporation",
+          "side": "owner"
+        },
+        {
+          "name": "RFP / TBD (Trans Mountain)",
+          "side": "gc"
+        },
+        {
+          "name": "Pump station, pipeline & E&I contractors TBD",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "AB-18",
+      "name": "Prairie Connector Pipeline",
+      "province": "AB",
+      "city_region": "Cypress County, Paintearth County No. 18, Provost No. 52 & Corridor",
+      "sector": "Energy/Hydro/Transmission",
+      "est_value": "$3B",
+      "stage": "pre_award",
+      "start_completion_window": "2027 – 2028",
+      "owner_proponent": "South Bow Corporation",
+      "primary_gcs": "RFP / TBD (South Bow)",
+      "known_subtrades": "Mainline pipeline spreads & civil contractors TBD",
+      "housing_need": "High",
+      "why_crews_needed": "Remote Southeast/East-Central Alberta rural counties (Cypress, Provost, Special Areas); zero local metro workforce, 100% travelling pipeline crews.",
+      "source_url": "https://majorprojects.alberta.ca/details/Prairie-Connector-Pipeline/12245",
+      "tier": 2,
+      "fit_score": 4,
+      "urgency_score": 4,
+      "pain_score": 4,
+      "likelihood_score": 3,
+      "notes": "Remote Southeast/East-Central Alberta rural counties (Cypress, Provost, Special Areas); zero local metro workforce, 100% travelling pipeline crews.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "South Bow Corporation",
+          "side": "owner"
+        },
+        {
+          "name": "RFP / TBD (South Bow)",
+          "side": "gc"
+        },
+        {
+          "name": "Mainline pipeline spreads & civil contractors TBD",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "AB-19",
+      "name": "Hinton Pulp Mill Expansion",
+      "province": "AB",
+      "city_region": "Hinton",
+      "sector": "Mining/Industrial",
+      "est_value": "$584M",
+      "stage": "pre_award",
+      "start_completion_window": "2027 – 2030",
+      "owner_proponent": "Mondi Group plc",
+      "primary_gcs": "RFP / TBD (Mondi Group Industrial EPC)",
+      "known_subtrades": "Heavy industrial mill, mechanical, structural & E&I trades TBD",
+      "housing_need": "High",
+      "why_crews_needed": "West Yellowhead forestry town (Hinton, 285 km W of Edmonton); $584M pulp mill expansion requires large out-of-region industrial construction workforce.",
+      "source_url": "https://majorprojects.alberta.ca/details/Hinton-Pulp-Mill-Expansion/10917",
+      "tier": 2,
+      "fit_score": 4,
+      "urgency_score": 4,
+      "pain_score": 4,
+      "likelihood_score": 3,
+      "notes": "West Yellowhead forestry town (Hinton, 285 km W of Edmonton); $584M pulp mill expansion requires large out-of-region industrial construction workforce.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "Mondi Group plc",
+          "side": "owner"
+        },
+        {
+          "name": "RFP / TBD (Mondi Group Industrial EPC)",
+          "side": "gc"
+        },
+        {
+          "name": "Heavy industrial mill, mechanical, structural & E&I trades TBD",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "AB-20",
+      "name": "Marguerite Lake Compressed Air Energy Storage",
+      "province": "AB",
+      "city_region": "Bonnyville No. 87",
+      "sector": "Energy/Hydro/Transmission",
+      "est_value": "$790M",
+      "stage": "pre_award",
+      "start_completion_window": "2027 – 2030",
+      "owner_proponent": "Cache Power Corp.",
+      "primary_gcs": "RFP / TBD (Cache Power EPC)",
+      "known_subtrades": "Subsurface cavern, power plant mechanical & E&I trades TBD",
+      "housing_need": "High",
+      "why_crews_needed": "Rural Northeast Alberta (Bonnyville/Lakeland region); $790M compressed air energy storage build requires travelling industrial & power trades.",
+      "source_url": "https://majorprojects.alberta.ca/details/Marguerite-Lake-Compressed-Air-Energy-Storage/10922",
+      "tier": 2,
+      "fit_score": 4,
+      "urgency_score": 4,
+      "pain_score": 4,
+      "likelihood_score": 3,
+      "notes": "Rural Northeast Alberta (Bonnyville/Lakeland region); $790M compressed air energy storage build requires travelling industrial & power trades.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "Cache Power Corp",
+          "side": "owner"
+        },
+        {
+          "name": "RFP / TBD (Cache Power EPC)",
+          "side": "gc"
+        },
+        {
+          "name": "Subsurface cavern, power plant mechanical & E&I trades TBD",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "AB-21",
+      "name": "Jurassic Solar and Battery Storage",
+      "province": "AB",
+      "city_region": "Cypress County",
+      "sector": "Energy/Hydro/Transmission",
+      "est_value": "$500M",
+      "stage": "under_construction",
+      "start_completion_window": "2025 – 2028",
+      "owner_proponent": "Northland Power",
+      "primary_gcs": "Northland Power EPC / Solar & BESS Contractors",
+      "known_subtrades": "Utility-scale solar racking, civil, substation & battery storage electrical crews",
+      "housing_need": "High",
+      "why_crews_needed": "Rural Southeast Alberta (Cypress County, Medicine Hat region); $500M utility solar + BESS build staffed primarily by travelling renewable EPC crews.",
+      "source_url": "https://majorprojects.alberta.ca/details/Jurassic-Solar-and-Battery-Storage/10604",
+      "tier": 3,
+      "fit_score": 4,
+      "urgency_score": 3,
+      "pain_score": 4,
+      "likelihood_score": 3,
+      "notes": "Rural Southeast Alberta (Cypress County, Medicine Hat region); $500M utility solar + BESS build staffed primarily by travelling renewable EPC crews.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "Northland Power",
+          "side": "owner"
+        },
+        {
+          "name": "Northland Power EPC / Solar & BESS Contractors",
+          "side": "gc"
+        },
+        {
+          "name": "Utility-scale solar racking, civil, substation & battery storage electrical crews",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "AB-22",
+      "name": "NEBC Connector Pipeline Project",
+      "province": "AB",
+      "city_region": "Saddle Hills County",
+      "sector": "Energy/Hydro/Transmission",
+      "est_value": "$450M",
+      "stage": "under_construction",
+      "start_completion_window": "2026 – 2027",
+      "owner_proponent": "NorthRiver Midstream",
+      "primary_gcs": "NorthRiver Midstream Pipeline Contractors",
+      "known_subtrades": "Pipeline spreads, welding, civil & compressor trades",
+      "housing_need": "High",
+      "why_crews_needed": "Remote Peace Region (Saddle Hills County, NW of Grande Prairie); $450M cross-border pipeline requires travelling crews housed in Grande Prairie/Dawson Creek.",
+      "source_url": "https://majorprojects.alberta.ca/details/NEBC-Connector-Pipeline-Project/11018",
+      "tier": 3,
+      "fit_score": 4,
+      "urgency_score": 3,
+      "pain_score": 4,
+      "likelihood_score": 3,
+      "notes": "Remote Peace Region (Saddle Hills County, NW of Grande Prairie); $450M cross-border pipeline requires travelling crews housed in Grande Prairie/Dawson Creek.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "NorthRiver Midstream",
+          "side": "owner"
+        },
+        {
+          "name": "NorthRiver Midstream Pipeline Contractors",
+          "side": "gc"
+        },
+        {
+          "name": "Pipeline spreads, welding, civil & compressor trades",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "AB-23",
+      "name": "Naphtha Recovery Unit Tailings Treatment Project",
+      "province": "AB",
+      "city_region": "Wood Buffalo",
+      "sector": "Energy/Hydro/Transmission",
+      "est_value": "$350M",
+      "stage": "under_construction",
+      "start_completion_window": "2025 – 2027",
+      "owner_proponent": "Canadian Natural Resources Ltd. (CNRL)",
+      "primary_gcs": "CNRL Oil Sands Industrial Contractors",
+      "known_subtrades": "Heavy industrial mechanical, piping, electrical & civil trades",
+      "housing_need": "High",
+      "why_crews_needed": "Fort McMurray / Wood Buffalo oil sands region; $350M industrial tailings treatment build relies on rotational and out-of-region trades.",
+      "source_url": "https://majorprojects.alberta.ca/details/Naphtha-Recovery-Unit-Tailings-Treatment-Project/11242",
+      "tier": 3,
+      "fit_score": 4,
+      "urgency_score": 3,
+      "pain_score": 4,
+      "likelihood_score": 3,
+      "notes": "Fort McMurray / Wood Buffalo oil sands region; $350M industrial tailings treatment build relies on rotational and out-of-region trades.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "Canadian Natural Resources Ltd. (CNRL)",
+          "side": "owner"
+        },
+        {
+          "name": "CNRL Oil Sands Industrial Contractors",
+          "side": "gc"
+        },
+        {
+          "name": "Heavy industrial mechanical, piping, electrical & civil trades",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "AB-24",
+      "name": "Colt Pipeline Project",
+      "province": "AB",
+      "city_region": "Yellowhead County",
+      "sector": "Energy/Hydro/Transmission",
+      "est_value": "$273M",
+      "stage": "under_construction",
+      "start_completion_window": "2026 – 2028",
+      "owner_proponent": "TC Energy Corporation",
+      "primary_gcs": "TC Energy Pipeline Contractors",
+      "known_subtrades": "Pipeline spreads, clearing, welding & testing crews",
+      "housing_need": "High",
+      "why_crews_needed": "Rural Yellowhead County (Edson/Hinton area); $273M gas pipeline project staffed by travelling mainline spreads through 2028.",
+      "source_url": "https://majorprojects.alberta.ca/details/Colt-Pipeline-Project/12038",
+      "tier": 3,
+      "fit_score": 4,
+      "urgency_score": 3,
+      "pain_score": 4,
+      "likelihood_score": 3,
+      "notes": "Rural Yellowhead County (Edson/Hinton area); $273M gas pipeline project staffed by travelling mainline spreads through 2028.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "TC Energy Corporation",
+          "side": "owner"
+        },
+        {
+          "name": "TC Energy Pipeline Contractors",
+          "side": "gc"
+        },
+        {
+          "name": "Pipeline spreads, clearing, welding & testing crews",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "AB-25",
+      "name": "McLeod South Pipeline Project",
+      "province": "AB",
+      "city_region": "Yellowhead County",
+      "sector": "Energy/Hydro/Transmission",
+      "est_value": "$262M",
+      "stage": "under_construction",
+      "start_completion_window": "2026 – 2027",
+      "owner_proponent": "TC Energy Corporation",
+      "primary_gcs": "TC Energy Pipeline Contractors",
+      "known_subtrades": "Pipeline spreads, civil & welding crews",
+      "housing_need": "High",
+      "why_crews_needed": "Rural Yellowhead County; $262M gas pipeline build running concurrently with Colt & Yellowhead Mainline, straining regional crew accommodations.",
+      "source_url": "https://majorprojects.alberta.ca/details/McLeod-South-Pipeline-Project/12037",
+      "tier": 3,
+      "fit_score": 4,
+      "urgency_score": 3,
+      "pain_score": 4,
+      "likelihood_score": 3,
+      "notes": "Rural Yellowhead County; $262M gas pipeline build running concurrently with Colt & Yellowhead Mainline, straining regional crew accommodations.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "TC Energy Corporation",
+          "side": "owner"
+        },
+        {
+          "name": "TC Energy Pipeline Contractors",
+          "side": "gc"
+        },
+        {
+          "name": "Pipeline spreads, civil & welding crews",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "AB-26",
+      "name": "Greenview Pipeline Project",
+      "province": "AB",
+      "city_region": "Greenview No. 16",
+      "sector": "Energy/Hydro/Transmission",
+      "est_value": "$253M",
+      "stage": "pre_award",
+      "start_completion_window": "2027 – 2028",
+      "owner_proponent": "TC Energy Corporation",
+      "primary_gcs": "RFP / TBD (TC Energy)",
+      "known_subtrades": "Pipeline spreads & facility trades TBD",
+      "housing_need": "High",
+      "why_crews_needed": "Remote MD of Greenview (Fox Creek / Valleyview); $253M gas pipeline build in low-population area with high out-of-region crew housing demand.",
+      "source_url": "https://majorprojects.alberta.ca/details/Greenview-Pipeline-Project/12040",
+      "tier": 2,
+      "fit_score": 4,
+      "urgency_score": 4,
+      "pain_score": 4,
+      "likelihood_score": 3,
+      "notes": "Remote MD of Greenview (Fox Creek / Valleyview); $253M gas pipeline build in low-population area with high out-of-region crew housing demand.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "TC Energy Corporation",
+          "side": "owner"
+        },
+        {
+          "name": "RFP / TBD (TC Energy)",
+          "side": "gc"
+        },
+        {
+          "name": "Pipeline spreads & facility trades TBD",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "AB-27",
+      "name": "Fort McMurray Lower Townsite Flood Mitigation",
+      "province": "AB",
+      "city_region": "Wood Buffalo",
+      "sector": "Infrastructure/Civil",
+      "est_value": "$270M",
+      "stage": "under_construction",
+      "start_completion_window": "2014 – 2028",
+      "owner_proponent": "Regional Municipality of Wood Buffalo",
+      "primary_gcs": "Regional Civil & Marine Contractors",
+      "known_subtrades": "Heavy civil, piling, concrete & earthworks trades",
+      "housing_need": "High",
+      "why_crews_needed": "Fort McMurray (Wood Buffalo); multi-year $270M flood mitigation program pulls specialized civil/geotechnical crews from Edmonton and beyond.",
+      "source_url": "https://majorprojects.alberta.ca/details/Fort-McMurray-Lower-Townsite-Flood-Mitigation/10517",
+      "tier": 3,
+      "fit_score": 4,
+      "urgency_score": 3,
+      "pain_score": 4,
+      "likelihood_score": 3,
+      "notes": "Fort McMurray (Wood Buffalo); multi-year $270M flood mitigation program pulls specialized civil/geotechnical crews from Edmonton and beyond.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "Regional Municipality of Wood Buffalo",
+          "side": "owner"
+        },
+        {
+          "name": "Regional Civil & Marine Contractors",
+          "side": "gc"
+        },
+        {
+          "name": "Heavy civil, piling, concrete & earthworks trades",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "AB-28",
+      "name": "Snake Lake Reservoir Expansion",
+      "province": "AB",
+      "city_region": "Newell County",
+      "sector": "Infrastructure/Civil",
+      "est_value": "$273M",
+      "stage": "pre_award",
+      "start_completion_window": "2027 – TBD",
+      "owner_proponent": "Eastern Irrigation District",
+      "primary_gcs": "RFP / TBD (Eastern Irrigation District)",
+      "known_subtrades": "Heavy civil, dam/earthworks & concrete trades TBD",
+      "housing_need": "High",
+      "why_crews_needed": "Rural Southern Alberta (Newell County / Brooks); $273M reservoir expansion requires out-of-region heavy civil crews starting 2027.",
+      "source_url": "https://majorprojects.alberta.ca/details/Snake-Lake-Reservoir-Expansion/4373",
+      "tier": 2,
+      "fit_score": 4,
+      "urgency_score": 4,
+      "pain_score": 4,
+      "likelihood_score": 3,
+      "notes": "Rural Southern Alberta (Newell County / Brooks); $273M reservoir expansion requires out-of-region heavy civil crews starting 2027.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "Eastern Irrigation District",
+          "side": "owner"
+        },
+        {
+          "name": "RFP / TBD (Eastern Irrigation District)",
+          "side": "gc"
+        },
+        {
+          "name": "Heavy civil, dam/earthworks & concrete trades TBD",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "AB-29",
+      "name": "La Crete Bridge (Highway 697)",
+      "province": "AB",
+      "city_region": "Northern Lights County",
+      "sector": "Infrastructure/Civil",
+      "est_value": "$200M",
+      "stage": "pre_award",
+      "start_completion_window": "2027 – 2030",
+      "owner_proponent": "Alberta Transportation and Economic Corridors",
+      "primary_gcs": "RFP / TBD (Alberta Transportation)",
+      "known_subtrades": "Bridge structural steel, piling & heavy civil trades TBD",
+      "housing_need": "High",
+      "why_crews_needed": "Ultra-remote Northern Alberta (La Crete / Northern Lights County); $200M Peace River bridge requires 100% travelling bridge & civil crews.",
+      "source_url": "https://majorprojects.alberta.ca/details/La-Crete-Bridge-Highway-697/4368",
+      "tier": 2,
+      "fit_score": 4,
+      "urgency_score": 4,
+      "pain_score": 4,
+      "likelihood_score": 3,
+      "notes": "Ultra-remote Northern Alberta (La Crete / Northern Lights County); $200M Peace River bridge requires 100% travelling bridge & civil crews.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "Alberta Transportation and Economic Corridors",
+          "side": "owner"
+        },
+        {
+          "name": "RFP / TBD (Alberta Transportation)",
+          "side": "gc"
+        },
+        {
+          "name": "Bridge structural steel, piling & heavy civil trades TBD",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "AB-30",
+      "name": "Dimsdale Natural Gas Storage Facility Expansion (Phase 2)",
+      "province": "AB",
+      "city_region": "Grande Prairie",
+      "sector": "Energy/Hydro/Transmission",
+      "est_value": "$165M",
+      "stage": "under_construction",
+      "start_completion_window": "2026 – 2027",
+      "owner_proponent": "AltaGas",
+      "primary_gcs": "AltaGas Facility EPC Contractors",
+      "known_subtrades": "Gas storage wellhead, compression, piping & E&I trades",
+      "housing_need": "High",
+      "why_crews_needed": "Peace Region (Grande Prairie); $165M Phase 2 gas storage expansion draws travelling oil & gas facility crews.",
+      "source_url": "https://majorprojects.alberta.ca/details/Dimsdale-Natural-Gas-Storage-Facility-Expansion-Phase-2/12051",
+      "tier": 3,
+      "fit_score": 4,
+      "urgency_score": 3,
+      "pain_score": 4,
+      "likelihood_score": 3,
+      "notes": "Peace Region (Grande Prairie); $165M Phase 2 gas storage expansion draws travelling oil & gas facility crews.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "AltaGas",
+          "side": "owner"
+        },
+        {
+          "name": "AltaGas Facility EPC Contractors",
+          "side": "gc"
+        },
+        {
+          "name": "Gas storage wellhead, compression, piping & E&I trades",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "AB-31",
+      "name": "Chin Reservoir Expansion",
+      "province": "AB",
+      "city_region": "Lethbridge County",
+      "sector": "Infrastructure/Civil",
+      "est_value": "$133M",
+      "stage": "under_construction",
+      "start_completion_window": "2026 – 2030",
+      "owner_proponent": "St. Mary River Irrigation District",
+      "primary_gcs": "Irrigation & Heavy Civil Contractors",
+      "known_subtrades": "Dam/earthworks, concrete & civil trades",
+      "housing_need": "High",
+      "why_crews_needed": "Rural Lethbridge County; $133M 4-year reservoir expansion (2026–2030) requires travelling heavy civil crews.",
+      "source_url": "https://majorprojects.alberta.ca/details/Chin-Reservoir-Expansion/4498",
+      "tier": 3,
+      "fit_score": 4,
+      "urgency_score": 3,
+      "pain_score": 4,
+      "likelihood_score": 3,
+      "notes": "Rural Lethbridge County; $133M 4-year reservoir expansion (2026–2030) requires travelling heavy civil crews.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "St. Mary River Irrigation District",
+          "side": "owner"
+        },
+        {
+          "name": "Irrigation & Heavy Civil Contractors",
+          "side": "gc"
+        },
+        {
+          "name": "Dam/earthworks, concrete & civil trades",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "AB-33",
+      "name": "Westwood 7-12 Community High School Replacement",
+      "province": "AB",
+      "city_region": "Wood Buffalo",
+      "sector": "Commercial/Institutional",
+      "est_value": "$133.8M",
+      "stage": "pre_award",
+      "start_completion_window": "2027 – 2029",
+      "owner_proponent": "Alberta Infrastructure",
+      "primary_gcs": "RFP / TBD (Alberta Infrastructure)",
+      "known_subtrades": "Institutional structural, envelope, M&E & interior trades TBD",
+      "housing_need": "High",
+      "why_crews_needed": "Fort McMurray (Wood Buffalo); $133.8M high school replacement requires out-of-region institutional GCs and specialty trades.",
+      "source_url": "https://majorprojects.alberta.ca/details/Westwood-7-12-Community-High-School-Replacement/11777",
+      "tier": 2,
+      "fit_score": 4,
+      "urgency_score": 4,
+      "pain_score": 4,
+      "likelihood_score": 3,
+      "notes": "Fort McMurray (Wood Buffalo); $133.8M high school replacement requires out-of-region institutional GCs and specialty trades.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "Alberta Infrastructure",
+          "side": "owner"
+        },
+        {
+          "name": "RFP / TBD (Alberta Infrastructure)",
+          "side": "gc"
+        },
+        {
+          "name": "Institutional structural, envelope",
+          "side": "sub_trade"
+        },
+        {
+          "name": "M&E & interior trades TBD",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "AB-34",
+      "name": "Peace Wapiti 9-12 Academy Replacement",
+      "province": "AB",
+      "city_region": "Grande Prairie County No. 1",
+      "sector": "Commercial/Institutional",
+      "est_value": "$125.2M",
+      "stage": "pre_award",
+      "start_completion_window": "2027 – 2029",
+      "owner_proponent": "Alberta Infrastructure",
+      "primary_gcs": "RFP / TBD (Alberta Infrastructure)",
+      "known_subtrades": "Institutional structural, M&E & finishing trades TBD",
+      "housing_need": "High",
+      "why_crews_needed": "Grande Prairie County; $125.2M academy replacement pulls major institutional GCs and specialty sub-trades from Edmonton/Calgary.",
+      "source_url": "https://majorprojects.alberta.ca/details/Peace-Wapiti-9-12-Academy-Replacement/11775",
+      "tier": 2,
+      "fit_score": 4,
+      "urgency_score": 4,
+      "pain_score": 4,
+      "likelihood_score": 3,
+      "notes": "Grande Prairie County; $125.2M academy replacement pulls major institutional GCs and specialty sub-trades from Edmonton/Calgary.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "Alberta Infrastructure",
+          "side": "owner"
+        },
+        {
+          "name": "RFP / TBD (Alberta Infrastructure)",
+          "side": "gc"
+        },
+        {
+          "name": "Institutional structural",
+          "side": "sub_trade"
+        },
+        {
+          "name": "M&E & finishing trades TBD",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "AB-35",
+      "name": "Canmore Wastewater Plant Upgrade",
+      "province": "AB",
+      "city_region": "Canmore",
+      "sector": "Infrastructure/Civil",
+      "est_value": "$103M",
+      "stage": "pre_award",
+      "start_completion_window": "2027 – 2031",
+      "owner_proponent": "Town of Canmore",
+      "primary_gcs": "RFP / TBD (Town of Canmore)",
+      "known_subtrades": "Water/wastewater process mechanical, concrete & E&I trades TBD",
+      "housing_need": "High",
+      "why_crews_needed": "Bow Valley mountain town (Canmore) with extreme housing scarcity; $103M multi-year wastewater upgrade requires managed off-market crew housing.",
+      "source_url": "https://majorprojects.alberta.ca/details/Canmore-Wastewater-Plant-Upgrade/12280",
+      "tier": 2,
+      "fit_score": 4,
+      "urgency_score": 4,
+      "pain_score": 4,
+      "likelihood_score": 3,
+      "notes": "Bow Valley mountain town (Canmore) with extreme housing scarcity; $103M multi-year wastewater upgrade requires managed off-market crew housing.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "Town of Canmore",
+          "side": "owner"
+        },
+        {
+          "name": "RFP / TBD (Town of Canmore)",
+          "side": "gc"
+        },
+        {
+          "name": "Water/wastewater process mechanical, concrete & E&I trades TBD",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "AB-36",
+      "name": "Origins Carbon Sequestration Hub Project",
+      "province": "AB",
+      "city_region": "Clive",
+      "sector": "Energy/Hydro/Transmission",
+      "est_value": "$100M",
+      "stage": "under_construction",
+      "start_completion_window": "2026 – 2027",
+      "owner_proponent": "Enhance Energy",
+      "primary_gcs": "Enhance Energy CCUS Contractors",
+      "known_subtrades": "CO2 injection facility, piping & E&I trades",
+      "housing_need": "High",
+      "why_crews_needed": "Rural Central Alberta (Clive, east of Lacombe/Red Deer); $100M carbon sequestration hub staffed by travelling industrial crews.",
+      "source_url": "https://majorprojects.alberta.ca/details/Origins-Carbon-Sequestration-Hub-Project/8539",
+      "tier": 3,
+      "fit_score": 4,
+      "urgency_score": 3,
+      "pain_score": 4,
+      "likelihood_score": 3,
+      "notes": "Rural Central Alberta (Clive, east of Lacombe/Red Deer); $100M carbon sequestration hub staffed by travelling industrial crews.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "Enhance Energy",
+          "side": "owner"
+        },
+        {
+          "name": "Enhance Energy CCUS Contractors",
+          "side": "gc"
+        },
+        {
+          "name": "CO2 injection facility, piping & E&I trades",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "AB-38",
+      "name": "Central Farms RNG Project",
+      "province": "AB",
+      "city_region": "Lethbridge County",
+      "sector": "Energy/Hydro/Transmission",
+      "est_value": "$70.5M",
+      "stage": "under_construction",
+      "start_completion_window": "2026 – 2027",
+      "owner_proponent": "Taurus Canada Renewable Natural Gas Corp.",
+      "primary_gcs": "Taurus RNG Industrial Contractors",
+      "known_subtrades": "Biogas process, mechanical, piping & electrical trades",
+      "housing_need": "High",
+      "why_crews_needed": "Rural Lethbridge County; $70.5M renewable natural gas facility requires specialized industrial process crews.",
+      "source_url": "https://majorprojects.alberta.ca/details/Central-Farms-RNG-Project/12044",
+      "tier": 3,
+      "fit_score": 4,
+      "urgency_score": 3,
+      "pain_score": 4,
+      "likelihood_score": 3,
+      "notes": "Rural Lethbridge County; $70.5M renewable natural gas facility requires specialized industrial process crews.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "Taurus Canada Renewable Natural Gas Corp",
+          "side": "owner"
+        },
+        {
+          "name": "Taurus RNG Industrial Contractors",
+          "side": "gc"
+        },
+        {
+          "name": "Biogas process, mechanical, piping & electrical trades",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "BC-09",
+      "name": "Nanaimo Cancer Centre (BC Cancer at NRGH)",
+      "province": "BC",
+      "city_region": "Nanaimo, Vancouver Island",
+      "sector": "Healthcare",
+      "est_value": "C$311M",
+      "stage": "trades_acquiring",
+      "start_completion_window": "Groundbreaking Oct 31, 2025. LINAC vault pours 2026. Completion 2028.",
+      "owner_proponent": "BC Cancer / PHSA; Island Health",
+      "primary_gcs": "EllisDon",
+      "known_subtrades": "Houle Electric (Electrical), PML Professional Mechanical (Mechanical)",
+      "housing_need": "Medium",
+      "why_crews_needed": "Vancouver Island regional centre with some local trades, but specialist cancer-centre trades come from the Lower Mainland.",
+      "source_url": "https://www.houle.ca/projects/nanaimo-cancer-centre",
+      "tier": 4,
+      "fit_score": 3,
+      "urgency_score": 5,
+      "pain_score": 3,
+      "likelihood_score": 3,
+      "notes": "Vancouver Island regional centre with some local trades, but specialist cancer-centre trades come from the Lower Mainland.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "BC Cancer / PHSA",
+          "side": "owner"
+        },
+        {
+          "name": "Island Health",
+          "side": "owner"
+        },
+        {
+          "name": "EllisDon",
+          "side": "gc"
+        },
+        {
+          "name": "Houle Electric (Electrical)",
+          "side": "sub_trade"
+        },
+        {
+          "name": "PML Professional Mechanical (Mechanical)",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "BC-10",
+      "name": "Highland Valley Copper Mine Life Extension (HVC MLE)",
+      "province": "BC",
+      "city_region": "Logan Lake (75 km SW of Kamloops), Thompson-Nicola",
+      "sector": "Mining/Industrial",
+      "est_value": "$2.25B",
+      "stage": "trades_acquiring",
+      "start_completion_window": "Construction commenced Aug 2025; more than 25% complete in Q3 2026. Extends mine life from 2028 to 2046.",
+      "owner_proponent": "Teck Resources",
+      "primary_gcs": "Fluor (EPC), Graham, Ledcor, Infracon, Jardeg",
+      "known_subtrades": "Multiple civil, mechanical, electrical & mine-site sub-trades",
+      "housing_need": "Medium",
+      "why_crews_needed": "Rural mine site with about 2,900 construction jobs, so travelling crews are likely. But the mine probably runs its own camp, which is not verified; contractor-side overflow is the opening.",
+      "source_url": "https://www.teck.com/operations/canada/projects/hvc-mine-life-extension-project/",
+      "tier": 4,
+      "fit_score": 3,
+      "urgency_score": 5,
+      "pain_score": 3,
+      "likelihood_score": 3,
+      "notes": "Rural mine site with about 2,900 construction jobs, so travelling crews are likely. But the mine probably runs its own camp, which is not verified; contractor-side overflow is the opening.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "Teck Resources",
+          "side": "owner"
+        },
+        {
+          "name": "Fluor (EPC)",
+          "side": "gc"
+        },
+        {
+          "name": "Graham",
+          "side": "gc"
+        },
+        {
+          "name": "Ledcor",
+          "side": "gc"
+        },
+        {
+          "name": "Infracon",
+          "side": "gc"
+        },
+        {
+          "name": "Jardeg",
+          "side": "gc"
+        }
+      ]
+    },
+    {
+      "external_id": "BC-11",
+      "name": "North Coast Transmission Line (NCTL) Phases 1 & 2",
+      "province": "BC",
+      "city_region": "Prince George → Glenannan → Terrace, Northern BC",
+      "sector": "Energy/Hydro/Transmission",
+      "est_value": "N/A",
+      "stage": "mobilizing",
+      "start_completion_window": "Phase 1 clearing/access began July 2026. Line construction contracts: Phase 1 award expected spring 2027, Phase 2 fall 2027.",
+      "owner_proponent": "BC Hydro",
+      "primary_gcs": "Shortlisted: Aecon, Allteck, Ledcor/Forbes, Valard (2027 award)",
+      "known_subtrades": "Transmission line, substation & clearing sub-trades acquiring",
+      "housing_need": "Medium",
+      "why_crews_needed": "Remote northern corridor with travelling line crews, but it is linear work that moves along the right-of-way, and the buy box says to avoid pure mobile work.",
+      "source_url": "https://www.bchydro.com/energy-in-bc/projects/north-coast-bc-electrification/news-updates.html",
+      "tier": 4,
+      "fit_score": 3,
+      "urgency_score": 4,
+      "pain_score": 3,
+      "likelihood_score": 3,
+      "notes": "Remote northern corridor with travelling line crews, but it is linear work that moves along the right-of-way, and the buy box says to avoid pure mobile work.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "BC Hydro",
+          "side": "owner"
+        },
+        {
+          "name": "Shortlisted: Aecon",
+          "side": "gc"
+        },
+        {
+          "name": "Allteck",
+          "side": "gc"
+        },
+        {
+          "name": "Ledcor/Forbes",
+          "side": "gc"
+        },
+        {
+          "name": "Valard (2027 award)",
+          "side": "gc"
+        },
+        {
+          "name": "Transmission line, substation & clearing sub-trades acquiring",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "BC-12",
+      "name": "LNG Canada Phase 2",
+      "province": "BC",
+      "city_region": "Kitimat, Northwest BC",
+      "sector": "Energy/Hydro/Transmission",
+      "est_value": "N/A",
+      "stage": "mobilizing",
+      "start_completion_window": "FID Sept 29, 2026. Early construction from Oct 1, 2026; JFJV2 takes full prime responsibility Feb 2027. Up to 4,000 construction jobs at peak.",
+      "owner_proponent": "LNG Canada JV (Shell, PETRONAS, PetroChina, Mitsubishi, KOGAS)",
+      "primary_gcs": "JGC Fluor (JFJV — Phase 1 EPC; Phase 2 TBD)",
+      "known_subtrades": "Gitga'at Chemco (Temporary Power); major industrial trades TBD",
+      "housing_need": "Medium",
+      "why_crews_needed": "Remote Kitimat and a huge workforce, but workers are housed in the Horizon North and Sitka camps. The opening is subs and overflow housed in town.",
+      "source_url": "https://interior-news.com/2026/10/08/construction-begins-on-lng-canada-phase-2-just-days-after-investment-decision/",
+      "tier": 4,
+      "fit_score": 3,
+      "urgency_score": 4,
+      "pain_score": 3,
+      "likelihood_score": 3,
+      "notes": "Remote Kitimat and a huge workforce, but workers are housed in the Horizon North and Sitka camps. The opening is subs and overflow housed in town.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "LNG Canada JV (Shell",
+          "side": "owner"
+        },
+        {
+          "name": "PETRONAS",
+          "side": "owner"
+        },
+        {
+          "name": "PetroChina",
+          "side": "owner"
+        },
+        {
+          "name": "Mitsubishi",
+          "side": "owner"
+        },
+        {
+          "name": "KOGAS)",
+          "side": "owner"
+        },
+        {
+          "name": "JGC Fluor (JFJV — Phase 1 EPC",
+          "side": "gc"
+        },
+        {
+          "name": "Phase 2 TBD)",
+          "side": "gc"
+        },
+        {
+          "name": "Gitga'at Chemco (Temporary Power)",
+          "side": "sub_trade"
+        },
+        {
+          "name": "major industrial trades TBD",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "BC-13",
+      "name": "Sunrise Expansion Program (Westcoast / Enbridge)",
+      "province": "BC",
+      "city_region": "McLeod Lake → Prince George → Cariboo/Thompson (T-South)",
+      "sector": "Energy/Hydro/Transmission",
+      "est_value": "$4B",
+      "stage": "trades_acquiring",
+      "start_completion_window": "Approved April 2026. Construction began July 2026. In service late 2028.",
+      "owner_proponent": "Westcoast Energy LP (Enbridge)",
+      "primary_gcs": "RFP / TBD (Pipeline & Compressor EPCs)",
+      "known_subtrades": "Pipeline spreads & compressor station sub-trades acquiring",
+      "housing_need": "Medium",
+      "why_crews_needed": "Crews travel through northern and Interior BC, but pipeline spreads are mobile and usually camp-based.",
+      "source_url": "https://www.enbridge.com/projects-and-infrastructure/projects/sunrise-expansion-program",
+      "tier": 4,
+      "fit_score": 3,
+      "urgency_score": 5,
+      "pain_score": 3,
+      "likelihood_score": 3,
+      "notes": "Crews travel through northern and Interior BC, but pipeline spreads are mobile and usually camp-based.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "Westcoast Energy LP (Enbridge)",
+          "side": "owner"
+        },
+        {
+          "name": "RFP / TBD (Pipeline & Compressor EPCs)",
+          "side": "gc"
+        },
+        {
+          "name": "Pipeline spreads & compressor station sub-trades acquiring",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "BC-14",
+      "name": "Cedar LNG",
+      "province": "BC",
+      "city_region": "Kitimat, Northwest BC",
+      "sector": "Energy/Hydro/Transmission",
+      "est_value": "N/A",
+      "stage": "trades_acquiring",
+      "start_completion_window": "More than 70% complete (Fall 2026). Transmission line expected complete early 2027. FLNG vessel delivery to Kitimat 2028.",
+      "owner_proponent": "Cedar LNG Partners (Haisla Nation / Pembina)",
+      "primary_gcs": "Black & Veatch / Samsung Heavy Industries (FLNG); Ledcor (Onshore)",
+      "known_subtrades": "Onshore civil, marine & electrical sub-trades",
+      "housing_need": "Medium",
+      "why_crews_needed": "Remote Kitimat, but late-stage and local/Indigenous hiring is prioritized.",
+      "source_url": "https://www.cedarlng.com/wp-content/uploads/2026/10/CedarLNG-Fall2026-Newsletter-v05-20261014-WEB.pdf",
+      "tier": 4,
+      "fit_score": 3,
+      "urgency_score": 5,
+      "pain_score": 3,
+      "likelihood_score": 3,
+      "notes": "Remote Kitimat, but late-stage and local/Indigenous hiring is prioritized.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "Cedar LNG Partners (Haisla Nation / Pembina)",
+          "side": "owner"
+        },
+        {
+          "name": "Black & Veatch / Samsung Heavy Industries (FLNG)",
+          "side": "gc"
+        },
+        {
+          "name": "Ledcor (Onshore)",
+          "side": "gc"
+        },
+        {
+          "name": "Onshore civil, marine & electrical sub-trades",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "BC-15",
+      "name": "Coastal GasLink Phase 2 (compressor stations)",
+      "province": "BC",
+      "city_region": "Northern BC (incl. near Vanderhoof)",
+      "sector": "Energy/Hydro/Transmission",
+      "est_value": "N/A",
+      "stage": "mobilizing",
+      "start_completion_window": "Construction starts 2027. Clearing/earthworks as early as Feb 2027. Up to 2,100 workers on five new compressor stations.",
+      "owner_proponent": "Coastal GasLink (TC Energy); LNG Canada as Phase 2 execution manager",
+      "primary_gcs": "RFP / TBD (Compressor Station EPCs)",
+      "known_subtrades": "Mechanical, piping & E&I sub-trades TBD",
+      "housing_need": "Medium",
+      "why_crews_needed": "Remote sites, but a work camp for up to 400 people is proposed north of Vanderhoof, so much of the workforce will be camped.",
+      "source_url": "https://www.coastalgaslink.com/newsroom/news-stories/2026/2026-10-28-phase-2-construction-begins-in-2027/",
+      "tier": 4,
+      "fit_score": 3,
+      "urgency_score": 4,
+      "pain_score": 3,
+      "likelihood_score": 3,
+      "notes": "Remote sites, but a work camp for up to 400 people is proposed north of Vanderhoof, so much of the workforce will be camped.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "Coastal GasLink (TC Energy)",
+          "side": "owner"
+        },
+        {
+          "name": "LNG Canada as Phase 2 execution manager",
+          "side": "owner"
+        },
+        {
+          "name": "RFP / TBD (Compressor Station EPCs)",
+          "side": "gc"
+        },
+        {
+          "name": "Mechanical, piping & E&I sub-trades TBD",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "BC-16",
+      "name": "R.W. Bruhn Bridge and Approaches (Highway 1)",
+      "province": "BC",
+      "city_region": "Sicamous, Shuswap",
+      "sector": "Infrastructure/Civil",
+      "est_value": "$260M",
+      "stage": "trades_acquiring",
+      "start_completion_window": "Construction began about 2024. Two lanes opened fall 2026; work continues.",
+      "owner_proponent": "BC Ministry of Transportation and Transit; Infrastructure BC",
+      "primary_gcs": "Aecon Emil Anderson Construction JV",
+      "known_subtrades": "Steel erection, piling, civil & paving sub-trades",
+      "housing_need": "Medium",
+      "why_crews_needed": "Small Shuswap town, so bridge crews travel in. The window is shorter than a hospital build.",
+      "source_url": "https://www.aecon.com/our-expertise/our-projects/current/rw-bruhn-bridge-replacement-project",
+      "tier": 4,
+      "fit_score": 3,
+      "urgency_score": 5,
+      "pain_score": 3,
+      "likelihood_score": 3,
+      "notes": "Small Shuswap town, so bridge crews travel in. The window is shorter than a hospital build.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "BC Ministry of Transportation and Transit",
+          "side": "owner"
+        },
+        {
+          "name": "Infrastructure BC",
+          "side": "owner"
+        },
+        {
+          "name": "Aecon Emil Anderson Construction JV",
+          "side": "gc"
+        },
+        {
+          "name": "Steel erection, piling, civil & paving sub-trades",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "BC-21",
+      "name": "Kelowna – Cottonwoods Long-Term Care Home Replacement",
+      "province": "BC",
+      "city_region": "Kelowna, Central Okanagan",
+      "sector": "Healthcare",
+      "est_value": "N/A",
+      "stage": "pre_award",
+      "start_completion_window": "2026 – 2029",
+      "owner_proponent": "Interior Health",
+      "primary_gcs": "RFP / TBD (Stantec Design)",
+      "known_subtrades": "Acquiring / TBD",
+      "housing_need": "Medium",
+      "why_crews_needed": "Major Interior Health institutional care facility in Kelowna; pulls specialized healthcare M&E and envelope trades from Lower Mainland and Alberta.",
+      "source_url": "https://news.gov.bc.ca/stories/cottonwoods-long-term-care-moves-closer-to-construction",
+      "tier": 4,
+      "fit_score": 3,
+      "urgency_score": 4,
+      "pain_score": 3,
+      "likelihood_score": 3,
+      "notes": "Major Interior Health institutional care facility in Kelowna; pulls specialized healthcare M&E and envelope trades from Lower Mainland and Alberta.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "Interior Health",
+          "side": "owner"
+        },
+        {
+          "name": "RFP / TBD (Stantec Design)",
+          "side": "gc"
+        },
+        {
+          "name": "Acquiring / TBD",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "BC-26",
+      "name": "Belleville Terminal Redevelopment (Phase 2 Wharf & Terminal)",
+      "province": "BC",
+      "city_region": "Victoria, Vancouver Island",
+      "sector": "Infrastructure/Civil",
+      "est_value": "$303.9M",
+      "stage": "under_construction",
+      "start_completion_window": "Dec 2025 – 2028",
+      "owner_proponent": "BC Ministry of Transportation & Transit",
+      "primary_gcs": "Pomerleau",
+      "known_subtrades": "Marine piling, structural steel, civil, M&E & architectural sub-trades",
+      "housing_need": "Medium",
+      "why_crews_needed": "Major international marine ferry terminal & wharf rebuild; pulls specialized marine and institutional contractors from Mainland BC and across Canada.",
+      "source_url": "https://pomerleau.ca/en/projects/project/belleville-terminal-redevelopment",
+      "tier": 4,
+      "fit_score": 3,
+      "urgency_score": 3,
+      "pain_score": 3,
+      "likelihood_score": 3,
+      "notes": "Major international marine ferry terminal & wharf rebuild; pulls specialized marine and institutional contractors from Mainland BC and across Canada.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "BC Ministry of Transportation & Transit",
+          "side": "owner"
+        },
+        {
+          "name": "Pomerleau",
+          "side": "gc"
+        },
+        {
+          "name": "Marine piling, structural steel, civil",
+          "side": "sub_trade"
+        },
+        {
+          "name": "M&E & architectural sub-trades",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "AB-05",
+      "name": "Mountview Health Complex (Beaverlodge Health Centre replacement)",
+      "province": "AB",
+      "city_region": "Beaverlodge (43 km west of Grande Prairie), Peace Region",
+      "sector": "Healthcare",
+      "est_value": "$181M over two years in the 2026–29 capital plan",
+      "stage": "trades_acquiring",
+      "start_completion_window": "60% complete Dec 2026. Substantial completion committed for Dec 15, 2027.",
+      "owner_proponent": "Town of Beaverlodge + Landrex Inc. (P3); leased to AHS",
+      "primary_gcs": "EllisDon / Landrex Inc.",
+      "known_subtrades": "Structural, M&E & finishing sub-trades active through Dec 2027",
+      "housing_need": "Medium",
+      "why_crews_needed": "Peace Region, but close to Grande Prairie's labour pool, and about a year of interiors is left.",
+      "source_url": "https://www.townandcountrynews.ca/beaverlodges-p3-hospital-build-sits-more-than-10m-under-budget-at-60-per-cent-complete/",
+      "tier": 4,
+      "fit_score": 3,
+      "urgency_score": 5,
+      "pain_score": 3,
+      "likelihood_score": 3,
+      "notes": "Peace Region, but close to Grande Prairie's labour pool, and about a year of interiors is left.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "Town of Beaverlodge + Landrex Inc. (P3)",
+          "side": "owner"
+        },
+        {
+          "name": "leased to AHS",
+          "side": "owner"
+        },
+        {
+          "name": "EllisDon / Landrex Inc",
+          "side": "gc"
+        },
+        {
+          "name": "Structural",
+          "side": "sub_trade"
+        },
+        {
+          "name": "M&E & finishing sub-trades active through Dec 2027",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "AB-06",
+      "name": "Maskwa Medical Center",
+      "province": "AB",
+      "city_region": "Grande Prairie, Peace Region",
+      "sector": "Healthcare",
+      "est_value": "~$35M (news report, June 2026)",
+      "stage": "trades_acquiring",
+      "start_completion_window": "60% complete Dec 2026. Opening targeted Aug 2027 / Q3 2027.",
+      "owner_proponent": "Maskwa Medical Center Inc. (non-profit)",
+      "primary_gcs": "Clark Builders",
+      "known_subtrades": "Regional medical clinic M&E & interior sub-trades",
+      "housing_need": "Medium",
+      "why_crews_needed": "Peace Region, but finishing in 2027 and Grande Prairie has local trades.",
+      "source_url": "https://albertachat.com/maskwa-medical-center-seeks-md-opportunity-support-ahead-of-2027-opening/",
+      "tier": 4,
+      "fit_score": 3,
+      "urgency_score": 5,
+      "pain_score": 3,
+      "likelihood_score": 3,
+      "notes": "Peace Region, but finishing in 2027 and Grande Prairie has local trades.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "Maskwa Medical Center Inc. (non-profit)",
+          "side": "owner"
+        },
+        {
+          "name": "Clark Builders",
+          "side": "gc"
+        },
+        {
+          "name": "Regional medical clinic M&E & interior sub-trades",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "AB-07",
+      "name": "AHI – AI Hub of Innovation data centre (Havenz)",
+      "province": "AB",
+      "city_region": "Blindman Industrial Park, Red Deer County",
+      "sector": "Data Centre",
+      "est_value": "N/A",
+      "stage": "trades_acquiring",
+      "start_completion_window": "Under construction in 2026; generation halls and electrical rooms advancing (July 2026). First power targeted 2027.",
+      "owner_proponent": "Havenz Smart Communities (with Energy Haven, Turning Stone)",
+      "primary_gcs": "RFP / TBD",
+      "known_subtrades": "Power, cooling & electrical sub-trades acquiring",
+      "housing_need": "Medium",
+      "why_crews_needed": "Near Red Deer, a regional centre, with electrical and generation trades. Scale is smaller than Meta Sturgeon.",
+      "source_url": "https://www.ahicampus.com/news/2026-07-generation-halls-take-shape.html",
+      "tier": 4,
+      "fit_score": 3,
+      "urgency_score": 5,
+      "pain_score": 3,
+      "likelihood_score": 3,
+      "notes": "Near Red Deer, a regional centre, with electrical and generation trades. Scale is smaller than Meta Sturgeon.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "Havenz Smart Communities (with Energy Haven",
+          "side": "owner"
+        },
+        {
+          "name": "Turning Stone)",
+          "side": "owner"
+        },
+        {
+          "name": "RFP / TBD",
+          "side": "gc"
+        },
+        {
+          "name": "Power, cooling & electrical sub-trades acquiring",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "AB-08",
+      "name": "Bitdeer Fox Creek data centre & power plant",
+      "province": "AB",
+      "city_region": "Fox Creek, Northwest Alberta",
+      "sector": "Data Centre",
+      "est_value": "US$155M",
+      "stage": "trades_acquiring",
+      "start_completion_window": "Groundbreaking June 2026. Expected to energize Q2 2027.",
+      "owner_proponent": "Bitdeer Technologies Group",
+      "primary_gcs": "Bitdeer / Industrial EPC Contractors",
+      "known_subtrades": "Power generation, electrical & modular data centre trades",
+      "housing_need": "Medium",
+      "why_crews_needed": "Small northwest Alberta town, so crews travel in, but the build finishes mid-2027.",
+      "source_url": "https://www.majorprojects.alberta.ca/details/Bitdeer-Crypto-Mining-Facility-Fox-Creek/11568",
+      "tier": 4,
+      "fit_score": 3,
+      "urgency_score": 5,
+      "pain_score": 3,
+      "likelihood_score": 3,
+      "notes": "Small northwest Alberta town, so crews travel in, but the build finishes mid-2027.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "Bitdeer Technologies Group",
+          "side": "owner"
+        },
+        {
+          "name": "Bitdeer / Industrial EPC Contractors",
+          "side": "gc"
+        },
+        {
+          "name": "Power generation, electrical & modular data centre trades",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "AB-09",
+      "name": "YCE Multiplex (recreation centre)",
+      "province": "AB",
+      "city_region": "Edson, West Yellowhead",
+      "sector": "Commercial/Institutional",
+      "est_value": "$86.77M project budget",
+      "stage": "trades_acquiring",
+      "start_completion_window": "Started April 2025. Expected completion late 2027.",
+      "owner_proponent": "Town of Edson & Yellowhead County",
+      "primary_gcs": "Clark Builders",
+      "known_subtrades": "Aquatic, structural, M&E & interior trades",
+      "housing_need": "Medium",
+      "why_crews_needed": "West-central Alberta town, but finishing late 2027.",
+      "source_url": "https://xm105fm.com/2026/12/14/town-of-edson-gives-update-on-multiplex-project/",
+      "tier": 4,
+      "fit_score": 3,
+      "urgency_score": 5,
+      "pain_score": 3,
+      "likelihood_score": 3,
+      "notes": "West-central Alberta town, but finishing late 2027.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "Town of Edson & Yellowhead County",
+          "side": "owner"
+        },
+        {
+          "name": "Clark Builders",
+          "side": "gc"
+        },
+        {
+          "name": "Aquatic, structural",
+          "side": "sub_trade"
+        },
+        {
+          "name": "M&E & interior trades",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "AB-10",
+      "name": "Meta Sturgeon Data Centre",
+      "province": "AB",
+      "city_region": "Sturgeon County (Edmonton region)",
+      "sector": "Data Centre",
+      "est_value": "CA$13B+",
+      "stage": "mobilizing",
+      "start_completion_window": "Broke ground July 8, 2026. In service 2H 2028. ~3,000 trade workers at peak.",
+      "owner_proponent": "Meta",
+      "primary_gcs": "Clark Builders / Turner (Data Centre GC)",
+      "known_subtrades": "Electrical, mechanical, cooling & civil sub-trades (note: Edmonton metro adjacent — lower out-of-region share)",
+      "housing_need": "Medium",
+      "why_crews_needed": "Huge build, but it is in the Edmonton metro labour shed. Under Austin's Dec 21 rule it is lower priority, like Path2Zero, unless specific trades travel.",
+      "source_url": "https://datacenters.atmeta.com/2026/07/hello-sturgeon-county/",
+      "tier": 4,
+      "fit_score": 3,
+      "urgency_score": 4,
+      "pain_score": 3,
+      "likelihood_score": 3,
+      "notes": "Huge build, but it is in the Edmonton metro labour shed. Under Austin's Dec 21 rule it is lower priority, like Path2Zero, unless specific trades travel.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "Meta",
+          "side": "owner"
+        },
+        {
+          "name": "Clark Builders / Turner (Data Centre GC)",
+          "side": "gc"
+        },
+        {
+          "name": "Electrical, mechanical, cooling & civil sub-trades (note: Edmonton metro adjacent — lower out-of-region share)",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "AB-11",
+      "name": "Greenlight Electricity Centre – Phase 1 (932 MW)",
+      "province": "AB",
+      "city_region": "Sturgeon County (Edmonton region)",
+      "sector": "Energy/Hydro/Transmission",
+      "est_value": "$3.2B project; ~$1.2B EPC contract",
+      "stage": "mobilizing",
+      "start_completion_window": "Construction expected to start Q3 2026. Completion targeted 2030.",
+      "owner_proponent": "Greenlight Electricity Centre LP (Pembina, MSIP, Kineticor)",
+      "primary_gcs": "EPC Awarded (~$1.2B contract)",
+      "known_subtrades": "Power plant mechanical, turbine, E&I & civil trades (Edmonton metro adjacent)",
+      "housing_need": "Medium",
+      "why_crews_needed": "Edmonton-region labour shed, so lower priority under the Dec 21 rule.",
+      "source_url": "https://www.enr.com/articles/63284-aecon-wins-12b-epc-contract-for-alberta-gas-fired-power-plant",
+      "tier": 4,
+      "fit_score": 3,
+      "urgency_score": 4,
+      "pain_score": 3,
+      "likelihood_score": 3,
+      "notes": "Edmonton-region labour shed, so lower priority under the Dec 21 rule.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "Greenlight Electricity Centre LP (Pembina",
+          "side": "owner"
+        },
+        {
+          "name": "MSIP",
+          "side": "owner"
+        },
+        {
+          "name": "Kineticor)",
+          "side": "owner"
+        },
+        {
+          "name": "EPC Awarded (~$1.2B contract)",
+          "side": "gc"
+        },
+        {
+          "name": "Power plant mechanical, turbine",
+          "side": "sub_trade"
+        },
+        {
+          "name": "E&I & civil trades (Edmonton metro adjacent)",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "AB-32",
+      "name": "Highway 11 Twinning  (Red Deer West to Rocky Mountain House)",
+      "province": "AB",
+      "city_region": "Clearwater County, Lacombe County, Red Deer County & Corridor",
+      "sector": "Infrastructure/Civil",
+      "est_value": "$120M",
+      "stage": "under_construction",
+      "start_completion_window": "2023 – 2028",
+      "owner_proponent": "Alberta Transportation and Economic Corridors",
+      "primary_gcs": "Highway Civil & Bridge Contractors",
+      "known_subtrades": "Earthworks, paving, bridge & utility relocation crews",
+      "housing_need": "Medium",
+      "why_crews_needed": "Central Alberta rural highway corridor (Red Deer to Rocky Mountain House); multi-year $120M twinning requires regional/travelling road crews.",
+      "source_url": "https://majorprojects.alberta.ca/details/Highway-11-Twinning-Red-Deer-West-to-Rocky-Mountain-House/4162",
+      "tier": 4,
+      "fit_score": 3,
+      "urgency_score": 3,
+      "pain_score": 3,
+      "likelihood_score": 3,
+      "notes": "Central Alberta rural highway corridor (Red Deer to Rocky Mountain House); multi-year $120M twinning requires regional/travelling road crews.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "Alberta Transportation and Economic Corridors",
+          "side": "owner"
+        },
+        {
+          "name": "Highway Civil & Bridge Contractors",
+          "side": "gc"
+        },
+        {
+          "name": "Earthworks, paving, bridge & utility relocation crews",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "AB-37",
+      "name": "Lethbridge Water Treatment Plant Upgrades",
+      "province": "AB",
+      "city_region": "Lethbridge",
+      "sector": "Infrastructure/Civil",
+      "est_value": "$67.2M",
+      "stage": "under_construction",
+      "start_completion_window": "2025 – 2027",
+      "owner_proponent": "City of Lethbridge",
+      "primary_gcs": "Graham Construction",
+      "known_subtrades": "Process mechanical, electrical/controls & concrete sub-trades",
+      "housing_need": "Medium",
+      "why_crews_needed": "Regional Southern Alberta hub (Lethbridge); $67.2M water treatment plant upgrade led by Graham with specialized process trades travelling from Calgary.",
+      "source_url": "https://majorprojects.alberta.ca/details/Lethbridge-Water-Treatment-Plant-Upgrades/11818",
+      "tier": 4,
+      "fit_score": 3,
+      "urgency_score": 3,
+      "pain_score": 3,
+      "likelihood_score": 3,
+      "notes": "Regional Southern Alberta hub (Lethbridge); $67.2M water treatment plant upgrade led by Graham with specialized process trades travelling from Calgary.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "City of Lethbridge",
+          "side": "owner"
+        },
+        {
+          "name": "Graham Construction",
+          "side": "gc"
+        },
+        {
+          "name": "Process mechanical, electrical/controls & concrete sub-trades",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "AB-39",
+      "name": "Phytokana Pulse Protein Processing Facility",
+      "province": "AB",
+      "city_region": "Strathmore",
+      "sector": "Mining/Industrial",
+      "est_value": "$67M",
+      "stage": "under_construction",
+      "start_completion_window": "2026 – 2028",
+      "owner_proponent": "Phytokana Ingredients Inc.",
+      "primary_gcs": "Industrial Food-Processing EPC Contractors",
+      "known_subtrades": "Process equipment, stainless piping, structural & electrical trades",
+      "housing_need": "Medium",
+      "why_crews_needed": "Regional town east of Calgary (Strathmore); $67M pulse protein processing plant draws specialized food-grade process and E&I contractors.",
+      "source_url": "https://majorprojects.alberta.ca/details/Phytokana-Pulse-Protein-Processing-Facility/10597",
+      "tier": 4,
+      "fit_score": 3,
+      "urgency_score": 3,
+      "pain_score": 3,
+      "likelihood_score": 3,
+      "notes": "Regional town east of Calgary (Strathmore); $67M pulse protein processing plant draws specialized food-grade process and E&I contractors.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "Phytokana Ingredients Inc",
+          "side": "owner"
+        },
+        {
+          "name": "Industrial Food-Processing EPC Contractors",
+          "side": "gc"
+        },
+        {
+          "name": "Process equipment, stainless piping, structural & electrical trades",
+          "side": "sub_trade"
+        }
+      ]
+    },
+    {
+      "external_id": "AB-40",
+      "name": "W.J. Elliott (Trades) Building Renovation",
+      "province": "AB",
+      "city_region": "Olds",
+      "sector": "Commercial/Institutional",
+      "est_value": "$63M",
+      "stage": "under_construction",
+      "start_completion_window": "2025 – 2027",
+      "owner_proponent": "Olds College",
+      "primary_gcs": "Institutional CM / GC (Olds College)",
+      "known_subtrades": "Trades facility M&E, structural & interior renovation crews",
+      "housing_need": "Medium",
+      "why_crews_needed": "Central Alberta town (Olds, between Red Deer & Calgary); $63M trades building renovation draws travelling institutional sub-trades.",
+      "source_url": "https://majorprojects.alberta.ca/details/W-J-Elliott-Trades-Building-Renovation/11645",
+      "tier": 4,
+      "fit_score": 3,
+      "urgency_score": 3,
+      "pain_score": 3,
+      "likelihood_score": 3,
+      "notes": "Central Alberta town (Olds, between Red Deer & Calgary); $63M trades building renovation draws travelling institutional sub-trades.",
+      "latest_update": null,
+      "companies": [
+        {
+          "name": "Olds College",
+          "side": "owner"
+        },
+        {
+          "name": "Institutional CM / GC (Olds College)",
+          "side": "gc"
+        },
+        {
+          "name": "Trades facility M&E, structural & interior renovation crews",
+          "side": "sub_trade"
+        }
+      ]
+    }
+  ]
+}
