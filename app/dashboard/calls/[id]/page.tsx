@@ -50,6 +50,7 @@ export default function CallDetailPage() {
   const [summary, setSummary] = useState('')
   const [emailSubject, setEmailSubject] = useState('')
   const [emailBody, setEmailBody] = useState('')
+  const [draft, setDraft] = useState<{ id: string; subject: string; body: string; status: string; suggested_send_date: string | null; next_follow_up_date: string | null } | null>(null)
 
   const load = useCallback(async () => {
     const headers = await getAuthHeaders()
@@ -63,6 +64,10 @@ export default function CallDetailPage() {
     setSummary(body.summary || '')
     setEmailSubject(body.analysis?.follow_up_email?.subject || '')
     setEmailBody(body.analysis?.follow_up_email?.body || '')
+    const draftRes = await fetch(`/api/follow-up-drafts?conversation_id=${params.id}`, { headers, cache: 'no-store' })
+    const draftBody = await draftRes.json().catch(() => ({}))
+    const first = Array.isArray(draftBody.drafts) ? draftBody.drafts[0] : null
+    setDraft(first || null)
   }, [params.id])
 
   useEffect(() => { load() }, [load])
@@ -177,6 +182,18 @@ export default function CallDetailPage() {
               </section>
             )}
 
+            {draft && !analysis && (
+              <section style={card}>
+                <div style={label}>Follow-up draft · not sent</div>
+                <div style={{ fontWeight: 700 }}>{draft.subject}</div>
+                <div style={{ whiteSpace: 'pre-wrap', marginTop: 8 }}>{draft.body}</div>
+                <div style={{ fontSize: 12, color: '#64748b', marginTop: 8 }}>
+                  Send {draft.suggested_send_date || '—'} · Next {draft.next_follow_up_date || '—'} · {draft.status}
+                </div>
+                <a href="/dashboard/calendar" style={{ color: '#00BFA6', fontSize: 13 }}>Open calendar drafts</a>
+              </section>
+            )}
+
             {analysis && (
               <>
                 <section style={card}>
@@ -212,6 +229,17 @@ export default function CallDetailPage() {
                   <div>{analysis.next_step || '—'} {analysis.next_step_date ? `· ${analysis.next_step_date}` : ''}</div>
                   <button type="button" onClick={schedule} style={{ ...primary, marginTop: 8 }}>Schedule with Heather</button>
                 </section>
+                {draft && (
+                  <section style={card}>
+                    <div style={label}>Follow-up draft · not sent</div>
+                    <div style={{ fontWeight: 700 }}>{draft.subject}</div>
+                    <div style={{ whiteSpace: 'pre-wrap', marginTop: 8 }}>{draft.body}</div>
+                    <div style={{ fontSize: 12, color: '#64748b', marginTop: 8 }}>
+                      Send {draft.suggested_send_date || '—'} · Next {draft.next_follow_up_date || '—'} · {draft.status}
+                    </div>
+                    <a href="/dashboard/calendar" style={{ color: '#00BFA6', fontSize: 13 }}>Open calendar drafts</a>
+                  </section>
+                )}
                 <section style={card}>
                   <div style={label}>Suggested follow-up email</div>
                   <input value={emailSubject} onChange={(e) => setEmailSubject(e.target.value)} style={{ ...area, minHeight: 40 }} />

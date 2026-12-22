@@ -12,6 +12,7 @@ import {
   PROJECT_STAGES,
   type ProjectRecord,
 } from '@/lib/projects'
+import { STRIKE_ZONE_LABELS, STRIKE_ZONES, type StrikeZone } from '@/lib/ranking'
 
 const N = '#0B2540'
 const T = '#00BFA6'
@@ -42,6 +43,7 @@ export default function ProjectsHubPage() {
   const [sort, setSort] = useState<'tier' | 'score'>('tier')
   const [q, setQ] = useState('')
   const [bucket, setBucket] = useState('')
+  const [zone, setZone] = useState('')
 
   const load = useCallback(async () => {
     setLoading(true)
@@ -55,6 +57,7 @@ export default function ProjectsHubPage() {
       if (housing) params.set('housing_need', housing)
       if (tier) params.set('tier', tier)
       if (q) params.set('q', q)
+      if (zone) params.set('strike_zone', zone)
       params.set('sort', sort)
       const res = await fetch(`/api/projects?${params}`, { headers, cache: 'no-store' })
       const body = await res.json().catch(() => ({}))
@@ -71,7 +74,7 @@ export default function ProjectsHubPage() {
     } finally {
       setLoading(false)
     }
-  }, [province, sector, stage, housing, tier, q, sort])
+  }, [province, sector, stage, housing, tier, q, sort, zone])
 
   useEffect(() => { load() }, [load])
 
@@ -104,7 +107,7 @@ export default function ProjectsHubPage() {
     const res = await fetch(`/api/projects/${id}`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json', ...headers },
-      body: JSON.stringify(patch),
+      body: JSON.stringify({ ...patch, record_manual: true }),
     })
     if (res.ok) await load()
   }
@@ -188,6 +191,10 @@ export default function ProjectsHubPage() {
             <option value="tier">Sort by Tier</option>
             <option value="score">Sort by Total Score</option>
           </select>
+          <select value={zone} onChange={(e) => setZone(e.target.value)} style={selectStyle}>
+            <option value="">All zones</option>
+            {STRIKE_ZONES.map((item) => <option key={item} value={item}>{STRIKE_ZONE_LABELS[item]}</option>)}
+          </select>
         </div>
 
         {error && (
@@ -224,9 +231,22 @@ export default function ProjectsHubPage() {
                 <div style={{ fontSize: 12, color: '#64748b', marginTop: 6 }}>{project.city_region}</div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
                   <span className="ers-badge ers-badge-navy">{PROJECT_STAGE_LABELS[project.stage] || project.stage}</span>
+                  {project.strike_zone && (
+                    <span className="ers-badge ers-badge-teal">{STRIKE_ZONE_LABELS[project.strike_zone as StrikeZone] || project.strike_zone}</span>
+                  )}
                   <span className="ers-badge ers-badge-gray">{project.sector}</span>
                   <span className="ers-badge ers-badge-teal">{project.est_value}</span>
                 </div>
+                {project.ranking_reason && (
+                  <div style={{ fontSize: 12, color: '#334155', marginTop: 8, lineHeight: 1.4 }}>{project.ranking_reason}</div>
+                )}
+                {(project.outreach_start_date || project.crew_arrival_date) && (
+                  <div style={{ fontSize: 12, color: '#64748b', marginTop: 6 }}>
+                    {project.outreach_start_date ? `Outreach ${project.outreach_start_date}` : ''}
+                    {project.outreach_start_date && project.crew_arrival_date ? ' · ' : ''}
+                    {project.crew_arrival_date ? `Crews ${project.crew_arrival_date}` : ''}
+                  </div>
+                )}
               </a>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 6, marginTop: 14 }}>
                 {([
@@ -250,6 +270,7 @@ export default function ProjectsHubPage() {
               </div>
               <div style={{ marginTop: 10, fontSize: 12, color: '#64748b' }}>
                 Total score <strong style={{ color: N }}>{project.total_score}/20</strong>
+                {project.manual_override ? ' · Manual override kept' : ''}
               </div>
             </article>
           ))}

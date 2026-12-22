@@ -54,6 +54,23 @@ interface TodayPayload {
   }
 }
 
+interface SuggestedCall {
+  contact_id: string
+  name: string
+  company: string | null
+  role: string | null
+  phone: string | null
+  email: string | null
+  project_id: string | null
+  project_name: string | null
+  strike_zone: string | null
+  crew_travel: string | null
+  ranking_reason: string | null
+  follow_up_due: boolean
+  suggested_rank: number
+  reason: string
+}
+
 const N = '#0B2540'
 const T = '#00BFA6'
 
@@ -204,6 +221,7 @@ export default function TodayPage() {
   const [error, setError] = useState('')
   const [savingId, setSavingId] = useState<string | null>(null)
   const [notice, setNotice] = useState('')
+  const [suggested, setSuggested] = useState<SuggestedCall[]>([])
 
   const load = useCallback(async (day: string) => {
     setLoading(true)
@@ -222,6 +240,9 @@ export default function TodayPage() {
         return
       }
       setData(body)
+      const planRes = await fetch(`/api/call-plan?date=${day}`, { headers, cache: 'no-store' })
+      const planBody = await planRes.json().catch(() => ({}))
+      setSuggested(planRes.ok && Array.isArray(planBody.suggested) ? planBody.suggested : [])
     } catch {
       setError('Network error')
       setData(null)
@@ -294,6 +315,7 @@ export default function TodayPage() {
           <nav className="today-nav" style={{ display: 'flex', gap: 4, overflowX: 'auto', marginTop: 12 }}>
             <a href="/dashboard/today" aria-current="page">Today</a>
             <a href="/dashboard/projects">Projects</a>
+            <a href="/dashboard/calendar">Calendar</a>
             <a href="/dashboard/funnel">Funnel</a>
             <a href="/dashboard/calls">Calls</a>
             <a href="/dashboard/calls/script">Script</a>
@@ -328,6 +350,41 @@ export default function TodayPage() {
             <CountRow title="Project" counts={summary.project_status} labels={PROJECT_STATUS_LABELS} />
           </section>
         )}
+
+        <h1 style={{ fontSize: 20, margin: '0 0 10px' }}>Suggested call order</h1>
+        <div style={{ fontSize: 13, color: '#64748b', marginBottom: 10 }}>
+          Strike-zone projects first, then pre-strike. Travelling crews come ahead of local ones. Follow-ups due are included. Existing call records stay as they are.
+        </div>
+        {!loading && suggested.length === 0 && (
+          <div style={{ background: '#fff', border: '1px solid #e8ecf0', borderRadius: 12, padding: 16, color: '#64748b', fontSize: 14, marginBottom: 18 }}>
+            No ranked project people yet. Run 026_signal_ranking.sql, then open Projects.
+          </div>
+        )}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 24 }}>
+          {suggested.map((row) => (
+            <article key={`${row.contact_id}-${row.project_id || 'none'}`} style={{ background: '#fff', border: '1px solid #e8ecf0', borderRadius: 12, padding: 14 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
+                <div>
+                  <div style={{ fontWeight: 700 }}>{row.suggested_rank}. {row.name}</div>
+                  <div style={{ fontSize: 13, color: '#64748b', marginTop: 2 }}>
+                    {[row.role, row.company, row.project_name].filter(Boolean).join(' · ')}
+                  </div>
+                  <div style={{ fontSize: 12, color: '#94a3b8', marginTop: 4 }}>{row.reason}</div>
+                  {row.ranking_reason && <div style={{ fontSize: 12, color: '#334155', marginTop: 4 }}>{row.ranking_reason}</div>}
+                </div>
+                {row.follow_up_due && (
+                  <span style={{ background: 'rgba(245,158,11,0.15)', color: '#b45309', borderRadius: 8, padding: '4px 8px', fontSize: 11, fontWeight: 700, height: 'fit-content' }}>Follow-up</span>
+                )}
+              </div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 10 }}>
+                <a href={`/dashboard/call/${row.contact_id}`} style={{ ...actionLink, background: '#00BFA6' }}>Start call</a>
+                {row.phone && <a href={telHref(row.phone)} style={actionLink}>Call {row.phone}</a>}
+                {row.email && <a href={`mailto:${row.email}`} style={actionLink}>Email</a>}
+                {row.project_id && <a href={`/dashboard/projects/${row.project_id}`} style={actionLink}>Project</a>}
+              </div>
+            </article>
+          ))}
+        </div>
 
         <h1 style={{ fontSize: 20, margin: '0 0 10px' }}>Call list</h1>
         {loading && <div style={{ color: '#94a3b8', fontSize: 14 }}>Loading…</div>}

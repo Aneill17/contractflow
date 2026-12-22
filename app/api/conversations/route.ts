@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createServerClient } from '@/lib/supabase-admin'
 import { getAuthUser } from '@/lib/auth-server'
 import { insertConversation } from '@/lib/conversationLog'
+import { afterLoggedCall } from '@/lib/rankingDb'
 
 // GET /api/conversations — list, filterable by contact_id or contract_id
 export async function GET(req: NextRequest) {
@@ -68,8 +69,19 @@ export async function POST(req: NextRequest) {
   })
 
   if (!logged.ok) return NextResponse.json({ error: logged.error }, { status: logged.status })
+
+  let follow_up_draft = null
+  if (!logged.deduped) {
+    try {
+      const ranking = await afterLoggedCall(supabase, logged.conversation)
+      follow_up_draft = ranking.draft
+    } catch {
+      follow_up_draft = null
+    }
+  }
+
   return NextResponse.json(
-    { ...logged.conversation, contact_warning: logged.contact_warning, deduped: logged.deduped },
+    { ...logged.conversation, contact_warning: logged.contact_warning, deduped: logged.deduped, follow_up_draft },
     { status: logged.deduped ? 200 : 201 },
   )
 }

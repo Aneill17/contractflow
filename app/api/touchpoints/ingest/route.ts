@@ -11,6 +11,8 @@ export const dynamic = 'force-dynamic'
  * Future email / phone / LinkedIn / meeting sync lands here.
  * Auth: staff session or x-api-key (ASSISTANT_API_KEY), same as /api/ingest.
  * Repeat source + external_id returns the existing row.
+ * Optional signal / signals, next_step, and next_step_date write ranking
+ * signals and next steps. Live Gmail or phone sync is not wired yet.
  */
 export async function POST(req: NextRequest) {
   const user = await getAuthUser(req)

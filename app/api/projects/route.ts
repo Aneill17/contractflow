@@ -26,6 +26,7 @@ export async function GET(req: NextRequest) {
     const tier = cleanText(params.get('tier'))
     const q = (cleanText(params.get('q')) || '').toLowerCase()
     const sort = cleanText(params.get('sort')) || 'tier'
+    const zone = cleanText(params.get('strike_zone'))
 
     let filtered = projects.filter((row) => {
       if (province && row.province !== province) return false
@@ -33,6 +34,7 @@ export async function GET(req: NextRequest) {
       if (stage && inList(PROJECT_STAGES, stage) && row.stage !== stage) return false
       if (housing && inList(HOUSING_NEEDS, housing) && row.housing_need !== housing) return false
       if (tier && String(row.tier) !== tier) return false
+      if (zone && row.strike_zone !== zone) return false
       if (q) {
         const hay = [row.name, row.city_region, row.sector, row.owner_proponent, row.primary_gcs, row.external_id]
           .filter(Boolean)

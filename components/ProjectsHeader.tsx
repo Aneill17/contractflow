@@ -5,7 +5,7 @@ import { useRole } from '@/components/UserRoleContext'
 const N = '#0B2540'
 const T = '#00BFA6'
 
-type NavKey = 'today' | 'projects' | 'funnel' | 'calls' | 'contacts' | 'contracts'
+type NavKey = 'today' | 'projects' | 'calendar' | 'funnel' | 'calls' | 'contacts' | 'contracts'
 
 export default function ProjectsHeader({
   title,
@@ -60,6 +60,7 @@ export default function ProjectsHeader({
         <nav style={{ display: 'flex', gap: 4, overflowX: 'auto', marginTop: 12 }}>
           {link('/dashboard/today', 'Today', 'today')}
           {link('/dashboard/projects', 'Projects', 'projects')}
+          {link('/dashboard/calendar', 'Calendar', 'calendar')}
           {link('/dashboard/funnel', 'Funnel', 'funnel')}
           {link('/dashboard/calls', 'Calls', 'calls')}
           {link('/dashboard/contacts', 'CRM', 'contacts')}

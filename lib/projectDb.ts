@@ -25,7 +25,9 @@ import {
   type ProjectContactRecord,
   type ProjectRecord,
 } from '@/lib/projects'
-import { cleanText, isUuid, normalizeEmail } from '@/lib/sales'
+import { cleanText, isIsoDate, isUuid, normalizeEmail } from '@/lib/sales'
+import { CREW_TRAVEL, STRIKE_ZONES, decorateProject } from '@/lib/ranking'
+import { afterTouchpointIngest, listFollowUpDrafts, listProjectSignals, recordManualOverride } from '@/lib/rankingDb'
 import projectsSeed from '@/data/bc-ab-projects.json'
 import contactsSeed from '@/data/priority-project-contacts.json'
 
@@ -97,6 +99,32 @@ export function projectPatchFromBody(body: Record<string, unknown>, { requireNam
     patch[key] = scored
   }
 
+  for (const key of ['outreach_start_date', 'crew_arrival_date'] as const) {
+    if (!readPresent(body, key)) continue
+    const value = cleanText(body[key])
+    if (value && !isIsoDate(value)) return { patch: {}, error: `${key} must be YYYY-MM-DD` }
+    patch[key] = value
+  }
+
+  if (readPresent(body, 'crew_travel')) {
+    const value = cleanText(body.crew_travel)
+    if (value && !inList(CREW_TRAVEL, value)) return { patch: {}, error: `crew_travel must be one of: ${CREW_TRAVEL.join(', ')}` }
+    patch.crew_travel = value
+  }
+
+  if (readPresent(body, 'strike_zone_override')) {
+    const value = cleanText(body.strike_zone_override)
+    if (value && !inList(STRIKE_ZONES, value)) return { patch: {}, error: `strike_zone_override must be one of: ${STRIKE_ZONES.join(', ')}` }
+    patch.strike_zone_override = value
+  }
+
+  if (readPresent(body, 'trades_still_acquiring')) {
+    patch.trades_still_acquiring = body.trades_still_acquiring === true || body.trades_still_acquiring === 'true'
+  }
+
+  if (readPresent(body, 'ranking_reason')) patch.ranking_reason = cleanText(body.ranking_reason)
+  if (readPresent(body, 'manual_override_note')) patch.manual_override_note = cleanText(body.manual_override_note)
+
   return { patch }
 }
 
@@ -109,21 +137,21 @@ export async function listProjects(supabase: SupabaseClient) {
     .order('name', { ascending: true })
   throwIfMissing(error)
   if (error) throw new Error(error.message)
-  return (data || []) as ProjectRecord[]
+  return ((data || []) as ProjectRecord[]).map((row) => decorateProject(row))
 }
 
 export async function getProject(supabase: SupabaseClient, id: string) {
   const { data, error } = await supabase.from('projects').select('*').eq('id', id).maybeSingle()
   throwIfMissing(error)
   if (error) throw new Error(error.message)
-  return data as ProjectRecord | null
+  return data ? decorateProject(data as ProjectRecord) : null
 }
 
 async function findProjectByExternalId(supabase: SupabaseClient, externalId: string) {
   const { data, error } = await supabase.from('projects').select('*').eq('external_id', externalId).maybeSingle()
   throwIfMissing(error)
   if (error) throw new Error(error.message)
-  return data as ProjectRecord | null
+  return data ? decorateProject(data as ProjectRecord) : null
 }
 
 export async function upsertProjectCompanies(
@@ -161,7 +189,7 @@ export async function createProject(supabase: SupabaseClient, body: Record<strin
   const { data, error: insertError } = await supabase.from('projects').insert(patch).select('*').single()
   throwIfMissing(insertError)
   if (insertError) throw new Error(insertError.message)
-  const project = data as ProjectRecord
+  const project = decorateProject(data as ProjectRecord)
   const companies = Array.isArray(body.companies) ? body.companies : []
   const parsed = companies
     .map((row) => {
@@ -180,6 +208,27 @@ export async function createProject(supabase: SupabaseClient, body: Record<strin
 export async function updateProject(supabase: SupabaseClient, id: string, body: Record<string, unknown>) {
   const { patch, error } = projectPatchFromBody(body, { requireName: false })
   if (error) throw Object.assign(new Error(error), { status: 400 })
+
+  const scoreKeys = ['tier', 'fit_score', 'urgency_score', 'pain_score', 'likelihood_score'] as const
+  const recordingManual = body.record_manual === true || body.record_manual === 'true'
+  if (recordingManual && scoreKeys.some((key) => Object.prototype.hasOwnProperty.call(patch, key))) {
+    try {
+      const scores = patch as Record<string, unknown>
+      return await recordManualOverride(supabase, id, {
+        tier: typeof scores.tier === 'number' ? scores.tier : undefined,
+        fit_score: typeof scores.fit_score === 'number' ? scores.fit_score : undefined,
+        urgency_score: typeof scores.urgency_score === 'number' ? scores.urgency_score : undefined,
+        pain_score: typeof scores.pain_score === 'number' ? scores.pain_score : undefined,
+        likelihood_score: typeof scores.likelihood_score === 'number' ? scores.likelihood_score : undefined,
+        note: cleanText(body.manual_override_note),
+      })
+    } catch (err) {
+      if (!(err instanceof Error) || !/ranking_reason|manual_override|schema cache|does not exist/i.test(err.message)) {
+        throw err
+      }
+    }
+  }
+
   if (Object.keys(patch).length === 0) {
     const existing = await getProject(supabase, id)
     if (!existing) throw Object.assign(new Error('Project not found'), { status: 404 })
@@ -187,9 +236,35 @@ export async function updateProject(supabase: SupabaseClient, id: string, body: 
   }
   const { data, error: updateError } = await supabase.from('projects').update(patch).eq('id', id).select('*').maybeSingle()
   throwIfMissing(updateError)
-  if (updateError) throw new Error(updateError.message)
+  if (updateError) {
+    if (/outreach_start_date|crew_arrival_date|crew_travel|strike_zone_override|trades_still_acquiring|ranking_reason/i.test(updateError.message)) {
+      const fallback = { ...patch }
+      for (const key of [
+        'outreach_start_date',
+        'crew_arrival_date',
+        'crew_travel',
+        'strike_zone_override',
+        'trades_still_acquiring',
+        'ranking_reason',
+        'manual_override_note',
+      ]) {
+        delete fallback[key]
+      }
+      if (Object.keys(fallback).length === 0) {
+        const existing = await getProject(supabase, id)
+        if (!existing) throw Object.assign(new Error('Project not found'), { status: 404 })
+        return existing
+      }
+      const retry = await supabase.from('projects').update(fallback).eq('id', id).select('*').maybeSingle()
+      throwIfMissing(retry.error)
+      if (retry.error) throw new Error(retry.error.message)
+      if (!retry.data) throw Object.assign(new Error('Project not found'), { status: 404 })
+      return decorateProject(retry.data as ProjectRecord)
+    }
+    throw new Error(updateError.message)
+  }
   if (!data) throw Object.assign(new Error('Project not found'), { status: 404 })
-  return data as ProjectRecord
+  return decorateProject(data as ProjectRecord)
 }
 
 async function ensureContact(
@@ -408,7 +483,20 @@ export async function loadProjectDetail(supabase: SupabaseClient, id: string) {
     .limit(200)
   const contracts = contractsRes.error ? [] : (contractsRes.data || [])
 
-  return { project, companies, contracts }
+  let signals: unknown[] = []
+  let drafts: unknown[] = []
+  try {
+    signals = await listProjectSignals(supabase, id)
+  } catch {
+    signals = []
+  }
+  try {
+    drafts = await listFollowUpDrafts(supabase, { project_id: id })
+  } catch {
+    drafts = []
+  }
+
+  return { project, companies, contracts, signals, drafts }
 }
 
 export function companyPatchFromBody(body: Record<string, unknown>) {
@@ -739,10 +827,18 @@ export async function ingestTouchpoint(supabase: SupabaseClient, input: Record<s
     }).select('id').maybeSingle()
     if (conv.data?.id && inserted.data?.id) {
       await supabase.from('touchpoints').update({ conversation_id: conv.data.id }).eq('id', inserted.data.id)
+      inserted.data.conversation_id = conv.data.id
     }
   }
 
-  return { deduped: false, touchpoint: inserted.data }
+  let ranking: unknown = null
+  try {
+    ranking = await afterTouchpointIngest(supabase, inserted.data as Record<string, unknown>, input)
+  } catch {
+    ranking = null
+  }
+
+  return { deduped: false, touchpoint: inserted.data, ranking }
 }
 
 function inRange(iso: string | null | undefined, from: Date | null, to: Date | null) {

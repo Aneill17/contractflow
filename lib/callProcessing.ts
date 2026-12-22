@@ -3,6 +3,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { CALL_OUTCOMES, type CallOutcome, addDays, cleanText, isIsoDate } from '@/lib/sales'
 import { checklistItems, DEFAULT_SALES_SCRIPT, type SalesScriptContent } from '@/lib/salesScript'
 import { RECORDING_BUCKET, type CallAnalysis } from '@/lib/callTypes'
+import { afterLoggedCall } from '@/lib/rankingDb'
 
 export { RECORDING_BUCKET }
 export const MAX_AUDIO_BYTES = 25 * 1024 * 1024
@@ -216,6 +217,19 @@ export async function processCall(supabase: SupabaseClient, conversationId: stri
   if (!contact.next_step_date && analysis.next_step_date) contactPatch.next_step_date = analysis.next_step_date
   if (Object.keys(contactPatch).length) {
     await supabase.from('contacts').update(contactPatch).eq('id', conversation.contact_id)
+  }
+
+  try {
+    await afterLoggedCall(supabase, {
+      id: conversationId,
+      contact_id: conversation.contact_id,
+      type: 'call',
+      outcome: conversation.outcome || analysis.outcome_guess,
+      summary: analysis.summary || conversation.summary,
+      transcript,
+    })
+  } catch {
+    // Ranking tables may not exist yet. The call record itself is already saved.
   }
 }
 

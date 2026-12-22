@@ -114,10 +114,11 @@ Body: `{ "targets": [ { "name", "email", "company", ...sales fields } ] }`. Upse
 
 ### Project-first outbound CRM
 
-Run `supabase/migrations/025_project_crm.sql` in the Supabase SQL editor before using Projects. Existing contacts, Quotes, Contracts, and `/api/targets` stay unchanged.
+Run `supabase/migrations/025_project_crm.sql` in the Supabase SQL editor before using Projects. Then run `supabase/migrations/026_signal_ranking.sql` for signal ranking, strike windows, follow-up drafts, and Calendar. Existing contacts, Quotes, Contracts, and `/api/targets` stay unchanged.
 
 - `/dashboard/projects` — Projects Hub (also `/projects`)
 - `/dashboard/projects/[id]` — company groups and person cards
+- `/dashboard/calendar` — strike windows, calls, follow-up drafts, meetings
 - `/dashboard/funnel` — Calls → Quotes → Contracts conversion
 
 ### `GET /api/projects`
@@ -134,7 +135,19 @@ Body: `{ "projects": [ ... ] }` upserts up to 500 projects on `external_id`. `{ 
 
 ### `POST /api/touchpoints/ingest`
 
-Staff session or `x-api-key`. Ingests email, phone, text, LinkedIn, coffee, lunch & learn, or meeting events for later email/phone sync. Repeat `source` + `external_id` returns the existing row.
+Staff session or `x-api-key`. Ingests email, phone, text, LinkedIn, coffee, lunch & learn, or meeting events for later email/phone sync. Repeat `source` + `external_id` returns the existing row. Optional `signal` / `signals`, `next_step`, and `next_step_date` write ranking signals and next steps. Live Gmail or phone sync is not wired yet.
+
+### `GET /api/call-plan?date=YYYY-MM-DD`
+
+Suggested daily call order: strike-zone projects, then pre-strike, travelling crews ahead of local, plus follow-ups due. Does not change `/api/targets`.
+
+### `GET /api/calendar?from=YYYY-MM-DD&to=YYYY-MM-DD`
+
+Strike windows, scheduled calls, follow-up drafts, and meetings. `POST /api/calendar` adds a meeting or presentation.
+
+### Follow-up drafts
+
+`GET /api/follow-up-drafts` lists drafts. `PATCH /api/follow-up-drafts/[id]` edits or approves a draft. Approving does not send email.
 
 ### `GET /api/activity?from=YYYY-MM-DD&to=YYYY-MM-DD&granularity=day|week|month`
 
@@ -158,11 +171,11 @@ Open tasks whose staff name matches. `PATCH /api/tasks/[id]` with `{ "status": "
 
 ## Today
 
-`/dashboard/today` is the page you land on after login. It lists the day's targets, click-to-call / email / LinkedIn, the opener and voicemail script, one-tap outcome logging, follow-ups, and pipeline counts.
+`/dashboard/today` is the page you land on after login. It lists a suggested call order from project ranking, the day's targets, click-to-call / email / LinkedIn, the opener and voicemail script, one-tap outcome logging, follow-ups, and pipeline counts. `/api/targets` still returns the dated call list ordered by contact priority.
 
 ## Projects
 
-`/dashboard/projects` is the upstream sales hub. Rank jobs by Tier and Fit / Urgency / Pain / Likelihood, then open a project to work Owner, Primary GC, and Sub-trade people as cards. Company milestone strips track Lunch & Learn, Presentation, Quote, and Contract into the existing Quotes & Contracts pipeline.
+`/dashboard/projects` is the upstream sales hub. Rank jobs by Tier and Fit / Urgency / Pain / Likelihood, then open a project to work Owner, Primary GC, and Sub-trade people as cards. Company milestone strips track Lunch & Learn, Presentation, Quote, and Contract into the existing Quotes & Contracts pipeline. Activity signals update those scores and keep a short ranking reason. A manual tier or score change is stored as an override and is not overwritten by the next signal. Each project can carry an outreach start date and crew-arrival date. Tendering and planning are pre-strike; pre-award, trades acquiring, mobilizing, and awarded jobs still lining up crews are strike zone.
 
 ## Local Development
 
