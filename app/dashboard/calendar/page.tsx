@@ -101,11 +101,11 @@ export default function CalendarPage() {
 
   return (
     <div style={{ minHeight: '100vh', background: '#f8f9fb', color: N, fontFamily: "'Segoe UI', system-ui, sans-serif" }}>
-      <ProjectsHeader title="Calendar · strike windows and follow-ups" current="calendar" />
+      <ProjectsHeader title="Calendar · strike windows and daily outreach" current="calendar" />
       <main style={{ maxWidth: 1180, margin: '0 auto', padding: '20px 16px 56px' }}>
         <div style={{ fontSize: 26, fontWeight: 700 }}>Calendar</div>
         <div style={{ fontSize: 13, color: '#64748b', marginTop: 4, marginBottom: 16 }}>
-          Strike windows, scheduled calls, follow-up drafts, and meetings. Priority items are marked.
+          Strike windows, scheduled calls, daily outreach outputs, follow-up drafts, and meetings. Priority items are marked.
         </div>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 10, marginBottom: 16 }}>

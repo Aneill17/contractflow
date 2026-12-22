@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState, type CSSProperties } from 'react'
 import { useParams } from 'next/navigation'
 import CallsHeader from '@/components/CallsHeader'
+import OutreachFollowUp from '@/components/OutreachFollowUp'
 import { getAuthHeaders } from '@/lib/auth'
 import { CALL_OUTCOMES, OUTCOME_LABELS, externalHref, telHref, type CallOutcome } from '@/lib/sales'
 import type { CallAnalysis } from '@/lib/callTypes'
@@ -135,8 +136,8 @@ export default function CallDetailPage() {
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 14 }}>
               {contact?.phone && <a href={telHref(contact.phone)} style={linkBtn}>Call {contact.phone}</a>}
-              {contact?.email && <a href={`mailto:${contact.email}`} style={linkBtn}>Email</a>}
-              {contact?.linkedin_url && <a href={externalHref(contact.linkedin_url)} target="_blank" rel="noreferrer" style={linkBtn}>LinkedIn</a>}
+              {contact?.email ? <a href={`mailto:${contact.email}`} style={linkBtn}>Email {contact.email}</a> : <span style={{ fontSize: 13, color: '#64748b' }}>No email on file</span>}
+              {contact?.linkedin_url ? <a href={externalHref(contact.linkedin_url)} target="_blank" rel="noreferrer" style={linkBtn}>LinkedIn</a> : <span style={{ fontSize: 13, color: '#64748b' }}>No LinkedIn saved</span>}
               {contact && <a href={`/dashboard/call/${contact.id}`} style={linkBtn}>Open call screen</a>}
             </div>
 
@@ -180,6 +181,16 @@ export default function CallDetailPage() {
                 <div style={label}>Transcript</div>
                 <div style={{ whiteSpace: 'pre-wrap', lineHeight: 1.5 }}>{call.transcript}</div>
               </section>
+            )}
+
+            {contact && call.outcome && (
+              <OutreachFollowUp
+                contactId={contact.id}
+                conversationId={call.id}
+                outcome={call.outcome}
+                summary={call.summary}
+                onContactSaved={load}
+              />
             )}
 
             {draft && !analysis && (

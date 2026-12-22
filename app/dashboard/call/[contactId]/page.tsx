@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { useParams, useRouter } from 'next/navigation'
 import CallsHeader from '@/components/CallsHeader'
+import OutreachFollowUp from '@/components/OutreachFollowUp'
 import { getAuthHeaders } from '@/lib/auth'
 import { supabase } from '@/lib/supabase'
 import { CALL_OUTCOMES, OUTCOME_FOLLOW_UP, OUTCOME_LABELS, addDays, businessToday, externalHref, telHref, type CallOutcome } from '@/lib/sales'
@@ -22,6 +23,7 @@ interface Contact {
   province: string | null
   project_status: string | null
   project_est_start: string | null
+  outcome?: string | null
   suggested_opener: string | null
   conversations?: { id: string; type: string; summary: string; created_at: string; outcome?: string | null }[]
 }
@@ -58,6 +60,7 @@ export default function CallCenterPage() {
         return
       }
       setContact(contactBody)
+      if (contactBody.outcome) setOutcome(contactBody.outcome as CallOutcome)
       const scriptBody = await scriptRes.json().catch(() => ({}))
       if (scriptRes.ok && scriptBody.content) setScript(scriptBody.content)
     })()
@@ -199,6 +202,16 @@ export default function CallCenterPage() {
         next_step_date: plan.days === null ? null : addDays(businessToday(), plan.days),
       }),
     })
+    await fetch('/api/outreach', {
+      method: 'POST',
+      headers: { ...headers, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contact_id: contact.id,
+        outcome: next,
+        summary: notes || plan.summary,
+        log_conversation: true,
+      }),
+    })
   }
 
   const toggle = (id: string) => {
@@ -245,8 +258,8 @@ export default function CallCenterPage() {
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginTop: 12 }}>
               {contact?.phone && <a href={telHref(contact.phone)} style={link}>Call {contact.phone}</a>}
-              {contact?.email && <a href={`mailto:${contact.email}`} style={link}>Email</a>}
-              {contact?.linkedin_url && <a href={externalHref(contact.linkedin_url)} target="_blank" rel="noreferrer" style={link}>LinkedIn</a>}
+              {contact?.email ? <a href={`mailto:${contact.email}`} style={link}>Email {contact.email}</a> : <div style={{ fontSize: 13, color: '#64748b' }}>No email on file</div>}
+              {contact?.linkedin_url ? <a href={externalHref(contact.linkedin_url)} target="_blank" rel="noreferrer" style={link}>LinkedIn</a> : <div style={{ fontSize: 13, color: '#64748b' }}>No LinkedIn saved</div>}
             </div>
             <h3 style={{ fontSize: 13, marginTop: 16 }}>Previous</h3>
             {(contact?.conversations || []).slice(0, 6).map((item) => (
@@ -283,6 +296,19 @@ export default function CallCenterPage() {
             </div>
           </aside>
         </div>
+        {contact && outcome && (
+          <OutreachFollowUp
+            contactId={contact.id}
+            outcome={outcome}
+            summary={notes}
+            onContactSaved={async () => {
+              const headers = await getAuthHeaders()
+              const contactRes = await fetch(`/api/contacts/${params.contactId}`, { headers, cache: 'no-store' })
+              const contactBody = await contactRes.json().catch(() => ({}))
+              if (contactRes.ok) setContact(contactBody)
+            }}
+          />
+        )}
       </main>
     </div>
   )

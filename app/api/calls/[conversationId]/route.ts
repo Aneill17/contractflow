@@ -11,7 +11,7 @@ export const revalidate = 0
 
 const SELECT = `
   *,
-  contacts (id, name, company, role, email, phone, linkedin_url, project_name, project_location, province, project_status, project_est_start, suggested_opener, outcome, next_step, next_step_date)
+  contacts (id, name, company, role, email, phone, linkedin_url, linkedin_status, project_name, project_location, province, project_status, project_est_start, suggested_opener, outcome, next_step, next_step_date)
 `
 
 export async function GET(req: NextRequest, { params }: { params: { conversationId: string } }) {

@@ -197,3 +197,5 @@ create index if not exists idx_contacts_next_step_date
 -- cards, and touchpoints exist without changing contacts or contracts.
 -- Signal ranking, strike windows, follow-up drafts, and calendar items live
 -- in migrations/026_signal_ranking.sql. Run that file after 025.
+-- LinkedIn follow-up drafts and daily outreach activity live in
+-- migrations/027_linkedin_outreach.sql. Run that file after 026.
