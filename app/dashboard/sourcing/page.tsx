@@ -945,6 +945,8 @@ export default function SourcingPage() {
 
         {[
           { href: '/dashboard/today', icon: '☎', label: 'Today' },
+          { href: '/dashboard/projects', icon: '▣', label: 'Projects' },
+          { href: '/dashboard/funnel', icon: '▽', label: 'Funnel' },
           { href: '/dashboard/calls', icon: '🎧', label: 'Calls' },
           { href: '/', icon: '▦', label: 'Dashboard' },
           { href: '/dashboard/units', icon: '🏘️', label: 'Units' },

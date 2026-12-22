@@ -112,6 +112,30 @@ Call list for that day (`call_date`), ordered by priority (1 first). The date de
 
 Body: `{ "targets": [ { "name", "email", "company", ...sales fields } ] }`. Upserts up to 500 contacts. A row matches an existing contact on email, otherwise on name + company. Fields you omit are left as they are.
 
+### Project-first outbound CRM
+
+Run `supabase/migrations/025_project_crm.sql` in the Supabase SQL editor before using Projects. Existing contacts, Quotes, Contracts, and `/api/targets` stay unchanged.
+
+- `/dashboard/projects` — Projects Hub (also `/projects`)
+- `/dashboard/projects/[id]` — company groups and person cards
+- `/dashboard/funnel` — Calls → Quotes → Contracts conversion
+
+### `GET /api/projects`
+
+Lists projects. Query: `province`, `sector`, `stage`, `housing_need`, `tier`, `q`, `sort=tier|score`.
+
+### `POST /api/projects` and `PATCH /api/projects`
+
+Create a project, or patch one by sending `{ "id", ...fields }`. `PATCH /api/projects/[id]` does the same.
+
+### `POST /api/projects/bulk`
+
+Body: `{ "projects": [ ... ] }` upserts up to 500 projects on `external_id`. `{ "seed": true }` loads the 80 verified BC & Alberta projects and links the 55 priority contacts, matching existing call targets instead of duplicating them.
+
+### `POST /api/touchpoints/ingest`
+
+Staff session or `x-api-key`. Ingests email, phone, text, LinkedIn, coffee, lunch & learn, or meeting events for later email/phone sync. Repeat `source` + `external_id` returns the existing row.
+
 ### `GET /api/activity?from=YYYY-MM-DD&to=YYYY-MM-DD&granularity=day|week|month`
 
 Activities in that Vancouver date range, plus counts (calls, connected, voicemails, no answer, meetings, quotes, emails, LinkedIn messages, replies, connect rate) and an 8-period trend. Dates bucket in `America/Vancouver`.
@@ -135,6 +159,10 @@ Open tasks whose staff name matches. `PATCH /api/tasks/[id]` with `{ "status": "
 ## Today
 
 `/dashboard/today` is the page you land on after login. It lists the day's targets, click-to-call / email / LinkedIn, the opener and voicemail script, one-tap outcome logging, follow-ups, and pipeline counts.
+
+## Projects
+
+`/dashboard/projects` is the upstream sales hub. Rank jobs by Tier and Fit / Urgency / Pain / Likelihood, then open a project to work Owner, Primary GC, and Sub-trade people as cards. Company milestone strips track Lunch & Learn, Presentation, Quote, and Contract into the existing Quotes & Contracts pipeline.
 
 ## Local Development
 

@@ -191,3 +191,7 @@ create index if not exists idx_contacts_call_date_priority
 create index if not exists idx_contacts_next_step_date
   on contacts (next_step_date)
   where next_step_date is not null;
+
+-- Project-first outbound CRM tables live in migrations/025_project_crm.sql.
+-- Run that file after this schema so Projects, company milestones, person
+-- cards, and touchpoints exist without changing contacts or contracts.

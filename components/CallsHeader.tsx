@@ -33,6 +33,8 @@ export default function CallsHeader({ title, current }: { title: string; current
         </div>
         <nav style={{ display: 'flex', gap: 4, overflowX: 'auto', marginTop: 12 }}>
           {link('/dashboard/today', 'Today', 'today')}
+          {link('/dashboard/projects', 'Projects', undefined)}
+          {link('/dashboard/funnel', 'Funnel', undefined)}
           {link('/dashboard/calls', 'Calls', 'calls')}
           {link('/dashboard/calls/script', 'Script', 'script')}
           {link('/dashboard/contacts', 'Contacts', undefined)}
