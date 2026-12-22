@@ -58,7 +58,15 @@ export default function ClientQuotePage({ params }: { params: { token: string } 
   const baseTotal = contract.units * contract.price_per_unit * months
   const lineItems: any[] = contract.quote_line_items || []
   const lineItemsTotal = lineItems.reduce((s: number, li: any) => s + (li.amount || 0), 0)
-  const grandTotal = baseTotal + lineItemsTotal + (contract.damage_deposit || 0)
+  const tenderTotal = contract.quote_schedule?.version === 2 && Array.isArray(contract.quote_schedule?.lines)
+    ? contract.quote_schedule.lines.reduce((sum: number, line: any) => {
+        const [sy, sm, sd] = String(line.start).split('-').map(Number)
+        const [ey, em, ed] = String(line.billingEnds).split('-').map(Number)
+        const days = Math.max(0, Math.round((Date.UTC(ey, em - 1, ed) - Date.UTC(sy, sm - 1, sd)) / 86400000) + 1)
+        return sum + (Number(line.units) || 0) * (Number(line.nightlyRate) || 0) * days
+      }, 0)
+    : null
+  const grandTotal = tenderTotal ?? (baseTotal + lineItemsTotal + (contract.damage_deposit || 0))
   const isQuoteSent = contract.stage >= 1
   const isApproved = contract.stage >= 2 || approved
 

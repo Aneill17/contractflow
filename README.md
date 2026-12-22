@@ -114,7 +114,7 @@ Body: `{ "targets": [ { "name", "email", "company", ...sales fields } ] }`. Upse
 
 ### Project-first outbound CRM
 
-Run `supabase/migrations/025_project_crm.sql` in the Supabase SQL editor before using Projects. Then run `supabase/migrations/026_signal_ranking.sql` for signal ranking, strike windows, follow-up drafts, and Calendar. Then run `supabase/migrations/027_linkedin_outreach.sql` for LinkedIn drafts and the daily outreach log. Existing contacts, Quotes, Contracts, and `/api/targets` stay unchanged.
+Run `supabase/migrations/025_project_crm.sql` in the Supabase SQL editor before using Projects. Then run `supabase/migrations/026_signal_ranking.sql` for signal ranking, strike windows, follow-up drafts, and Calendar. Then run `supabase/migrations/027_linkedin_outreach.sql` for LinkedIn drafts and the daily outreach log. Then run `supabase/migrations/028_quote_schedule.sql` before saving tender quotes. Paste the **file contents** into the SQL editor, not the filename. Existing contacts, Quotes, Contracts, and `/api/targets` stay unchanged.
 
 - `/dashboard/projects` — Projects Hub (also `/projects`)
 - `/dashboard/projects/[id]` — company groups and person cards
@@ -174,6 +174,10 @@ Open tasks whose staff name matches. `PATCH /api/tasks/[id]` with `{ "status": "
 `/dashboard/calls` is the activity dashboard. `/dashboard/call/[contactId]` is the call screen (Record, upload, script, notes). After an outcome is logged, that screen shows email and LinkedIn details plus copyable drafts. `/dashboard/calls/script` edits the shared script. `/dashboard/today` is still the page after login.
 
 ## Today
+
+## Quotes and offers
+
+On a contract Quote tab, download the workforce housing offer first, then build the tender quote from bedroom rates, pricing lines, and the monthly labour curve. Quote PDFs use calendar-night billing: activated units × nightly unit rate × actual calendar days. Existing monthly-rate quotes keep the previous PDF until a tender schedule is saved.
 
 `/dashboard/today` is the page you land on after login. It lists a suggested call order from project ranking, the day's targets, click-to-call / email / LinkedIn, the opener and voicemail script, one-tap outcome logging, follow-ups, and pipeline counts. `/api/targets` still returns the dated call list ordered by contact priority.
 

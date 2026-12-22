@@ -27,6 +27,7 @@ create table contracts (
   provider_sig    text,
   contract_file_url text,
   hotel_comparable_rate integer default 0,
+  quote_schedule  jsonb,
   created_at      timestamptz default now(),
   updated_at      timestamptz default now()
 );

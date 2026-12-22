@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getAuthUser } from '@/lib/auth-server'
 import { createServerClient } from '@/lib/supabase-admin'
+import { calculateQuote, hasTenderSchedule } from '@/lib/quoteSchedule'
 
 export async function GET(req: NextRequest) {
   const user = await getAuthUser(req)
@@ -10,7 +11,7 @@ export async function GET(req: NextRequest) {
 
   const { data: contracts, error: ce } = await supabase
     .from('contracts')
-    .select('id, reference, client_name, units, price_per_unit, start_date, end_date, stage, quote_line_items, damage_deposit')
+    .select('id, reference, client_name, units, price_per_unit, start_date, end_date, stage, quote_line_items, damage_deposit, quote_schedule')
     .order('created_at', { ascending: false })
 
   if (ce) return NextResponse.json({ error: ce.message }, { status: 500 })
@@ -31,6 +32,7 @@ export async function GET(req: NextRequest) {
     ))
 
   const calcTotal = (c: any) => {
+    if (hasTenderSchedule(c.quote_schedule)) return calculateQuote(c.quote_schedule).preTaxTotal
     const months = calcMonths(c)
     const base = (c.units || 0) * (c.price_per_unit || 0) * months
     const lineItems = ((c.quote_line_items || []) as any[]).reduce((s: number, li: any) => s + (li.amount || 0), 0)
