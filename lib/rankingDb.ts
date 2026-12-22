@@ -26,6 +26,8 @@ import {
   type StrikeZone,
 } from '@/lib/ranking'
 import { addDays, businessToday, cleanText, isIsoDate, isUuid } from '@/lib/sales'
+import { callOutcomeLabel } from '@/lib/outreach'
+import { listOutreachActivities, upsertOutreachActivityBestEffort } from '@/lib/outreachDb'
 
 export class RankingSchemaError extends Error {
   status = 503
@@ -543,6 +545,14 @@ export async function afterLoggedCall(
       transcript,
     })
   }
+  if (type === 'call' || type === 'voicemail') {
+    await upsertOutreachActivityBestEffort(supabase, {
+      contact_id: contactId,
+      conversation_id: conversationId,
+      outcome,
+      summary,
+    })
+  }
   return { draft, signals: applied }
 }
 
@@ -767,7 +777,7 @@ export async function loadCallPlan(supabase: SupabaseClient, date: string) {
 export interface CalendarItem {
   id: string
   date: string
-  kind: 'strike_start' | 'crew_arrival' | 'call' | 'follow_up_email' | 'follow_up' | 'meeting' | 'presentation' | 'lunch_and_learn' | 'visit' | 'other'
+  kind: 'strike_start' | 'crew_arrival' | 'call' | 'call_result' | 'follow_up_email' | 'email_sent' | 'linkedin_connected' | 'linkedin_message' | 'follow_up' | 'meeting' | 'presentation' | 'lunch_and_learn' | 'visit' | 'other'
   title: string
   project_id: string | null
   project_name: string | null
@@ -903,6 +913,108 @@ export async function loadCalendar(supabase: SupabaseClient, from: string, to: s
         priority: !!row.priority || project?.strike_zone === 'strike',
         href: row.project_id ? `/dashboard/projects/${row.project_id}` : null,
         detail: row.notes,
+      })
+    }
+  }
+
+  const outreachRows = await listOutreachActivities(supabase, from, to)
+  for (const row of outreachRows) {
+    const contact = Array.isArray(row.contacts) ? row.contacts[0] : row.contacts
+    const name = contact?.name || 'Contact'
+    const project = row.project_id ? projectById.get(row.project_id) : null
+    const href = row.conversation_id ? `/dashboard/calls/${row.conversation_id}` : `/dashboard/call/${row.contact_id}`
+    items.push({
+      id: `outreach-call-${row.id}`,
+      date: row.activity_date,
+      kind: 'call_result',
+      title: `${callOutcomeLabel(row.call_outcome)} · ${name}`,
+      project_id: row.project_id,
+      project_name: project?.name || null,
+      contact_id: row.contact_id,
+      contact_name: name,
+      strike_zone: project?.strike_zone || null,
+      priority: !row.call_took_place,
+      href,
+      detail: row.call_took_place ? 'Call took place' : 'Call did not take place',
+    })
+    if (row.email_draft_body && !row.email_sent) {
+      items.push({
+        id: `outreach-email-draft-${row.id}`,
+        date: row.activity_date,
+        kind: 'follow_up_email',
+        title: `Follow-up email drafted · ${name}`,
+        project_id: row.project_id,
+        project_name: project?.name || null,
+        contact_id: row.contact_id,
+        contact_name: name,
+        strike_zone: project?.strike_zone || null,
+        priority: false,
+        href,
+        detail: row.email_draft_subject || 'Draft ready to copy',
+      })
+    }
+    if (row.email_sent) {
+      items.push({
+        id: `outreach-email-sent-${row.id}`,
+        date: row.activity_date,
+        kind: 'email_sent',
+        title: `Email sent · ${name}`,
+        project_id: row.project_id,
+        project_name: project?.name || null,
+        contact_id: row.contact_id,
+        contact_name: name,
+        strike_zone: project?.strike_zone || null,
+        priority: false,
+        href,
+        detail: row.email_address || row.email_draft_subject || 'Marked sent',
+      })
+    }
+    if (row.linkedin_draft_body && !row.linkedin_message_sent) {
+      items.push({
+        id: `outreach-linkedin-draft-${row.id}`,
+        date: row.activity_date,
+        kind: 'linkedin_message',
+        title: `LinkedIn message drafted · ${name}`,
+        project_id: row.project_id,
+        project_name: project?.name || null,
+        contact_id: row.contact_id,
+        contact_name: name,
+        strike_zone: project?.strike_zone || null,
+        priority: false,
+        href,
+        detail: 'Copy and send from LinkedIn',
+      })
+    }
+    if (row.linkedin_connected) {
+      items.push({
+        id: `outreach-linkedin-connected-${row.id}`,
+        date: row.activity_date,
+        kind: 'linkedin_connected',
+        title: `LinkedIn connected · ${name}`,
+        project_id: row.project_id,
+        project_name: project?.name || null,
+        contact_id: row.contact_id,
+        contact_name: name,
+        strike_zone: project?.strike_zone || null,
+        priority: false,
+        href,
+        detail: contact?.linkedin_url || row.linkedin_url || 'Marked connected',
+      })
+    }
+    if (row.linkedin_message_sent) {
+      items.push({
+        id: `outreach-linkedin-sent-${row.id}`,
+        date: row.activity_date,
+        kind: 'linkedin_message',
+        title: `LinkedIn message sent · ${name}`,
+        project_id: row.project_id,
+        project_name: project?.name || null,
+        contact_id: row.contact_id,
+        contact_name: name,
+        strike_zone: project?.strike_zone || null,
+        priority: false,
+        href,
+        detail: 'Marked sent',
       })
     }
   }

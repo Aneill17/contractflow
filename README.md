@@ -114,11 +114,11 @@ Body: `{ "targets": [ { "name", "email", "company", ...sales fields } ] }`. Upse
 
 ### Project-first outbound CRM
 
-Run `supabase/migrations/025_project_crm.sql` in the Supabase SQL editor before using Projects. Then run `supabase/migrations/026_signal_ranking.sql` for signal ranking, strike windows, follow-up drafts, and Calendar. Existing contacts, Quotes, Contracts, and `/api/targets` stay unchanged.
+Run `supabase/migrations/025_project_crm.sql` in the Supabase SQL editor before using Projects. Then run `supabase/migrations/026_signal_ranking.sql` for signal ranking, strike windows, follow-up drafts, and Calendar. Then run `supabase/migrations/027_linkedin_outreach.sql` for LinkedIn drafts and the daily outreach log. Existing contacts, Quotes, Contracts, and `/api/targets` stay unchanged.
 
 - `/dashboard/projects` — Projects Hub (also `/projects`)
 - `/dashboard/projects/[id]` — company groups and person cards
-- `/dashboard/calendar` — strike windows, calls, follow-up drafts, meetings
+- `/dashboard/calendar` — strike windows, calls, daily outreach outputs, follow-up drafts, meetings
 - `/dashboard/funnel` — Calls → Quotes → Contracts conversion
 
 ### `GET /api/projects`
@@ -143,11 +143,15 @@ Suggested daily call order: strike-zone projects, then pre-strike, travelling cr
 
 ### `GET /api/calendar?from=YYYY-MM-DD&to=YYYY-MM-DD`
 
-Strike windows, scheduled calls, follow-up drafts, and meetings. `POST /api/calendar` adds a meeting or presentation.
+Strike windows, scheduled calls, daily outreach outputs (call result, email sent, LinkedIn connected, LinkedIn message sent), follow-up drafts, and meetings. `POST /api/calendar` adds a meeting or presentation. If `026_signal_ranking.sql` is missing, this route still returns 503 asking for that file.
 
 ### Follow-up drafts
 
 `GET /api/follow-up-drafts` lists drafts. `PATCH /api/follow-up-drafts/[id]` edits or approves a draft. Approving does not send email.
+
+### Outreach follow-up
+
+After a logged call outcome, `POST /api/outreach` prepares a LinkedIn message draft and, when the contact has an email, a follow-up email draft. `PATCH /api/outreach/[id]` saves email or LinkedIn details and marks email sent, LinkedIn connected, or LinkedIn message sent. Marking sent is tracking only. Nothing is emailed or posted to LinkedIn. Run `027_linkedin_outreach.sql` after `026_signal_ranking.sql`.
 
 ### `GET /api/activity?from=YYYY-MM-DD&to=YYYY-MM-DD&granularity=day|week|month`
 
@@ -167,7 +171,7 @@ Open tasks whose staff name matches. `PATCH /api/tasks/[id]` with `{ "status": "
 
 ## Calls
 
-`/dashboard/calls` is the activity dashboard. `/dashboard/call/[contactId]` is the call screen (Record, upload, script, notes). `/dashboard/calls/script` edits the shared script. `/dashboard/today` is still the page after login.
+`/dashboard/calls` is the activity dashboard. `/dashboard/call/[contactId]` is the call screen (Record, upload, script, notes). After an outcome is logged, that screen shows email and LinkedIn details plus copyable drafts. `/dashboard/calls/script` edits the shared script. `/dashboard/today` is still the page after login.
 
 ## Today
 
