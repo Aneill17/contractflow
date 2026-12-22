@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { calculateQuote, hasTenderSchedule } from '@/lib/quoteSchedule'
 
 export default function ClientQuotePage({ params }: { params: { token: string } }) {
   const [contract, setContract] = useState<any>(null)
@@ -60,7 +61,8 @@ export default function ClientQuotePage({ params }: { params: { token: string } 
   const baseTotal = contract.units * contract.price_per_unit * months
   const lineItems: any[] = contract.quote_line_items || []
   const lineItemsTotal = lineItems.reduce((s: number, li: any) => s + (li.amount || 0), 0)
-  const grandTotal = baseTotal + lineItemsTotal + (contract.damage_deposit || 0)
+  const tender = hasTenderSchedule(contract.quote_schedule) ? calculateQuote(contract.quote_schedule) : null
+  const grandTotal = tender ? tender.preTaxTotal : baseTotal + lineItemsTotal + (contract.damage_deposit || 0)
   const isQuoteSent = contract.stage >= 1
   const isApproved = contract.stage >= 2 || approved
   const ersDailyRate = contract.price_per_unit / 30
@@ -311,9 +313,11 @@ export default function ClientQuotePage({ params }: { params: { token: string } 
               <tbody>
                 <tr style={{ borderBottom: '1px solid #F0EDE8' }}>
                   <td style={{ padding: '14px 16px', fontFamily: "'Source Serif 4', serif", fontSize: 14, color: '#1A1A1A' }}>
-                    Corporate Housing — {contract.units} unit{contract.units > 1 ? 's' : ''} × ${contract.price_per_unit.toLocaleString()}/mo × {months} month{months > 1 ? 's' : ''}
+                    {tender
+                      ? `Workforce housing — ${tender.peakUnits} peak units · ${tender.billedUnitNights.toLocaleString()} billed unit-nights`
+                      : `Corporate Housing — ${contract.units} unit${contract.units > 1 ? 's' : ''} × ${contract.price_per_unit.toLocaleString()}/mo × ${months} month${months > 1 ? 's' : ''}`}
                   </td>
-                  <td style={{ padding: '14px 16px', textAlign: 'right', fontSize: 14, fontFamily: 'IBM Plex Mono, monospace', color: '#1A1A1A' }}>${baseTotal.toLocaleString()}</td>
+                  <td style={{ padding: '14px 16px', textAlign: 'right', fontSize: 14, fontFamily: 'IBM Plex Mono, monospace', color: '#1A1A1A' }}>${(tender ? tender.preTaxTotal : baseTotal).toLocaleString()}</td>
                 </tr>
                 {lineItems.filter((li: any) => li.description && li.amount).map((li: any, i: number) => (
                   <tr key={i} style={{ borderBottom: '1px solid #F0EDE8' }}>

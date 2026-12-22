@@ -1,7 +1,19 @@
 'use client'
 
-import { useState } from 'react'
-import { Contract, QuoteLineItem, calcTotal, formatDate } from '@/lib/types'
+import { useMemo, useState, type CSSProperties, type ReactNode } from 'react'
+import { Contract } from '@/lib/types'
+import {
+  BedroomType,
+  QuotePricingLine,
+  QuoteSchedule,
+  calculateQuote,
+  defaultSchedule,
+  formatCad,
+  formatNumber,
+  hasTenderSchedule,
+  nextLineId,
+  syncForecastMonths,
+} from '@/lib/quoteSchedule'
 
 interface Props {
   contract: Contract
@@ -10,255 +22,303 @@ interface Props {
   showToast: (msg: string, type?: string) => void
 }
 
-export default function QuoteBuilder({ contract: c, onUpdate, onRefresh, showToast }: Props) {
-  const occupants = (c as any).occupants || []
+const card: CSSProperties = {
+  background: '#ffffff',
+  border: '1px solid #e8ecf0',
+  borderRadius: 10,
+  padding: 22,
+  marginBottom: 14,
+  boxShadow: '0 1px 4px rgba(11,37,64,0.05)',
+}
+const lbl: CSSProperties = {
+  fontFamily: 'IBM Plex Mono, monospace',
+  fontSize: 10,
+  letterSpacing: '0.14em',
+  textTransform: 'uppercase',
+  color: '#94a3b8',
+  marginBottom: 5,
+}
+const inp: CSSProperties = {
+  background: '#f8f9fb',
+  border: '1px solid #e8ecf0',
+  borderRadius: 7,
+  padding: '8px 10px',
+  color: '#0B2540',
+  fontSize: 13,
+  width: '100%',
+}
+const btn: CSSProperties = {
+  border: 'none',
+  borderRadius: 7,
+  cursor: 'pointer',
+  fontFamily: 'IBM Plex Mono, monospace',
+  fontSize: 12,
+  padding: '10px 16px',
+}
 
-  const [pricePerUnit, setPricePerUnit] = useState(c.price_per_unit || 0)
-  const [damageDeposit, setDamageDeposit] = useState(c.damage_deposit || 0)
-  const [paymentSchedule, setPaymentSchedule] = useState(c.payment_schedule || 'Monthly')
-  const [inclusions, setInclusions] = useState(c.inclusions || 'All utilities (heat, water, electricity, internet)\nParking as specified\nLaundry facilities on-site\nWeekly common area cleaning')
-  const [exclusions, setExclusions] = useState(c.exclusions || 'Personal renter\'s insurance\nPersonal grocery/food expenses\nLong distance telephone charges')
-  const [quoteNotes, setQuoteNotes] = useState(c.quote_notes || '')
-  const [lineItems, setLineItems] = useState<QuoteLineItem[]>(c.quote_line_items || [])
+function Field({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div>
+      <div style={lbl}>{label}</div>
+      {children}
+    </div>
+  )
+}
+
+export default function QuoteBuilder({ contract: c, onUpdate, onRefresh, showToast }: Props) {
+  const legacyOnly = !hasTenderSchedule(c.quote_schedule) && !!c.price_per_unit
+  const [schedule, setSchedule] = useState<QuoteSchedule>(() =>
+    hasTenderSchedule(c.quote_schedule) ? c.quote_schedule : defaultSchedule(c as any)
+  )
   const [saving, setSaving] = useState(false)
   const [sending, setSending] = useState(false)
+  const calc = useMemo(() => calculateQuote(syncForecastMonths(schedule)), [schedule])
 
-  const months = Math.max(1, Math.round(
-    (new Date(c.end_date).getTime() - new Date(c.start_date).getTime())
-    / (1000 * 60 * 60 * 24 * 30)
-  ))
+  const patchSchedule = (patch: Partial<QuoteSchedule>) => {
+    setSchedule(prev => syncForecastMonths({ ...prev, ...patch }))
+  }
 
-  const baseTotal = c.units * pricePerUnit * months
-  const lineItemsTotal = lineItems.reduce((sum, li) => sum + (li.amount || 0), 0)
-  const grandTotal = baseTotal + lineItemsTotal + (damageDeposit || 0)
-
-  const addLineItem = () => setLineItems(li => [...li, { description: '', amount: 0 }])
-  const removeLineItem = (i: number) => setLineItems(li => li.filter((_, idx) => idx !== i))
-  const updateLineItem = (i: number, field: keyof QuoteLineItem, val: any) => {
-    setLineItems(li => li.map((item, idx) => idx === i ? { ...item, [field]: val } : item))
+  const updateLine = (index: number, patch: Partial<QuotePricingLine>) => {
+    setSchedule(prev => {
+      const lines = prev.lines.map((line, i) => {
+        if (i !== index) return line
+        const next = { ...line, ...patch }
+        if (patch.type && !patch.nightlyRate) next.nightlyRate = prev.rates[patch.type] || next.nightlyRate
+        return next
+      })
+      return syncForecastMonths({ ...prev, lines })
+    })
   }
 
   const saveQuote = async () => {
+    const next = syncForecastMonths(schedule)
+    const computed = calculateQuote(next)
+    if (!next.lines.length || computed.preTaxTotal <= 0) {
+      showToast('Add pricing lines and nightly rates before saving', 'error')
+      return
+    }
     setSaving(true)
+    const months = Math.max(1, computed.periodMonths)
+    const monthlyRate = computed.peakUnits
+      ? Math.round(computed.preTaxTotal / computed.peakUnits / months)
+      : 0
     await onUpdate(c.id, {
-      price_per_unit: pricePerUnit,
-      damage_deposit: damageDeposit,
-      payment_schedule: paymentSchedule,
-      inclusions,
-      exclusions,
-      quote_notes: quoteNotes,
-      quote_line_items: lineItems,
-    } as any, 'Quote details saved')
-    showToast('Quote saved')
+      quote_schedule: next,
+      price_per_unit: monthlyRate || next.rates['1bed'] || next.rates['2bed'] || 1,
+      units: computed.peakUnits || c.units,
+      start_date: computed.periodStart,
+      end_date: computed.periodEnd,
+      hotel_comparable_rate: next.hotelMean || 0,
+      payment_schedule: 'Monthly calendar-night billing',
+    } as any, 'Tender quote saved')
+    showToast('Quote saved — offer and quote PDFs are ready to download')
+    await onRefresh()
     setSaving(false)
   }
 
   const sendQuote = async () => {
     setSending(true)
-    await onUpdate(c.id, {
-      price_per_unit: pricePerUnit,
-      damage_deposit: damageDeposit,
-      payment_schedule: paymentSchedule,
-      inclusions,
-      exclusions,
-      quote_notes: quoteNotes,
-      quote_line_items: lineItems,
-      stage: 1,
-    } as any, 'Quote sent to client')
-    showToast('Quote sent to client!')
+    await saveQuote()
+    await onUpdate(c.id, { stage: 1 } as any, 'Quote sent to client')
+    showToast('Quote sent to client')
     await onRefresh()
     setSending(false)
   }
 
   return (
     <div>
-      <style>{`
-        .qb-card { background: #13161D; border: 1px solid #ffffff0D; border-radius: 10px; padding: 22px; margin-bottom: 14px; }
-        .qb-card-gold { background: #13161D; border: 1px solid #C9A84C2A; border-radius: 10px; padding: 22px; margin-bottom: 14px; }
-        .qb-lbl { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #ffffff33; margin-bottom: 6px; display: block; }
-        .qb-inp { background: #0C0E14; border: 1px solid #ffffff15; border-radius: 7px; padding: 9px 13px; color: #DDD5C8; font-size: 13px; font-family: 'IBM Plex Mono', monospace; outline: none; transition: border 0.2s; width: 100%; }
-        .qb-inp:focus { border-color: #C9A84C55; }
-        .qb-inp-num { background: #0C0E14; border: 1px solid #ffffff15; border-radius: 7px; padding: 9px 13px; color: #C9A84C; font-size: 16px; font-family: 'IBM Plex Mono', monospace; outline: none; transition: border 0.2s; width: 100%; }
-        .qb-inp-num:focus { border-color: #C9A84C55; }
-        .qb-textarea { background: #0C0E14; border: 1px solid #ffffff15; border-radius: 7px; padding: 9px 13px; color: #DDD5C8; font-size: 12px; font-family: 'IBM Plex Mono', monospace; outline: none; width: 100%; resize: vertical; min-height: 90px; line-height: 1.7; }
-        .qb-textarea:focus { border-color: #C9A84C55; }
-        .qb-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-        .qb-grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
-        .qb-field { margin-bottom: 16px; }
-        .qb-section { font-family: 'Playfair Display', serif; font-size: 13px; font-style: italic; color: #C9A84C88; margin-bottom: 14px; }
-        .qb-total-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #ffffff07; font-size: 13px; }
-        .qb-btn { border: none; border-radius: 7px; cursor: pointer; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.07em; padding: 10px 20px; transition: all 0.18s; }
-        .qb-btn-gold { background: #C9A84C; color: #0C0E14; font-weight: 500; }
-        .qb-btn-gold:hover { background: #DDB85C; }
-        .qb-btn-gold:disabled { opacity: 0.5; cursor: not-allowed; }
-        .qb-btn-ghost { background: transparent; color: #C9A84C; border: 1px solid #C9A84C44; }
-        .qb-btn-ghost:hover { background: #C9A84C11; }
-        .qb-btn-red { background: transparent; color: #e74c3c55; border: none; cursor: pointer; font-size: 14px; padding: 4px 8px; }
-        .qb-btn-red:hover { color: #e74c3c; }
-        .li-row { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
-      `}</style>
+      <div style={{ ...card, borderLeft: '3px solid #0B3A5B' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}>
+          <div>
+            <div style={{ fontWeight: 700, color: '#0B2540', marginBottom: 4 }}>Offer first, quote second</div>
+            <div style={{ fontSize: 13, color: '#64748b', lineHeight: 1.5 }}>
+              Download the workforce housing offer for this client and project, then build the tender quote from the labour curve.
+              Nothing is emailed from these download buttons.
+            </div>
+          </div>
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            <button style={{ ...btn, background: '#0B3A5B', color: '#fff' }} onClick={() => window.open(`/api/contracts/${c.id}/offer-pdf`, '_blank')}>
+              Download Offer PDF
+            </button>
+            <button
+              style={{ ...btn, background: '#fff', color: '#0B3A5B', border: '1px solid #0B3A5B' }}
+              onClick={() => window.open(`/api/contracts/${c.id}/quote-pdf`, '_blank')}
+              disabled={!hasTenderSchedule(c.quote_schedule) && !c.price_per_unit}
+            >
+              Download Quote PDF
+            </button>
+          </div>
+        </div>
+        {legacyOnly && (
+          <div style={{ marginTop: 12, padding: 12, background: '#f8f9fb', borderRadius: 8, fontSize: 12, color: '#64748b' }}>
+            This contract still has a monthly-rate quote. Saving the tender schedule below switches future PDFs to the new calendar-night format.
+            Existing contracts keep working until you save.
+          </div>
+        )}
+      </div>
 
-      {/* Booking summary (read only) */}
-      <div className="qb-card" style={{ marginBottom: 14 }}>
-        <div className="qb-section">Booking Request Summary</div>
-        <div className="qb-grid3">
+      <div style={card}>
+        <div style={{ fontWeight: 700, color: '#0B2540', marginBottom: 14 }}>Document and client</div>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 12 }}>
+          <Field label="Quote number"><input style={inp} value={schedule.quoteNumber} onChange={e => patchSchedule({ quoteNumber: e.target.value })} /></Field>
+          <Field label="Quote date"><input style={inp} type="date" value={schedule.quoteDate} onChange={e => patchSchedule({ quoteDate: e.target.value })} /></Field>
+          <Field label="Validity (days)"><input style={inp} type="number" value={schedule.validityDays} onChange={e => patchSchedule({ validityDays: Number(e.target.value) || 60 })} /></Field>
+          <Field label="Project name"><input style={inp} value={schedule.projectName} onChange={e => patchSchedule({ projectName: e.target.value, subtitle: `${e.target.value} · Housing Proposal for Tender Pricing` })} /></Field>
+          <Field label="Location"><input style={inp} value={schedule.location} onChange={e => patchSchedule({ location: e.target.value })} /></Field>
+          <Field label="Document label"><input style={inp} value={schedule.documentLabel} onChange={e => patchSchedule({ documentLabel: e.target.value })} /></Field>
+          <Field label="Client"><input style={inp} value={schedule.client.name} onChange={e => patchSchedule({ client: { ...schedule.client, name: e.target.value } })} /></Field>
+          <Field label="Attention"><input style={inp} value={schedule.client.attention} onChange={e => patchSchedule({ client: { ...schedule.client, attention: e.target.value } })} /></Field>
+          <Field label="Client email"><input style={inp} value={schedule.client.email} onChange={e => patchSchedule({ client: { ...schedule.client, email: e.target.value } })} /></Field>
+          <Field label="Address label"><input style={inp} value={schedule.client.addressLabel} onChange={e => patchSchedule({ client: { ...schedule.client, addressLabel: e.target.value } })} /></Field>
+          <Field label="Address line 1"><input style={inp} value={schedule.client.addressLine1} onChange={e => patchSchedule({ client: { ...schedule.client, addressLine1: e.target.value } })} /></Field>
+          <Field label="Address line 2"><input style={inp} value={schedule.client.addressLine2} onChange={e => patchSchedule({ client: { ...schedule.client, addressLine2: e.target.value } })} /></Field>
+        </div>
+      </div>
+
+      <div style={card}>
+        <div style={{ fontWeight: 700, color: '#0B2540', marginBottom: 14 }}>Nightly unit rates</div>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr 1fr', gap: 12 }}>
+          <Field label="One-bedroom CAD / night">
+            <input style={inp} type="number" value={schedule.rates['1bed'] || ''} onChange={e => {
+              const rate = Number(e.target.value) || 0
+              setSchedule(prev => syncForecastMonths({
+                ...prev,
+                rates: { ...prev.rates, '1bed': rate },
+                lines: prev.lines.map(line => line.type === '1bed' ? { ...line, nightlyRate: rate } : line),
+              }))
+            }} />
+          </Field>
+          <Field label="Two-bedroom CAD / night">
+            <input style={inp} type="number" value={schedule.rates['2bed'] || ''} onChange={e => {
+              const rate = Number(e.target.value) || 0
+              setSchedule(prev => syncForecastMonths({
+                ...prev,
+                rates: { ...prev.rates, '2bed': rate },
+                lines: prev.lines.map(line => line.type === '2bed' ? { ...line, nightlyRate: rate } : line),
+              }))
+            }} />
+          </Field>
+          <Field label="GST rate"><input style={inp} type="number" step="0.01" value={schedule.gstRate} onChange={e => patchSchedule({ gstRate: Number(e.target.value) || 0 })} /></Field>
+          <Field label="Advance %"><input style={inp} type="number" step="0.01" value={schedule.advancePercent} onChange={e => patchSchedule({ advancePercent: Number(e.target.value) || 0 })} /></Field>
+        </div>
+      </div>
+
+      <div style={card}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
+          <div style={{ fontWeight: 700, color: '#0B2540' }}>Accommodation schedule</div>
+          <button style={{ ...btn, background: '#fff', border: '1px solid #e8ecf0', color: '#0B2540' }} onClick={() => {
+            const type: BedroomType = '1bed'
+            setSchedule(prev => syncForecastMonths({
+              ...prev,
+              lines: [...prev.lines, {
+                id: nextLineId(prev.lines),
+                group: prev.lines[prev.lines.length - 1]?.group || 'Core',
+                type,
+                units: 1,
+                nightlyRate: prev.rates[type] || 0,
+                start: prev.lines[0]?.start || c.start_date,
+                billingEnds: prev.lines[0]?.billingEnds || c.end_date,
+              }],
+            }))
+          }}>+ Add line</button>
+        </div>
+        <div style={{ overflowX: 'auto' }}>
+          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12 }}>
+            <thead>
+              <tr style={{ textAlign: 'left', color: '#94a3b8', fontFamily: 'IBM Plex Mono, monospace', fontSize: 10 }}>
+                {['Line', 'Group', 'Type', 'Units', 'Rate', 'Start', 'Billing ends', 'Days', 'Total', ''].map(h => <th key={h} style={{ padding: '6px 4px' }}>{h}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {schedule.lines.map((line, i) => {
+                const computed = calc.lines[i]
+                return (
+                  <tr key={line.id}>
+                    <td style={{ padding: 4 }}>{line.id}</td>
+                    <td style={{ padding: 4 }}><input style={inp} value={line.group} onChange={e => updateLine(i, { group: e.target.value })} /></td>
+                    <td style={{ padding: 4 }}>
+                      <select style={inp} value={line.type} onChange={e => updateLine(i, { type: e.target.value as BedroomType })}>
+                        <option value="1bed">1 bed</option>
+                        <option value="2bed">2 bed</option>
+                      </select>
+                    </td>
+                    <td style={{ padding: 4 }}><input style={inp} type="number" value={line.units} onChange={e => updateLine(i, { units: Number(e.target.value) || 0 })} /></td>
+                    <td style={{ padding: 4 }}><input style={inp} type="number" value={line.nightlyRate} onChange={e => updateLine(i, { nightlyRate: Number(e.target.value) || 0 })} /></td>
+                    <td style={{ padding: 4 }}><input style={inp} type="date" value={line.start} onChange={e => updateLine(i, { start: e.target.value })} /></td>
+                    <td style={{ padding: 4 }}><input style={inp} type="date" value={line.billingEnds} onChange={e => updateLine(i, { billingEnds: e.target.value })} /></td>
+                    <td style={{ padding: 4 }}>{computed?.days ?? 0}</td>
+                    <td style={{ padding: 4 }}>{formatCad(computed?.lineTotal || 0)}</td>
+                    <td style={{ padding: 4 }}>
+                      <button style={{ background: 'none', border: 'none', color: '#e74c3c', cursor: 'pointer' }} onClick={() => setSchedule(prev => syncForecastMonths({ ...prev, lines: prev.lines.filter((_, idx) => idx !== i) }))}>✕</button>
+                    </td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div style={card}>
+        <div style={{ fontWeight: 700, color: '#0B2540', marginBottom: 12 }}>Monthly forecast staff</div>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(140px, 1fr))', gap: 10 }}>
+          {calc.monthly.map(row => (
+            <Field key={row.month} label={row.label}>
+              <input
+                style={inp}
+                type="number"
+                value={row.forecastStaff || ''}
+                onChange={e => {
+                  const forecastStaff = Number(e.target.value) || 0
+                  setSchedule(prev => ({
+                    ...prev,
+                    monthlyForecast: prev.monthlyForecast.map(item => item.month === row.month ? { ...item, forecastStaff } : item),
+                  }))
+                }}
+              />
+            </Field>
+          ))}
+        </div>
+      </div>
+
+      <div style={card}>
+        <div style={{ fontWeight: 700, color: '#0B2540', marginBottom: 12 }}>Housing comparison inputs</div>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+          <Field label="Retained hotel mean CAD / staff night"><input style={inp} type="number" value={schedule.hotelMean || ''} onChange={e => patchSchedule({ hotelMean: Number(e.target.value) || 0 })} /></Field>
+          <Field label="LOA housing payout CAD / staff night"><input style={inp} type="number" value={schedule.loaPayout || ''} onChange={e => patchSchedule({ loaPayout: Number(e.target.value) || 0 })} /></Field>
+          <Field label="Hotel snapshot note"><input style={inp} value={schedule.hotelSnapshotNote} onChange={e => patchSchedule({ hotelSnapshotNote: e.target.value })} /></Field>
+          <Field label="LOA note"><input style={inp} value={schedule.loaNote} onChange={e => patchSchedule({ loaNote: e.target.value })} /></Field>
+          <Field label="GST note"><input style={inp} value={schedule.gstNote} onChange={e => patchSchedule({ gstNote: e.target.value })} /></Field>
+        </div>
+      </div>
+
+      <div style={{ ...card, background: '#f8f9fb', borderLeft: '3px solid #0B3A5B' }}>
+        <div style={{ fontWeight: 700, color: '#0B2540', marginBottom: 12 }}>Live tender totals</div>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 10 }}>
           {[
-            ['Client', c.client_name],
-            ['Contact', c.contact_name],
-            ['Email', c.contact_email],
-            ['Location', c.location],
-            ['Units', `${c.units} units`],
-            ['Dates', `${formatDate(c.start_date)} → ${formatDate(c.end_date)} (${months} mo)`],
-          ].map(([l, v]) => (
-            <div key={l}>
-              <div className="qb-lbl">{l}</div>
-              <div style={{ fontSize: 13, color: '#DDD5C8' }}>{v}</div>
+            ['Pre-tax total', formatCad(calc.preTaxTotal)],
+            ['Incl. GST', formatCad(calc.totalInclGst, true)],
+            ['Peak units', String(calc.peakUnits)],
+            ['Peak capacity', `${calc.peakCapacity} people`],
+            ['Billed unit-nights', formatNumber(calc.billedUnitNights)],
+            ['Staff nights', formatNumber(calc.forecastStaffNights)],
+            ['All-in / staff night', formatCad(calc.allInPerStaffNight, true)],
+            ['Scheduled advance', formatCad(calc.advanceTotal, true)],
+          ].map(([label, value]) => (
+            <div key={label} style={{ background: '#fff', borderRadius: 8, padding: 12 }}>
+              <div style={lbl}>{label}</div>
+              <div style={{ fontWeight: 700, color: '#0B3A5B' }}>{value}</div>
             </div>
           ))}
         </div>
-        {occupants.length > 0 && (
-          <div style={{ marginTop: 12, paddingTop: 12, borderTop: '1px solid #ffffff08' }}>
-            <div className="qb-lbl">Occupants</div>
-            <div style={{ fontSize: 12, color: '#ffffff66' }}>{occupants.map((o: any) => o.name).join(', ')}</div>
-          </div>
-        )}
-        {/* Work site + benchmark (from client request) */}
-        {((c as any).work_site_address || (c as any).current_housing_rate) && (
-          <div style={{ marginTop: 14, paddingTop: 14, borderTop: '1px solid #ffffff08', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
-            {(c as any).work_site_address && (
-              <div>
-                <div className="qb-lbl" style={{ color: '#4F87A0aa' }}>Work Site (client provided)</div>
-                <div style={{ fontSize: 12, color: '#4F87A0' }}>
-                  📍 {(c as any).work_site_address.split(',').slice(0, 3).join(',').trim()}
-                </div>
-              </div>
-            )}
-            {(c as any).current_housing_rate && (
-              <div>
-                <div className="qb-lbl" style={{ color: '#C9A84Caa' }}>Current Housing Cost</div>
-                <div style={{ fontSize: 12, color: '#C9A84C' }}>
-                  ${(c as any).current_housing_rate}/night
-                  {(c as any).current_housing_location && (
-                    <span style={{ color: '#ffffff44', marginLeft: 8 }}>
-                      @ {(c as any).current_housing_location}
-                    </span>
-                  )}
-                </div>
-              </div>
-            )}
-          </div>
-        )}
       </div>
 
-      {/* Pricing */}
-      <div className="qb-card-gold">
-        <div className="qb-section">Pricing</div>
-        <div className="qb-grid3">
-          <div className="qb-field">
-            <label className="qb-lbl">Price / Unit / Month ($)</label>
-            <input className="qb-inp-num" type="number" min="0" value={pricePerUnit || ''} placeholder="0"
-              onChange={e => setPricePerUnit(Number(e.target.value))} />
-          </div>
-          <div className="qb-field">
-            <label className="qb-lbl">Number of Units</label>
-            <input className="qb-inp-num" type="number" value={c.units} disabled style={{ opacity: 0.5 }} />
-          </div>
-          <div className="qb-field">
-            <label className="qb-lbl">Duration (months)</label>
-            <input className="qb-inp-num" type="number" value={months} disabled style={{ opacity: 0.5 }} />
-          </div>
-        </div>
-
-        <div className="qb-grid2">
-          <div className="qb-field">
-            <label className="qb-lbl">Damage Deposit ($)</label>
-            <input className="qb-inp-num" type="number" min="0" value={damageDeposit || ''} placeholder="0"
-              onChange={e => setDamageDeposit(Number(e.target.value))} />
-          </div>
-          <div className="qb-field">
-            <label className="qb-lbl">Payment Schedule</label>
-            <select className="qb-inp" value={paymentSchedule} onChange={e => setPaymentSchedule(e.target.value)}>
-              <option value="Monthly">Monthly</option>
-              <option value="Bi-weekly">Bi-weekly</option>
-              <option value="Upfront (full term)">Upfront (full term)</option>
-              <option value="First & last month upfront">First & last month upfront</option>
-              <option value="Custom">Custom</option>
-            </select>
-          </div>
-        </div>
-
-        {/* Custom line items */}
-        <div style={{ marginTop: 4 }}>
-          <div className="qb-lbl" style={{ marginBottom: 10 }}>Additional Line Items</div>
-          {lineItems.map((li, i) => (
-            <div key={i} className="li-row">
-              <input className="qb-inp" placeholder="Description (e.g. Parking fee)" value={li.description}
-                onChange={e => updateLineItem(i, 'description', e.target.value)} style={{ flex: 2 }} />
-              <input className="qb-inp-num" placeholder="$" type="number" value={li.amount || ''}
-                onChange={e => updateLineItem(i, 'amount', Number(e.target.value))} style={{ flex: 1, fontSize: 13 }} />
-              <button className="qb-btn-red" onClick={() => removeLineItem(i)}>✕</button>
-            </div>
-          ))}
-          <button className="qb-btn qb-btn-ghost" style={{ fontSize: 11, padding: '7px 16px', marginTop: 4 }} onClick={addLineItem}>
-            + Add Line Item
-          </button>
-        </div>
-      </div>
-
-      {/* Quote total */}
-      <div className="qb-card" style={{ padding: '18px 22px' }}>
-        <div className="qb-section">Quote Total</div>
-        <div className="qb-total-row">
-          <span style={{ color: '#ffffff55' }}>Base rent ({c.units} units × ${pricePerUnit.toLocaleString()} × {months} mo)</span>
-          <span>${baseTotal.toLocaleString()}</span>
-        </div>
-        {lineItems.filter(li => li.description && li.amount).map((li, i) => (
-          <div key={i} className="qb-total-row">
-            <span style={{ color: '#ffffff55' }}>{li.description}</span>
-            <span>${li.amount.toLocaleString()}</span>
-          </div>
-        ))}
-        {damageDeposit > 0 && (
-          <div className="qb-total-row">
-            <span style={{ color: '#ffffff55' }}>Damage deposit</span>
-            <span>${damageDeposit.toLocaleString()}</span>
-          </div>
-        )}
-        <div style={{ display: 'flex', justifyContent: 'space-between', paddingTop: 14, marginTop: 4, borderTop: '1px solid #C9A84C22' }}>
-          <span style={{ fontFamily: 'IBM Plex Mono', fontSize: 12, color: '#C9A84C88' }}>Total Quote Value</span>
-          <span style={{ fontFamily: 'Playfair Display', serif: true, fontSize: 28, color: '#C9A84C' } as any}>${grandTotal.toLocaleString()}</span>
-        </div>
-      </div>
-
-      {/* Terms */}
-      <div className="qb-card">
-        <div className="qb-section">Terms & Details</div>
-        <div className="qb-grid2">
-          <div className="qb-field">
-            <label className="qb-lbl">What's Included</label>
-            <textarea className="qb-textarea" value={inclusions} onChange={e => setInclusions(e.target.value)}
-              placeholder="List what's included in the rate..." />
-          </div>
-          <div className="qb-field">
-            <label className="qb-lbl">What's Not Included</label>
-            <textarea className="qb-textarea" value={exclusions} onChange={e => setExclusions(e.target.value)}
-              placeholder="List exclusions..." />
-          </div>
-        </div>
-        <div className="qb-field">
-          <label className="qb-lbl">Special Notes / Terms</label>
-          <textarea className="qb-textarea" value={quoteNotes} onChange={e => setQuoteNotes(e.target.value)}
-            placeholder="Any special conditions, notes, or terms for this quote..." style={{ minHeight: 70 }} />
-        </div>
-      </div>
-
-      {/* Actions */}
-      <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end' }}>
-        <button className="qb-btn qb-btn-ghost" onClick={saveQuote} disabled={saving}>
-          {saving ? 'Saving...' : 'Save Draft'}
+      <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', flexWrap: 'wrap' }}>
+        <button style={{ ...btn, background: '#fff', border: '1px solid #e8ecf0', color: '#0B2540' }} onClick={saveQuote} disabled={saving}>
+          {saving ? 'Saving...' : 'Save Quote'}
         </button>
-        <button className="qb-btn qb-btn-gold" onClick={sendQuote} disabled={sending || !pricePerUnit}>
-          {sending ? 'Sending...' : 'Send Quote to Client →'}
+        <button style={{ ...btn, background: '#0B3A5B', color: '#fff' }} onClick={sendQuote} disabled={sending || saving}>
+          {sending ? 'Sending...' : c.stage >= 1 ? 'Save and mark quote sent' : 'Send Quote to Client →'}
         </button>
       </div>
     </div>

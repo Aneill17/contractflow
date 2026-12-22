@@ -21,7 +21,7 @@ export async function sendQuoteEmail(contract: Contract, occupants: { name: stri
   const lineItems: any[] = (contract as any).quote_line_items || []
   const lineItemsTotal = lineItems.reduce((s: number, li: any) => s + (li.amount || 0), 0)
   const deposit = (contract as any).damage_deposit || 0
-  const grandTotal = baseTotal + lineItemsTotal + deposit
+  const grandTotal = calcTotal(contract)
   const quoteUrl = `${APP_URL}/client/${contract.client_token}/quote`
 
   await resend.emails.send({

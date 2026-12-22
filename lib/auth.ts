@@ -26,6 +26,7 @@ export function stripFinancials(contract: Record<string, unknown>) {
     'payment_due',
     'payment_method',
     'quote_line_items',
+    'quote_schedule',
     'generated_contract',
   ]
   for (const field of financialFields) {

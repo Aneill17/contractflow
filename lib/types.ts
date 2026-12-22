@@ -1,3 +1,5 @@
+import { schedulePreTaxTotal } from './quoteSchedule'
+
 export type Stage = 0 | 1 | 2 | 3 | 4 | 5 | 6
 
 // 0: Request received
@@ -130,6 +132,7 @@ export interface Contract {
   quote_notes?: string
   quote_line_items?: QuoteLineItem[]
   quote_research?: QuoteResearchData | null
+  quote_schedule?: import('./quoteSchedule').QuoteSchedule | null
   payment_due_day?: string
   generated_contract?: string
   start_date: string
@@ -165,6 +168,8 @@ export const calcMonths = (c: Contract): number =>
   ))
 
 export const calcTotal = (c: Contract): number => {
+  const tender = schedulePreTaxTotal(c.quote_schedule)
+  if (tender != null) return tender
   const months = calcMonths(c)
   const base = c.units * (c.price_per_unit || 0) * months
   const lineItems = (c.quote_line_items || []).reduce((s, li) => s + (li.amount || 0), 0)

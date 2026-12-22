@@ -2,8 +2,9 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createServerClient } from '@/lib/supabase-admin'
 import { getAuthUser } from '@/lib/auth-server'
 import { Resend } from 'resend'
-import chromium from '@sparticuz/chromium-min'
-import puppeteer from 'puppeteer-core'
+import { htmlToPdf } from '@/lib/pdfBrowser'
+import { buildTenderQuoteHTML, tenderQuoteFilename } from '@/lib/quotePdfHtml'
+import { calculateQuote, hasTenderSchedule } from '@/lib/quoteSchedule'
 
 const resend = new Resend(process.env.RESEND_API_KEY || 're_missing_key')
 const FROM = 'Elias Range Stays <contracts@team.eliasrangestays.ca>'
@@ -19,7 +20,7 @@ function formatCurrency(n: number) {
   return '$' + n.toLocaleString('en-CA', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 }
 
-function buildQuoteHTML(contract: any): string {
+function buildLegacyQuoteHTML(contract: any): string {
   const months = Math.max(1, Math.round(
     (new Date(contract.end_date).getTime() - new Date(contract.start_date).getTime())
     / (1000 * 60 * 60 * 24 * 30)
@@ -211,6 +212,24 @@ function buildQuoteHTML(contract: any): string {
 </html>`
 }
 
+function buildQuoteHTML(contract: any): string {
+  if (hasTenderSchedule(contract.quote_schedule)) {
+    return buildTenderQuoteHTML(contract.quote_schedule)
+  }
+  return buildLegacyQuoteHTML(contract)
+}
+
+function quotePdfOptions(contract: any) {
+  return { landscape: hasTenderSchedule(contract.quote_schedule) }
+}
+
+function quoteDownloadName(contract: any) {
+  if (hasTenderSchedule(contract.quote_schedule)) {
+    return tenderQuoteFilename(contract.quote_schedule, contract.reference)
+  }
+  return `Quote-${contract.reference}.pdf`
+}
+
 // GET — generate and return a real PDF
 export async function GET(req: NextRequest, { params }: { params: { id: string } }) {
   const user = await getAuthUser(req)
@@ -226,33 +245,12 @@ export async function GET(req: NextRequest, { params }: { params: { id: string }
   if (error || !contract) return NextResponse.json({ error: 'Not found' }, { status: 404 })
 
   const html = buildQuoteHTML(contract)
+  const pdf = await htmlToPdf(html, quotePdfOptions(contract))
 
-  const executablePath = await chromium.executablePath(
-    'https://github.com/Sparticuz/chromium/releases/download/v131.0.1/chromium-v131.0.1-pack.tar'
-  )
-
-  const browser = await puppeteer.launch({
-    args: chromium.args,
-    defaultViewport: (chromium as any).defaultViewport ?? null,
-    executablePath,
-    headless: true,
-  })
-
-  const page = await browser.newPage()
-  await page.setContent(html, { waitUntil: 'networkidle0' })
-
-  const pdf = await page.pdf({
-    format: 'Letter',
-    printBackground: true,
-    margin: { top: '0', right: '0', bottom: '0', left: '0' },
-  })
-
-  await browser.close()
-
-  return new NextResponse(Buffer.from(pdf), {
+  return new NextResponse(new Uint8Array(pdf), {
     headers: {
       'Content-Type': 'application/pdf',
-      'Content-Disposition': `attachment; filename="Quote-${contract.reference}.pdf"`,
+      'Content-Disposition': `attachment; filename="${quoteDownloadName(contract)}"`,
     }
   })
 }
@@ -281,11 +279,12 @@ export async function POST(req: NextRequest, { params }: { params: { id: string 
     (new Date(contract.end_date).getTime() - new Date(contract.start_date).getTime())
     / (1000 * 60 * 60 * 24 * 30)
   ))
+  const tender = hasTenderSchedule(contract.quote_schedule) ? calculateQuote(contract.quote_schedule) : null
   const baseTotal = contract.units * contract.price_per_unit * months
   const lineItems: any[] = contract.quote_line_items || []
   const lineItemsTotal = lineItems.reduce((s: number, li: any) => s + (li.amount || 0), 0)
   const deposit = contract.damage_deposit || 0
-  const grandTotal = baseTotal + lineItemsTotal + deposit
+  const grandTotal = tender ? tender.preTaxTotal : baseTotal + lineItemsTotal + deposit
 
   const recipients = sendToClient
     ? [contract.contact_email]
