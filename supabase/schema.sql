@@ -195,3 +195,5 @@ create index if not exists idx_contacts_next_step_date
 -- Project-first outbound CRM tables live in migrations/025_project_crm.sql.
 -- Run that file after this schema so Projects, company milestones, person
 -- cards, and touchpoints exist without changing contacts or contracts.
+-- Signal ranking, strike windows, follow-up drafts, and calendar items live
+-- in migrations/026_signal_ranking.sql. Run that file after 025.

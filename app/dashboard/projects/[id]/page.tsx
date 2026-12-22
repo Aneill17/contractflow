@@ -33,6 +33,15 @@ import {
   type RelevanceLevel,
 } from '@/lib/projects'
 import { externalHref, telHref } from '@/lib/sales'
+import {
+  CREW_TRAVEL,
+  CREW_TRAVEL_LABELS,
+  SIGNAL_LABELS,
+  SIGNAL_TYPES,
+  STRIKE_ZONE_LABELS,
+  STRIKE_ZONES,
+  type SignalType,
+} from '@/lib/ranking'
 
 const N = '#0B2540'
 const T = '#00BFA6'
@@ -63,10 +72,29 @@ interface CompanyGroup extends ProjectCompanyRecord {
   people: PersonLink[]
 }
 
+interface SignalRow {
+  id: string
+  signal_type: SignalType
+  reason: string | null
+  occurred_at: string
+}
+
+interface DraftRow {
+  id: string
+  subject: string
+  body: string
+  status: string
+  suggested_send_date: string | null
+  next_follow_up_date: string | null
+  contacts?: { name?: string | null } | { name?: string | null }[] | null
+}
+
 interface DetailPayload {
   project: ProjectRecord
   companies: CompanyGroup[]
   contracts: { id: string; reference: string; client_name: string; stage: number }[]
+  signals?: SignalRow[]
+  drafts?: DraftRow[]
 }
 
 function fmtDay(iso: string | null) {
@@ -94,6 +122,8 @@ function ProjectDetailInner() {
   const [quickOpen, setQuickOpen] = useState(false)
   const [referFor, setReferFor] = useState<PersonLink | null>(null)
   const [saving, setSaving] = useState(false)
+  const [signalType, setSignalType] = useState<SignalType>('quote_requested')
+  const [signalReason, setSignalReason] = useState('')
 
   const load = useCallback(async () => {
     setLoading(true)
@@ -119,10 +149,33 @@ function ProjectDetailInner() {
 
   const patchProject = async (patch: Record<string, unknown>) => {
     const headers = await getAuthHeaders()
+    const scoreKeys = ['tier', 'fit_score', 'urgency_score', 'pain_score', 'likelihood_score']
+    const recordManual = scoreKeys.some((key) => Object.prototype.hasOwnProperty.call(patch, key))
     await fetch(`/api/projects/${params.id}`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json', ...headers },
-      body: JSON.stringify(patch),
+      body: JSON.stringify(recordManual ? { ...patch, record_manual: true } : patch),
+    })
+    await load()
+  }
+
+  const addSignal = async () => {
+    const headers = await getAuthHeaders()
+    await fetch(`/api/projects/${params.id}/signals`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', ...headers },
+      body: JSON.stringify({ signal_type: signalType, reason: signalReason || undefined }),
+    })
+    setSignalReason('')
+    await load()
+  }
+
+  const useSignalRanking = async () => {
+    const headers = await getAuthHeaders()
+    await fetch(`/api/projects/${params.id}/signals`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', ...headers },
+      body: JSON.stringify({ clear_manual_override: true }),
     })
     await load()
   }
@@ -215,6 +268,76 @@ function ProjectDetailInner() {
                 ))}
               </div>
               <div style={{ marginTop: 8, fontSize: 13 }}>Total score <strong>{project.total_score}/20</strong></div>
+              {project.ranking_reason && (
+                <div style={{ marginTop: 10, background: '#f8f9fb', borderRadius: 8, padding: '10px 12px', fontSize: 13 }}>
+                  <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#94a3b8', marginBottom: 4 }}>Latest ranking reason</div>
+                  {project.ranking_reason}
+                </div>
+              )}
+              {project.manual_override && (
+                <div style={{ marginTop: 10, fontSize: 13, color: '#64748b' }}>
+                  Manual override is on
+                  {project.signal_tier ? ` · signal ranking is Tier ${project.signal_tier}` : ''}.
+                  <button type="button" onClick={useSignalRanking} style={{ ...miniBtn, marginLeft: 8 }}>Use signal ranking</button>
+                </div>
+              )}
+
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 10, marginTop: 16 }}>
+                <Meta label="Strike zone">
+                  {project.strike_zone ? STRIKE_ZONE_LABELS[project.strike_zone] : '—'}
+                </Meta>
+                <Meta label="Outreach start">
+                  <input type="date" value={project.outreach_start_date || ''} onChange={(e) => patchProject({ outreach_start_date: e.target.value || null })} style={field} />
+                </Meta>
+                <Meta label="Crew arrival">
+                  <input type="date" value={project.crew_arrival_date || ''} onChange={(e) => patchProject({ crew_arrival_date: e.target.value || null })} style={field} />
+                </Meta>
+                <Meta label="Crew travel">
+                  <select value={project.crew_travel || project.crew_travel_inferred || 'unknown'} onChange={(e) => patchProject({ crew_travel: e.target.value })} style={field}>
+                    {CREW_TRAVEL.map((item) => <option key={item} value={item}>{CREW_TRAVEL_LABELS[item]}</option>)}
+                  </select>
+                </Meta>
+                <Meta label="Zone override">
+                  <select value={project.strike_zone_override || ''} onChange={(e) => patchProject({ strike_zone_override: e.target.value || null })} style={field}>
+                    <option value="">From stage</option>
+                    {STRIKE_ZONES.map((item) => <option key={item} value={item}>{STRIKE_ZONE_LABELS[item]}</option>)}
+                  </select>
+                </Meta>
+              </div>
+
+              <div style={{ display: 'grid', gridTemplateColumns: 'minmax(160px, 220px) 1fr auto', gap: 8, marginTop: 16, alignItems: 'end' }}>
+                <label style={{ fontSize: 11, fontWeight: 700, color: '#94a3b8' }}>
+                  Add signal
+                  <select value={signalType} onChange={(e) => setSignalType(e.target.value as SignalType)} style={{ ...field, marginTop: 4 }}>
+                    {SIGNAL_TYPES.map((item) => <option key={item} value={item}>{SIGNAL_LABELS[item]}</option>)}
+                  </select>
+                </label>
+                <label style={{ fontSize: 11, fontWeight: 700, color: '#94a3b8' }}>
+                  Reason
+                  <input value={signalReason} onChange={(e) => setSignalReason(e.target.value)} placeholder="Matthys van Emmenis at A&H Steel asked for a UHNBC quote." style={{ ...field, marginTop: 4 }} />
+                </label>
+                <button type="button" className="ers-btn-primary" onClick={addSignal}>Save signal</button>
+              </div>
+              {(data?.signals || []).length > 0 && (
+                <div style={{ marginTop: 12, display: 'grid', gap: 6 }}>
+                  {(data?.signals || []).slice(0, 6).map((signal) => (
+                    <div key={signal.id} style={{ fontSize: 12, color: '#64748b' }}>
+                      {SIGNAL_LABELS[signal.signal_type] || signal.signal_type} · {signal.reason || 'No reason'}
+                    </div>
+                  ))}
+                </div>
+              )}
+              {(data?.drafts || []).length > 0 && (
+                <div style={{ marginTop: 14 }}>
+                  <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#94a3b8', marginBottom: 6 }}>Follow-up drafts</div>
+                  {(data?.drafts || []).map((draft) => (
+                    <div key={draft.id} style={{ background: '#f8f9fb', borderRadius: 8, padding: 10, marginBottom: 8, fontSize: 13 }}>
+                      <strong>{draft.subject}</strong>
+                      <div style={{ color: '#64748b', marginTop: 4 }}>Send {draft.suggested_send_date || '—'} · Next {draft.next_follow_up_date || '—'} · {draft.status}</div>
+                    </div>
+                  ))}
+                </div>
+              )}
 
               <label style={{ display: 'block', marginTop: 14, fontSize: 11, fontWeight: 700, color: '#94a3b8' }}>
                 Latest updates / notes

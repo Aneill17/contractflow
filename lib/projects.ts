@@ -1,4 +1,5 @@
 export const PROJECT_STAGES = [
+  'planning',
   'tendering',
   'pre_award',
   'awarded',
@@ -9,6 +10,7 @@ export const PROJECT_STAGES = [
 export type ProjectStage = (typeof PROJECT_STAGES)[number]
 
 export const PROJECT_STAGE_LABELS: Record<ProjectStage, string> = {
+  planning: 'Planning',
   tendering: 'Tendering',
   pre_award: 'Pre-Award',
   awarded: 'Awarded',
@@ -114,7 +116,7 @@ export const TOUCHPOINT_CHANNELS = [
 export type TouchpointChannel = (typeof TOUCHPOINT_CHANNELS)[number]
 
 export const MIGRATION_HINT =
-  'Run supabase/migrations/025_project_crm.sql in the Supabase SQL editor, then reload.'
+  'Run supabase/migrations/025_project_crm.sql and 026_signal_ranking.sql in the Supabase SQL editor, then reload.'
 
 export interface ProjectRecord {
   id: string
@@ -140,6 +142,29 @@ export interface ProjectRecord {
   total_score: number
   notes: string | null
   latest_update: string | null
+  ranking_reason?: string | null
+  ranking_updated_at?: string | null
+  signal_tier?: number | null
+  signal_fit_score?: number | null
+  signal_urgency_score?: number | null
+  signal_pain_score?: number | null
+  signal_likelihood_score?: number | null
+  manual_override?: boolean | null
+  manual_tier?: number | null
+  manual_fit_score?: number | null
+  manual_urgency_score?: number | null
+  manual_pain_score?: number | null
+  manual_likelihood_score?: number | null
+  manual_override_at?: string | null
+  manual_override_note?: string | null
+  outreach_start_date?: string | null
+  crew_arrival_date?: string | null
+  crew_travel?: string | null
+  trades_still_acquiring?: boolean | null
+  strike_zone_override?: string | null
+  strike_zone?: 'strike' | 'pre_strike' | 'later'
+  crew_travel_inferred?: 'travelling' | 'local' | 'mixed' | 'unknown'
+  signal_total_score?: number | null
   created_at: string
   updated_at: string
 }
@@ -217,6 +242,7 @@ export function stageFromLabel(value: unknown): ProjectStage | null {
   const raw = value.trim()
   if (inList(PROJECT_STAGES, raw)) return raw
   const mapped: Record<string, ProjectStage> = {
+    planning: 'planning',
     tendering: 'tendering',
     'pre-award': 'pre_award',
     pre_award: 'pre_award',
